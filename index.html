@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beatpaper — Live music wallpaper for Mac &amp; Windows</title>
+<meta name="description" content="A live wallpaper that moves with your music and shows synced lyrics on your desktop. Free for Mac and Windows. Pro is $4.99 once, no subscription.">
+<meta property="og:title" content="Beatpaper — Live music wallpaper for Mac & Windows">
+<meta property="og:description" content="Your desktop, in time with your music. 40 looks in 5 collections. Free to start.">
+<meta property="og:image" content="https://raykiku1016-hub.github.io/beatpaper/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0a0a0a; --ink2: #121212; --paper: #efe9dd; --dim: #8d887e; --line: #2a2926; --air: #e8874a; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--paper); font: 400 16px/1.6 Inter, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.serif { font-family: "Bodoni Moda", "Bodoni 72", Didot, "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 400; letter-spacing: -.01em; }
+.caps { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
+.dim { color: var(--dim); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+nav { position: fixed; inset: 0 0 auto 0; z-index: 10; background: #0a0a0ad9; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #ffffff10; }
+nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+nav .logo { font-weight: 600; letter-spacing: .32em; font-size: 12px; text-decoration: none; margin-right: auto; }
+nav a.l { text-decoration: none; opacity: .75; }
+nav a.l:hover { opacity: 1; }
+#lang { background: none; border: 1px solid var(--line); color: var(--paper); padding: 6px 10px; cursor: pointer; font: inherit; font-size: 11px; letter-spacing: .1em; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1px solid var(--paper); text-decoration: none; font-size: 13px; letter-spacing: .08em; font-weight: 500; transition: background .15s, color .15s; background: none; color: var(--paper); cursor: pointer; font-family: inherit; }
+.btn.solid, .btn:hover { background: var(--paper); color: var(--ink); }
+.btn.solid:hover { background: #fff; }
+header { position: relative; padding-top: 64px; }
+.stage { position: relative; height: min(62svh, 56.25vw); min-height: 240px; overflow: hidden; }
+.stage video, .stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(0deg, #0a0a0a, #0a0a0a00); }
+header .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; padding-top: 8px; }
+h1 { font-size: clamp(38px, 6vw, 76px); line-height: 1.04; margin: 16px 0 18px; max-width: 14em; }
+header p.sub { max-width: 34em; font-size: 17px; color: #d9d3c7; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
+.onair { color: var(--air); }
+.onair::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--air); margin-right: 8px; vertical-align: 1px; animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+section { padding: 96px 0; border-top: 1px solid var(--line); }
+h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; margin: 14px 0 18px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 44px; border-top: 1px solid var(--line); }
+.three > div { padding: 28px 28px 8px 0; border-right: 1px solid var(--line); margin-right: 28px; }
+.three > div:last-child { border: 0; margin: 0; }
+.three h3 { font-size: 24px; margin: 10px 0 8px; }
+.col { margin-top: 56px; }
+.colhead { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.colhead h3 { font-size: 30px; }
+.colhead .tag { margin-left: auto; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 12px; overflow-x: auto; padding: 16px 0 10px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.look img { width: 168px; height: 252px; object-fit: cover; display: block; background: var(--ink2); }
+.look span { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .04em; }
+.look i { font-style: normal; color: var(--dim); margin-right: 8px; font-variant-numeric: tabular-nums; }
+.front { border: 1px solid var(--air); padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+.front h2 { margin-top: 10px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 40px; border: 1px solid var(--line); }
+.plans > div { padding: 36px; }
+.plans > div + div { border-left: 1px solid var(--line); }
+.plans h3 { font-size: 34px; margin: 8px 0 4px; }
+.plans ul { list-style: none; padding: 0; margin: 20px 0 28px; }
+.plans li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.shot { width: 100%; display: block; border: 1px solid var(--line); margin-top: 40px; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; }
+.steps ol { padding-left: 20px; color: #d9d3c7; font-size: 14.5px; }
+.steps li { margin: 8px 0; }
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+footer a { text-decoration: none; opacity: .75; }
+footer a:hover { opacity: 1; }
+#phone { display: none; margin-top: 6px; font-size: 13.5px; color: #d9d3c7; max-width: 30em; }
+@media (max-width: 760px) {
+  nav a.l { display: none; }
+  .three, .plans, .steps, .front { grid-template-columns: 1fr; }
+  .three > div { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; }
+  .plans > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .front { padding: 26px; gap: 20px; }
+  section { padding: 68px 0; }
+  .strip { grid-auto-columns: 132px; } .look img { width: 132px; height: 198px; }
+}
+@media (prefers-reduced-motion: reduce) { .stage video { display: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">BEATPAPER</a>
+  <a class="l caps" href="#collections" data-i="nav1">Collections</a>
+  <a class="l caps" href="#pro" data-i="nav2">Free &amp; Pro</a>
+  <a class="l caps" href="#install" data-i="nav3">Install</a>
+  <button id="lang" aria-label="Language">日本語</button>
+</div></nav>
+
+<header id="top">
+  <div class="stage">
+  <img class="poster" src="assets/hero.jpg" alt="Night Map wallpaper: Tokyo streets lit in orange, with lyrics across the desktop">
+  <video autoplay muted loop playsinline preload="metadata" poster="assets/hero.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+  </div>
+  <div class="wrap">
+    <div class="caps onair" data-i="eyebrow">Now showing — Collection 01, After Hours</div>
+    <h1 class="serif" data-i="h1">Your desktop, in time with your music.</h1>
+    <p class="sub" data-i="sub">Beatpaper is a live wallpaper for Mac and Windows. It moves with whatever you are playing and puts the lyrics across your desktop.</p>
+    <div class="cta">
+      <a class="btn solid" id="dl-mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-i="dlmac">Download for Mac</a>
+      <a class="btn" id="dl-win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-i="dlwin">Download for Windows</a>
+      <button class="btn" id="share" hidden data-i="share">Send the link to my computer</button>
+    </div>
+    <p class="dim" style="font-size:13.5px" data-i="price">Free to start · Pro is $4.99 once, no subscription</p>
+    <p id="phone" data-i="phone">Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <div class="caps dim" data-i="s1e">What it does</div>
+  <h2 class="serif" data-i="s1h">Press play. The room changes.</h2>
+  <div class="three">
+    <div><div class="caps dim">01</div><h3 class="serif" data-i="f1h">It listens</h3><p class="dim" data-i="f1p">Each look reacts to the bass and treble of the sound in real time. Quiet verse, loud chorus: you can see the difference.</p></div>
+    <div><div class="caps dim">02</div><h3 class="serif" data-i="f2h">Lyrics on the wall</h3><p class="dim" data-i="f2p">Synced lyrics, large and well set, right on the desktop. Works with Apple Music, Spotify, YouTube Music and more.</p></div>
+    <div><div class="caps dim">03</div><h3 class="serif" data-i="f3h">Calm when it is quiet</h3><p class="dim" data-i="f3p">When the music stops it becomes a clock with the weather and your next plan. A small player card lets you play, skip and set the volume.</p></div>
+  </div>
+</div></section>
+
+<section id="collections"><div class="wrap">
+  <div class="caps dim" data-i="s2e">40 looks · 5 collections</div>
+  <h2 class="serif" data-i="s2h">Wallpapers arrive as collections.</h2>
+  <p class="dim" style="max-width:40em" data-i="s2p">Like a fashion house, each collection has a theme and its own show notes. Press “Play the show” and the looks walk across your desktop, one per song. New collections come in free updates.</p>
+  <div id="cols"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="front">
+    <div>
+      <div class="caps onair" data-i="frE">Front Row — until March 31, 2027</div>
+      <h2 class="serif" data-i="frH">Open the app by March 31 and After Hours is yours to keep.</h2>
+      <p class="dim" data-i="frP">All 10 looks of Collection 01 stay unlocked for good, without Pro. Nothing to enter. Just download Beatpaper and open it once before the date.</p>
+    </div>
+    <div class="cta" style="margin:0">
+      <a class="btn solid" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-i="dlmac">Download for Mac</a>
+      <a class="btn" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-i="dlwin">Download for Windows</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="pro"><div class="wrap">
+  <div class="caps dim" data-i="s3e">Free &amp; Pro</div>
+  <h2 class="serif" data-i="s3h">Pay once. Keep it.</h2>
+  <div class="plans">
+    <div>
+      <div class="caps dim" data-i="p1e">Free</div>
+      <h3 class="serif">$0</h3>
+      <ul>
+        <li data-i="p1a">Essentials: 7 looks, free for good</li>
+        <li data-i="p1b">After Hours: 10 looks, if you open the app by March 31, 2027</li>
+        <li data-i="p1c">Synced lyrics, player card, clock and weather</li>
+        <li data-i="p1d">One look of your own</li>
+      </ul>
+      <a class="btn" href="#top" data-i="p1btn">Download free</a>
+    </div>
+    <div>
+      <div class="caps dim" data-i="p2e">Pro — one-time</div>
+      <h3 class="serif">$4.99</h3>
+      <ul>
+        <li data-i="p2a">All 5 collections, 40 looks</li>
+        <li data-i="p2b">Auto mode: picks a look for each song by listening to it</li>
+        <li data-i="p2c">Full customization: shapes, colors, lyric type</li>
+        <li data-i="p2d">New collections in updates, no extra charge</li>
+      </ul>
+      <a class="btn solid" href="https://raykiku.gumroad.com/l/vhohm" data-i="p2btn">Get Pro</a>
+    </div>
+  </div>
+  <img class="shot" src="assets/app.jpg" loading="lazy" alt="The Beatpaper settings window showing Collection 01, After Hours, and its ten looks">
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="caps dim" data-i="s4e">Install</div>
+  <h2 class="serif" data-i="s4h">Two minutes, one honest note.</h2>
+  <p class="dim" style="max-width:42em" data-i="s4p">Beatpaper is made by one person and is not yet signed with Apple or Microsoft, so the first launch shows a warning. Here is exactly what to click.</p>
+  <div class="steps">
+    <div><div class="caps">Mac <span class="dim">— macOS 14.2+, Apple silicon &amp; Intel</span></div>
+      <ol><li data-i="m1">Open Beatpaper-Mac.dmg and drag Beatpaper into Applications.</li><li data-i="m2">Open it. macOS asks you to confirm: click “Done”.</li><li data-i="m3">Go to System Settings → Privacy &amp; Security → “Open Anyway”, and enter your Mac password. Only the first time.</li></ol></div>
+    <div><div class="caps">Windows <span class="dim">— Windows 10 / 11, 64-bit</span></div>
+      <ol><li data-i="w1">Open Beatpaper-Windows-Setup.exe.</li><li data-i="w2">If you see “Windows protected your PC”, click “More info” → “Run anyway”.</li><li data-i="w3">Beatpaper installs and starts by itself. Next time, open it from the Start menu.</li></ol></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="logo caps" style="margin-right:auto">BEATPAPER</span>
+  <a href="https://www.instagram.com/beatpaper.app/">Instagram</a>
+  <a href="https://x.com/beatpaper_app">X</a>
+  <a href="https://raykiku.gumroad.com/l/kqwst">Gumroad</a>
+  <a href="https://github.com/raykiku1016-hub/beatpaper-updates/blob/main/privacy.md" data-i="priv">Privacy</a>
+</div></footer>
+
+<script>
+const COLS = [
+  {no: "01", name: "After Hours", season: "Winter 2026", tag: "Front Row", note: {en: "Midnight places, and one thing that floats.", ja: "真夜中の場所と、ひとつだけ浮かぶ存在。"},
+   looks: [["laundry","Coin Laundry"],["breakshot","Break Shot"],["mosaic","Mosaic"],["monoshape","Mono Shapes"],["megatower","Megastructure"],["smokeseal","Smoke Seal"],["forestlights","Forest Lights"],["snowfall","Snowfall"],["visitor","Night Visitor"],["burst","Burst"]]},
+  {no: "A3", name: "City Lights", season: "Archive", tag: "Pro", note: {en: "The city at night: maps, lit windows, the highway.", ja: "夜の街。地図、窓の明かり、高速道路、フロアの熱。"},
+   looks: [["nightmap","Night Map"],["windows","City Windows"],["bluehour","Blue Hour"],["highway","Midnight Drive"],["club","Club"],["lounge","Espresso Lounge"],["noir","Noir"]]},
+  {no: "A2", name: "Horizon", season: "Archive", tag: "Pro", note: {en: "Sky and horizon: northern lights, sunsets, open ocean.", ja: "空と水平線。オーロラ、夕焼け、外洋、鳥の群れ、花火。"},
+   looks: [["boreal","Northern Lights"],["rosefjord","Rose Aurora"],["haze","Forest Haze"],["golden","Golden Hour"],["ocean","Open Ocean"],["dusk","Murmuration"],["retro","Retro Sunset"],["festival","Festival"]]},
+  {no: "A1", name: "Atelier", season: "Archive", tag: "Pro", note: {en: "Paper, ink and geometry.", ja: "紙とインクと幾何学。ポスター、網点、干渉縞、墨の線。"},
+   looks: [["poster","Poster"],["print","Sunset Print"],["interfere","Interference"],["inkline","Ink Lines"],["blocks","Blocks"],["tempo","Tempo"],["terra","Terracotta"],["halo","Midnight Halo"]]},
+  {no: "", name: "Essentials", season: "The house line", tag: "Free", note: {en: "The house classics. Seven looks, free for good.", ja: "Beatpaper の定番。ずっと無料の 7 ルック。"},
+   looks: [["ember","Ember Night"],["signal","Signal"],["airshow","Air Show"],["tide","Deep Tide"],["lofi","Lo-fi Night"],["topo","Topography"],["summer","Summer Night"]]},
+];
+const JA = {
+  nav1: "コレクション", nav2: "無料と Pro", nav3: "入れ方",
+  eyebrow: "公開中 — Collection 01「After Hours」",
+  h1: "音楽に合わせて動く、デスクトップ。",
+  sub: "Beatpaper は Mac と Windows の動く壁紙です。流している曲に合わせて動き、歌詞がデスクトップに流れます。",
+  dlmac: "Mac 版をダウンロード", dlwin: "Windows 版をダウンロード", share: "このページをパソコンに送る",
+  price: "無料で始められます · Pro は 4.99 ドルの買い切り",
+  phone: "Beatpaper は Mac か Windows のパソコンで使います。このページを自分に送って、パソコンで開いてください。",
+  s1e: "できること", s1h: "再生すると、部屋の空気が変わる。",
+  f1h: "音を聴く", f1p: "低音と高音にその場で反応します。静かな所とサビで、動きがはっきり変わります。",
+  f2h: "歌詞が壁紙に", f2p: "曲に合わせた歌詞が、大きくきれいにデスクトップに出ます。Apple Music、Spotify、YouTube Music などに対応。",
+  f3h: "静かな時は静かに", f3p: "曲が止まると、時計・天気・次の予定の画面になります。小さな再生カードで、再生・スキップ・音量を操作できます。",
+  s2e: "40 ルック · 5 コレクション", s2h: "壁紙は、コレクションで届く。",
+  s2p: "ファッションのショーのように、コレクションごとにテーマがあります。「ショーを再生」を押すと、1 曲ごとに次のルックへ変わります。新しいコレクションは無料のアップデートで増えます。",
+  frE: "Front Row — 2027 年 3 月 31 日まで", frH: "3 月 31 日までにアプリを開くと、After Hours がずっと使えます。",
+  frP: "Collection 01 の 10 ルックが、Pro でなくてもずっと使えるようになります。入力するものはありません。期限までにダウンロードして 1 回開くだけです。",
+  s3e: "無料と Pro", s3h: "一度買えば、ずっと。",
+  p1e: "無料", p1a: "Essentials：ずっと無料の 7 ルック", p1b: "After Hours：2027 年 3 月 31 日までに開けば 10 ルック", p1c: "歌詞・再生カード・時計と天気", p1d: "自分で作るルック 1 つ", p1btn: "無料でダウンロード",
+  p2e: "Pro — 買い切り", p2a: "5 コレクション、40 ルックすべて", p2b: "お任せ：曲を聴いて、合うルックを選びます", p2c: "形・色・歌詞の書体を自由に", p2d: "アップデートで増えるコレクションも追加料金なし", p2btn: "Pro を買う",
+  s4e: "入れ方", s4h: "2 分で終わります。ひとつだけ正直に。",
+  s4p: "Beatpaper は個人が作っていて、まだ Apple と Microsoft の署名がありません。そのため最初の起動で警告が出ます。押す所は次のとおりです。",
+  m1: "Beatpaper-Mac.dmg を開き、Beatpaper を「アプリケーション」に入れます。", m2: "開くと macOS の確認が出るので「完了」を押します。", m3: "システム設定 → プライバシーとセキュリティ →「このまま開く」を押し、Mac のパスワードを入れます。最初の 1 回だけです。",
+  w1: "Beatpaper-Windows-Setup.exe を開きます。", w2: "「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押します。", w3: "自動で入って起動します。次からはスタートメニューから開けます。",
+  priv: "プライバシー",
+};
+const EN = {}; document.querySelectorAll("[data-i]").forEach(e => { EN[e.dataset.i] ??= e.innerHTML; });
+let lang = (navigator.language || "").startsWith("ja") ? "ja" : "en";
+function cols() {
+  document.getElementById("cols").innerHTML = COLS.map(c => `<div class="col"><div class="colhead">
+    <span class="caps dim">${c.no ? "Collection " + c.no : "Permanent"}</span><h3 class="serif">${c.name}</h3><span class="dim" style="font-size:14px">${c.note[lang]}</span>
+    <span class="caps tag ${c.tag === "Front Row" ? "onair" : "dim"}">${c.tag}</span></div>
+    <div class="strip">${c.looks.map(([id, n], i) => `<div class="look"><img loading="lazy" src="looks/${id}.jpg" alt="${n} wallpaper" width="168" height="252"><span><i>${String(i + 1).padStart(2, "0")}</i>${n}</span></div>`).join("")}</div></div>`).join("");
+}
+function apply() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(e => { e.innerHTML = (lang === "ja" ? JA : EN)[e.dataset.i] ?? EN[e.dataset.i]; });
+  document.getElementById("lang").textContent = lang === "ja" ? "English" : "日本語";
+  cols();
+}
+document.getElementById("lang").onclick = () => { lang = lang === "ja" ? "en" : "ja"; apply(); };
+apply();
+// 使っている機械に合うボタンを目立たせる。スマホでは「パソコンに送る」を出す
+const ua = navigator.userAgent, mob = /iPhone|iPad|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
+const mac = document.getElementById("dl-mac"), win = document.getElementById("dl-win"), sh = document.getElementById("share");
+if (mob) {
+  mac.classList.remove("solid"); sh.hidden = false; sh.classList.add("solid"); document.getElementById("phone").style.display = "block";
+  sh.onclick = async () => { const d = {title: "Beatpaper", text: "Beatpaper — live music wallpaper for Mac & Windows", url: location.href.split("#")[0]};
+    try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); sh.textContent = lang === "ja" ? "リンクをコピーしました" : "Link copied"; } } catch (e) {} };
+} else if (/Windows/i.test(ua)) { mac.classList.remove("solid"); win.classList.add("solid"); win.parentNode.insertBefore(win, mac); }
+</script>
+</body>
+</html>
