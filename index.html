@@ -13,25 +13,26 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
 <style>
-:root { --ink: #0a0a0a; --ink2: #121212; --paper: #efe9dd; --dim: #8d887e; --line: #2a2926; --air: #e8874a; }
+:root { --ink: #0a0a0a; --ink2: #121212; --paper: #efe9dd; --dim: #b9b3a6; --line: #2a2926; --air: #e8874a; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
-body { background: var(--ink); color: var(--paper); font: 400 16px/1.6 Inter, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif; -webkit-font-smoothing: antialiased; }
+body { background: var(--ink); color: var(--paper); font: 400 17px/1.65 Inter, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.serif { font-family: "Bodoni Moda", "Bodoni 72", Didot, "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 400; letter-spacing: -.01em; }
-.caps { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
+.serif { font-family: "Bodoni Moda", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 500; font-variation-settings: "opsz" 11; letter-spacing: 0; }
+:lang(ja) .serif { font-weight: 600; letter-spacing: .01em; line-height: 1.3; }
+.caps { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
 .dim { color: var(--dim); }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 nav { position: fixed; inset: 0 0 auto 0; z-index: 10; background: #0a0a0ad9; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #ffffff10; }
 nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-nav .logo { font-weight: 600; letter-spacing: .32em; font-size: 12px; text-decoration: none; margin-right: auto; }
-nav a.l { text-decoration: none; opacity: .75; }
+nav .logo { font-weight: 600; letter-spacing: .3em; font-size: 13px; text-decoration: none; margin-right: auto; }
+nav a.l { text-decoration: none; opacity: .9; }
 nav a.l:hover { opacity: 1; }
-#lang { background: none; border: 1px solid var(--line); color: var(--paper); padding: 6px 10px; cursor: pointer; font: inherit; font-size: 11px; letter-spacing: .1em; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1px solid var(--paper); text-decoration: none; font-size: 13px; letter-spacing: .08em; font-weight: 500; transition: background .15s, color .15s; background: none; color: var(--paper); cursor: pointer; font-family: inherit; }
+#lang { background: none; border: 1px solid #55514a; color: var(--paper); padding: 7px 12px; cursor: pointer; font: inherit; font-size: 13px; letter-spacing: .1em; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1px solid var(--paper); text-decoration: none; font-size: 15px; letter-spacing: .03em; font-weight: 600; transition: background .15s, color .15s; background: none; color: var(--paper); cursor: pointer; font-family: inherit; }
 .btn.solid, .btn:hover { background: var(--paper); color: var(--ink); }
 .btn.solid:hover { background: #fff; }
 header { position: relative; padding-top: 64px; }
@@ -40,12 +41,14 @@ header { position: relative; padding-top: 64px; }
 .stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(0deg, #0a0a0a, #0a0a0a00); }
 header .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; padding-top: 8px; }
 h1 { font-size: clamp(38px, 6vw, 76px); line-height: 1.04; margin: 16px 0 18px; max-width: 14em; }
-header p.sub { max-width: 34em; font-size: 17px; color: #d9d3c7; }
+header p.sub { max-width: 34em; font-size: 19px; color: #e6e0d4; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
 .onair { color: var(--air); }
 .onair::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--air); margin-right: 8px; vertical-align: 1px; animation: blink 1.6s infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 section { padding: 96px 0; border-top: 1px solid var(--line); }
+h1, h2, h3 { text-wrap: balance; }
+:lang(ja) h1, :lang(ja) h2 { word-break: keep-all; overflow-wrap: anywhere; }
 h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; margin: 14px 0 18px; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 44px; border-top: 1px solid var(--line); }
 .three > div { padding: 28px 28px 8px 0; border-right: 1px solid var(--line); margin-right: 28px; }
@@ -57,7 +60,7 @@ h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; margin: 14px 0 18px
 .colhead .tag { margin-left: auto; }
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 12px; overflow-x: auto; padding: 16px 0 10px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .look img { width: 168px; height: 252px; object-fit: cover; display: block; background: var(--ink2); }
-.look span { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .04em; }
+.look span { display: block; margin-top: 8px; font-size: 14px; }
 .look i { font-style: normal; color: var(--dim); margin-right: 8px; font-variant-numeric: tabular-nums; }
 .front { border: 1px solid var(--air); padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
 .front h2 { margin-top: 10px; }
@@ -66,16 +69,16 @@ h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; margin: 14px 0 18px
 .plans > div + div { border-left: 1px solid var(--line); }
 .plans h3 { font-size: 34px; margin: 8px 0 4px; }
 .plans ul { list-style: none; padding: 0; margin: 20px 0 28px; }
-.plans li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.plans li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; }
 .shot { width: 100%; display: block; border: 1px solid var(--line); margin-top: 40px; }
 .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; }
-.steps ol { padding-left: 20px; color: #d9d3c7; font-size: 14.5px; }
+.steps ol { padding-left: 22px; color: #e6e0d4; font-size: 16px; }
 .steps li { margin: 8px 0; }
-footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13px; }
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
-footer a { text-decoration: none; opacity: .75; }
+footer a { text-decoration: none; opacity: .9; }
 footer a:hover { opacity: 1; }
-#phone { display: none; margin-top: 6px; font-size: 13.5px; color: #d9d3c7; max-width: 30em; }
+#phone { display: none; margin-top: 6px; font-size: 15px; color: #e6e0d4; max-width: 30em; }
 @media (max-width: 760px) {
   nav a.l { display: none; }
   .three, .plans, .steps, .front { grid-template-columns: 1fr; }
@@ -111,7 +114,7 @@ footer a:hover { opacity: 1; }
       <a class="btn" id="dl-win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-i="dlwin">Download for Windows</a>
       <button class="btn" id="share" hidden data-i="share">Send the link to my computer</button>
     </div>
-    <p class="dim" style="font-size:13.5px" data-i="price">Free to start · Pro is $4.99 once, no subscription</p>
+    <p class="dim" style="font-size:15px" data-i="price">Free to start · Pro is $4.99 once, no subscription</p>
     <p id="phone" data-i="phone">Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.</p>
   </div>
 </header>
@@ -213,23 +216,23 @@ const COLS = [
 const JA = {
   nav1: "コレクション", nav2: "無料と Pro", nav3: "入れ方",
   eyebrow: "公開中 — Collection 01「After Hours」",
-  h1: "音楽に合わせて動く、デスクトップ。",
+  h1: "音楽に合わせて動く、<br>デスクトップ。",
   sub: "Beatpaper は Mac と Windows の動く壁紙です。流している曲に合わせて動き、歌詞がデスクトップに流れます。",
   dlmac: "Mac 版をダウンロード", dlwin: "Windows 版をダウンロード", share: "このページをパソコンに送る",
   price: "無料で始められます · Pro は 4.99 ドルの買い切り",
   phone: "Beatpaper は Mac か Windows のパソコンで使います。このページを自分に送って、パソコンで開いてください。",
-  s1e: "できること", s1h: "再生すると、部屋の空気が変わる。",
+  s1e: "できること", s1h: "再生すると、<wbr>部屋の空気が変わる。",
   f1h: "音を聴く", f1p: "低音と高音にその場で反応します。静かな所とサビで、動きがはっきり変わります。",
   f2h: "歌詞が壁紙に", f2p: "曲に合わせた歌詞が、大きくきれいにデスクトップに出ます。Apple Music、Spotify、YouTube Music などに対応。",
   f3h: "静かな時は静かに", f3p: "曲が止まると、時計・天気・次の予定の画面になります。小さな再生カードで、再生・スキップ・音量を操作できます。",
   s2e: "40 ルック · 5 コレクション", s2h: "壁紙は、コレクションで届く。",
   s2p: "ファッションのショーのように、コレクションごとにテーマがあります。「ショーを再生」を押すと、1 曲ごとに次のルックへ変わります。新しいコレクションは無料のアップデートで増えます。",
-  frE: "Front Row — 2027 年 3 月 31 日まで", frH: "3 月 31 日までにアプリを開くと、After Hours がずっと使えます。",
+  frE: "Front Row — 2027 年 3 月 31 日まで", frH: "3 月 31 日までにアプリを開くと、<wbr>After Hours がずっと使えます。",
   frP: "Collection 01 の 10 ルックが、Pro でなくてもずっと使えるようになります。入力するものはありません。期限までにダウンロードして 1 回開くだけです。",
   s3e: "無料と Pro", s3h: "一度買えば、ずっと。",
   p1e: "無料", p1a: "Essentials：ずっと無料の 7 ルック", p1b: "After Hours：2027 年 3 月 31 日までに開けば 10 ルック", p1c: "歌詞・再生カード・時計と天気", p1d: "自分で作るルック 1 つ", p1btn: "無料でダウンロード",
   p2e: "Pro — 買い切り", p2a: "5 コレクション、40 ルックすべて", p2b: "お任せ：曲を聴いて、合うルックを選びます", p2c: "形・色・歌詞の書体を自由に", p2d: "アップデートで増えるコレクションも追加料金なし", p2btn: "Pro を買う",
-  s4e: "入れ方", s4h: "2 分で終わります。ひとつだけ正直に。",
+  s4e: "入れ方", s4h: "2 分で終わります。<wbr>ひとつだけ正直に。",
   s4p: "Beatpaper は個人が作っていて、まだ Apple と Microsoft の署名がありません。そのため最初の起動で警告が出ます。押す所は次のとおりです。",
   m1: "Beatpaper-Mac.dmg を開き、Beatpaper を「アプリケーション」に入れます。", m2: "開くと macOS の確認が出るので「完了」を押します。", m3: "システム設定 → プライバシーとセキュリティ →「このまま開く」を押し、Mac のパスワードを入れます。最初の 1 回だけです。",
   w1: "Beatpaper-Windows-Setup.exe を開きます。", w2: "「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押します。", w3: "自動で入って起動します。次からはスタートメニューから開けます。",
@@ -239,7 +242,7 @@ const EN = {}; document.querySelectorAll("[data-i]").forEach(e => { EN[e.dataset
 let lang = (navigator.language || "").startsWith("ja") ? "ja" : "en";
 function cols() {
   document.getElementById("cols").innerHTML = COLS.map(c => `<div class="col"><div class="colhead">
-    <span class="caps dim">${c.no ? "Collection " + c.no : "Permanent"}</span><h3 class="serif">${c.name}</h3><span class="dim" style="font-size:14px">${c.note[lang]}</span>
+    <span class="caps dim">${c.no ? "Collection " + c.no : "Permanent"}</span><h3 class="serif">${c.name}</h3><span class="dim" style="font-size:15.5px">${c.note[lang]}</span>
     <span class="caps tag ${c.tag === "Front Row" ? "onair" : "dim"}">${c.tag}</span></div>
     <div class="strip">${c.looks.map(([id, n], i) => `<div class="look"><img loading="lazy" src="looks/${id}.jpg" alt="${n} wallpaper" width="168" height="252"><span><i>${String(i + 1).padStart(2, "0")}</i>${n}</span></div>`).join("")}</div></div>`).join("");
 }
