@@ -110,9 +110,9 @@ footer a:hover { opacity: 1; }
     <h1 class="serif" data-i="h1">Your desktop, in time with your music.</h1>
     <p class="sub" data-i="sub">Beatpaper is a live wallpaper for Mac and Windows. It moves with whatever you are playing and puts the lyrics across your desktop.</p>
     <div class="cta">
-      <a class="btn solid" id="dl-mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-i="dlmac">Download for Mac</a>
-      <a class="btn" id="dl-win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-i="dlwin">Download for Windows</a>
-      <button class="btn" id="share" hidden data-i="share">Send the link to my computer</button>
+      <a class="btn solid" id="dl-mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac" data-i="dlmac">Download for Mac</a>
+      <a class="btn" id="dl-win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win" data-i="dlwin">Download for Windows</a>
+      <button class="btn" id="share" data-goatcounter-click="sendself-share" hidden data-i="share">Send the link to my computer</button>
     </div>
     <p class="dim" style="font-size:15px" data-i="price">Free to start · Pro is $4.99 once, no subscription</p>
     <p id="phone" data-i="phone">Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.</p>
@@ -144,8 +144,8 @@ footer a:hover { opacity: 1; }
       <p class="dim" data-i="frP">All 10 looks of Collection 01 stay unlocked for good, without Pro. Nothing to enter. Just download Beatpaper and open it once before the date.</p>
     </div>
     <div class="cta" style="margin:0">
-      <a class="btn solid" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-i="dlmac">Download for Mac</a>
-      <a class="btn" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-i="dlwin">Download for Windows</a>
+      <a class="btn solid" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac" data-i="dlmac">Download for Mac</a>
+      <a class="btn" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win" data-i="dlwin">Download for Windows</a>
     </div>
   </div>
 </div></section>
@@ -174,7 +174,7 @@ footer a:hover { opacity: 1; }
         <li data-i="p2c">Full customization: shapes, colors, lyric type</li>
         <li data-i="p2d">New collections in updates, no extra charge</li>
       </ul>
-      <a class="btn solid" href="https://raykiku.gumroad.com/l/vhohm" data-i="p2btn">Get Pro</a>
+      <a class="btn solid" href="https://raykiku.gumroad.com/l/vhohm" data-goatcounter-click="buy-pro" data-i="p2btn">Get Pro</a>
     </div>
   </div>
   <img class="shot" src="assets/app.jpg" loading="lazy" alt="The Beatpaper settings window showing Collection 01, After Hours, and its ten looks">
@@ -186,9 +186,9 @@ footer a:hover { opacity: 1; }
   <p class="dim" style="max-width:42em" data-i="s4p">Beatpaper is made by one person and is not yet signed with Apple or Microsoft, so the first launch shows a warning. Here is exactly what to click.</p>
   <div class="steps">
     <div><div class="caps">Mac <span class="dim">— macOS 14.2+, Apple silicon &amp; Intel</span></div>
-      <ol><li data-i="m1">Open Beatpaper-Mac.dmg and drag Beatpaper into Applications.</li><li data-i="m2">Open it. macOS asks you to confirm: click “Done”.</li><li data-i="m3">Go to System Settings → Privacy &amp; Security → “Open Anyway”, and enter your Mac password. Only the first time.</li></ol></div>
+      <ol><li data-i="m1">Open Beatpaper-Mac.dmg and drag Beatpaper into Applications.</li><li data-i="m2">Open it. macOS asks you to confirm: click “Done” (not “Move to Trash”).</li><li data-i="m3">Go to System Settings → Privacy &amp; Security → “Open Anyway”, and enter your Mac password. Only the first time. The button shows up after you have tried to open the app and stays for about an hour. If it is not there, open Beatpaper once more.</li></ol></div>
     <div><div class="caps">Windows <span class="dim">— Windows 10 / 11, 64-bit</span></div>
-      <ol><li data-i="w1">Open Beatpaper-Windows-Setup.exe.</li><li data-i="w2">If you see “Windows protected your PC”, click “More info” → “Run anyway”.</li><li data-i="w3">Beatpaper installs and starts by itself. Next time, open it from the Start menu.</li></ol></div>
+      <ol><li data-i="w1">Open Beatpaper-Windows-Setup.exe.</li><li data-i="w2">If you see “Windows protected your PC”, click “More info” (the small link under the text) → “Run anyway”.</li><li data-i="w3">Beatpaper installs and starts by itself. Next time, open it from the Start menu.</li></ol></div>
   </div>
 </div></section>
 
@@ -235,8 +235,8 @@ const JA = {
   p2e: "Pro — 買い切り", p2a: "5 コレクション、40 ルックすべて", p2b: "お任せ：曲を聴いて、合うルックを選びます", p2c: "形・色・歌詞の書体を自由に", p2d: "アップデートで増えるコレクションも追加料金なし", p2btn: "Pro を買う",
   s4e: "入れ方", s4h: "2 分で終わります。<wbr>ひとつだけ正直に。",
   s4p: "Beatpaper は個人が作っていて、まだ Apple と Microsoft の署名がありません。そのため最初の起動で警告が出ます。押す所は次のとおりです。",
-  m1: "Beatpaper-Mac.dmg を開き、Beatpaper を「アプリケーション」に入れます。", m2: "開くと macOS の確認が出るので「完了」を押します。", m3: "システム設定 → プライバシーとセキュリティ →「このまま開く」を押し、Mac のパスワードを入れます。最初の 1 回だけです。",
-  w1: "Beatpaper-Windows-Setup.exe を開きます。", w2: "「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押します。", w3: "自動で入って起動します。次からはスタートメニューから開けます。",
+  m1: "Beatpaper-Mac.dmg を開き、Beatpaper を「アプリケーション」に入れます。", m2: "開くと macOS の確認が出るので「完了」を押します（「ゴミ箱に入れる」は押しません）。", m3: "システム設定 → プライバシーとセキュリティ →「このまま開く」を押し、Mac のパスワードを入れます。最初の 1 回だけです。このボタンは、一度開こうとした後に出て、約 1 時間で消えます。見えない時は、もう一度 Beatpaper を開いてください。",
+  w1: "Beatpaper-Windows-Setup.exe を開きます。", w2: "「Windows によって PC が保護されました」と出たら、「詳細情報」（文の下の小さなリンク）→「実行」を押します。", w3: "自動で入って起動します。次からはスタートメニューから開けます。",
   priv: "プライバシー",
   legal: "Night Map：地図のデータ © <a href=\"https://www.openstreetmap.org/copyright\" style=\"text-decoration:underline\">OpenStreetMap contributors</a>。天気：MET Norway のデータ（CC BY 4.0）。歌詞：LRCLIB（みんなで作る公開データベース）。歌詞の権利はそれぞれの権利者にあります。Spotify、Apple Music、YouTube、Mac、Windows は、それぞれの会社の商標です。Beatpaper はこれらの会社と提携していません。Beatpaper は 13 歳未満のお子さま向けではありません。",
 };
@@ -256,12 +256,17 @@ function apply() {
 }
 document.getElementById("lang").onclick = () => { lang = lang === "ja" ? "en" : "ja"; apply(); };
 apply();
+// 来た道の名前（utm_*）を、このページの中の Gumroad へのリンクに付け直す（Gumroad は買う時の URL の印だけを記録する）。個人の情報は入れない
+(() => { try { const q = new URLSearchParams(location.search), src = q.get("utm_source"); if (!src) return;
+  document.querySelectorAll('a[href*="gumroad.com/l/"]').forEach(a => { const u = new URL(a.href);
+    u.searchParams.set("utm_source", src); ["utm_medium", "utm_campaign"].forEach(k => { if (q.get(k)) u.searchParams.set(k, q.get(k)); }); a.href = u.toString(); });
+} catch (e) {} })();
 // 使っている機械に合うボタンを目立たせる。スマホでは「パソコンに送る」を出す
 const ua = navigator.userAgent, mob = /iPhone|iPad|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
 const mac = document.getElementById("dl-mac"), win = document.getElementById("dl-win"), sh = document.getElementById("share");
 if (mob) {
   mac.classList.remove("solid"); sh.hidden = false; sh.classList.add("solid"); document.getElementById("phone").style.display = "block";
-  sh.onclick = async () => { const d = {title: "Beatpaper", text: "Beatpaper — live music wallpaper for Mac & Windows", url: location.href.split("#")[0]};
+  sh.onclick = async () => { const d = {title: "Beatpaper", text: "Beatpaper — live music wallpaper for Mac & Windows", url: location.origin + location.pathname + "?utm_source=" + encodeURIComponent(new URLSearchParams(location.search).get("utm_source") || "direct") + "&utm_medium=sendself"};
     try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); sh.textContent = lang === "ja" ? "リンクをコピーしました" : "Link copied"; } } catch (e) {} };
 } else if (/Windows/i.test(ua)) { mac.classList.remove("solid"); win.classList.add("solid"); win.parentNode.insertBefore(win, mac); }
 </script>
