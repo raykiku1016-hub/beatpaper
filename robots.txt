@@ -1,0 +1,5 @@
+# 注意: github.io のプロジェクトの下（/beatpaper/robots.txt）では検索エンジンに読まれない。
+# 独自ドメインに移した時、または raykiku1016-hub.github.io の一番上に置いた時に効く。sitemap は Search Console から出す。
+User-agent: *
+Allow: /
+Sitemap: https://raykiku1016-hub.github.io/beatpaper/sitemap.xml
