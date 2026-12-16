@@ -60,12 +60,15 @@ th { font-weight: 600; color: var(--dim); font-size: 12.5px; letter-spacing: .08
     <tr><td>Buying Pro in the app</td><td>What you type in the purchase window (card details etc.) goes to Gumroad. We never receive it.</td><td>Gumroad and its payment providers</td><td>Only when the purchase window is open.</td></tr>
     <tr><td>Notices and previews</td><td>Nothing is sent; the app only downloads files.</td><td>GitHub</td><td>At launch and now and then.</td></tr>
     <tr><td>Counting users</td><td>The app downloads a file whose name contains the platform, the version and free/Pro, once a day and once a week. No ID.</td><td>GitHub</td><td><b>On by default.</b> Settings → "Help count active users" turns it off.</td></tr>
-    <tr><td>Sharing how you use it</td><td>Daily counts of which looks, shapes, colors, modes and switches were used and for how many minutes; your favorites list; how many custom looks and screens you have; app version, free/Pro, language, OS version, <b>region (2-letter country code)</b>, and <b>a random ID made on this computer</b>.</td><td>Our Google Apps Script endpoint</td><td><b>On by default.</b> A notice is shown first, and nothing is sent until you have seen it. Settings → "Share how I use it (anonymous)" turns it off; turning it off also deletes the ID and stops sending.</td></tr>
+    <tr><td>Sharing how you use it</td><td>Daily counts of which looks, shapes, colors, modes and switches were used and for how many minutes; your favorites list; how many custom looks and screens you have; app version, free/Pro, language, OS version, <b>region (2-letter country code)</b>, and <b>a random ID made on this computer</b>.</td><td>Our Google Apps Script endpoint</td><td><b>On by default</b>, except in the EU, EEA, UK and Switzerland (see below). A notice is shown first, and nothing is sent until you have seen it. Settings → "Share how I use it (anonymous)" turns it off; turning it off also deletes the ID and stops sending.</td></tr>
     <tr><td>Contact form</td><td>What you write, your email if you enter it, a settings summary if you choose to include it, plus version, language and region</td><td>Our Google Apps Script endpoint</td><td>Only when you send it.</td></tr>
     <tr><td>Invites</td><td>The invite code and a "used today" signal (for up to 30 days)</td><td>Our Google Apps Script endpoint</td><td>Only for people who share or use an invite code.</td></tr>
     <tr><td>Showing the screens (Windows)</td><td>—</td><td>Microsoft Edge WebView2 (a part of Windows, under Microsoft's terms)</td><td>—</td></tr>
   </table></div>
   <p>We do <b>not</b> send: the sound itself, what is on your screen, your files, or your name (unless you write it in the contact form). Usage data never includes your name, email, songs, sound or files.</p>
+
+  <h2 class="serif">EU, EEA, UK and Switzerland</h2>
+  <p>If your computer's region setting is in the EU, the EEA, the UK or Switzerland, Beatpaper asks first. Usage sharing stays off and nothing is sent unless you choose “Share”. You can change your answer any time in Settings → General. (From version 1.8.9. The region is read from your computer's settings; the app does not look up your location online for this.) Our legal basis for usage sharing there is your consent.</p>
 
   <h2 class="serif">What we use it for</h2>
   <p>To decide what to improve next, to answer your messages, to deliver invite rewards, and to check Pro licenses. We do not sell any of it and do not use it for advertising.</p>
@@ -112,12 +115,15 @@ th { font-weight: 600; color: var(--dim); font-size: 12.5px; letter-spacing: .08
     <tr><td>アプリの中での購入</td><td>購入の窓で入れたもの（カードなど）は Gumroad が受け取ります。こちらには届きません</td><td>Gumroad と、その決済の会社</td><td>購入の窓を開いた時だけ</td></tr>
     <tr><td>お知らせ・予告</td><td>何も送りません（ファイルを読むだけ）</td><td>GitHub</td><td>起動した時など</td></tr>
     <tr><td>使っている人数の集計</td><td>「Mac か Windows か・版・無料か Pro か」を名前に入れたファイルを、1 日 1 回と週 1 回読みにいきます。ID はありません</td><td>GitHub</td><td><b>初めからオン</b>。設定の「使っている人数の集計に協力する」で切れます</td></tr>
-    <tr><td>使い方の共有</td><td>日ごとの「どのルック・形・色・モード・スイッチを何分使ったか」の数、お気に入りの一覧、自分のルックと画面の数、版・無料か Pro か・言語・OS の版・<b>地域（2 文字の国コード）</b>・<b>このパソコンで作ったランダムな番号（ID）</b></td><td>持ち主の Google Apps Script</td><td><b>初めからオン</b>。先にお知らせを見せ、見るまでは送りません。設定の「使い方を共有する（匿名）」で切れます。切ると番号も消え、その後は送りません</td></tr>
+    <tr><td>使い方の共有</td><td>日ごとの「どのルック・形・色・モード・スイッチを何分使ったか」の数、お気に入りの一覧、自分のルックと画面の数、版・無料か Pro か・言語・OS の版・<b>地域（2 文字の国コード）</b>・<b>このパソコンで作ったランダムな番号（ID）</b></td><td>持ち主の Google Apps Script</td><td><b>初めからオン</b>（EU・EEA・英国・スイスは除く。下を見てください）。先にお知らせを見せ、見るまでは送りません。設定の「使い方を共有する（匿名）」で切れます。切ると番号も消え、その後は送りません</td></tr>
     <tr><td>お問い合わせ</td><td>書いた文・（書けば）メール・（選べば）設定の要約と、版・言語・地域</td><td>持ち主の Google Apps Script</td><td>送った時だけ</td></tr>
     <tr><td>招待</td><td>招待コードと「今日使った」の合図（30 日まで）</td><td>持ち主の Google Apps Script</td><td>招待コードを配った人・使った人だけ</td></tr>
     <tr><td>画面の表示（Windows）</td><td>—</td><td>Microsoft Edge WebView2（Windows の部品。Microsoft の決まりによる）</td><td>—</td></tr>
   </table></div>
   <p>送らないもの：音そのもの・画面の中身・ファイル・名前（お問い合わせに自分で書いた時を除く）。使い方の共有には、名前・メール・曲・音・ファイルは入りません。</p>
+
+  <h2 class="serif">EU・EEA・英国・スイスの人</h2>
+  <p>パソコンの地域の設定が EU・EEA・英国・スイスの場合は、先にお聞きします。「共有する」を選ぶまで、使い方の共有はオフのままで、何も送りません。答えは設定の「一般」でいつでも変えられます（1.8.9 から。地域はパソコンの設定から読み、そのためにネットで位置を調べることはしません）。この地域での使い方の共有は、あなたの同意にもとづいて行います。</p>
 
   <h2 class="serif">何に使うか</h2>
   <p>次に何を直すかを決める・お問い合わせに返事をする・招待のお礼を届ける・Pro を確かめる、のために使います。売ったり、広告に使ったりはしません。</p>
