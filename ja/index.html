@@ -93,7 +93,7 @@
    "name": "Beatpaper が開きません。入れたのに見つかりません。",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Mac では、最初の起動で警告が出ます。「完了」を押してから、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。Windows で「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押します。WebView2 の案内が出たら、その案内から入れて、もう一度 Beatpaper を開いてください。アプリは、Mac では画面上のメニューバー、Windows では右下のタスクトレイ（隠れている時は ^ の中）に入ります。警告が出るのは、Beatpaper にまだ Apple と Microsoft の署名が無いためです。"
+    "text": "Mac では、最初の起動で警告が出ます。「完了」を押してから、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。Windows は、Microsoft Store 版なら警告は出ません。ダウンロード版で「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押します。WebView2 の案内が出たら、その案内から入れて、もう一度 Beatpaper を開いてください。アプリは、Mac では画面上のメニューバー、Windows では右下のタスクトレイ（隠れている時は ^ の中）に入ります。警告が出るのは、Mac 版と Windows のダウンロード版にまだ署名が無いためです。"
    }
   },
   {
@@ -162,6 +162,7 @@ header .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px
 h1 { font-size: clamp(38px, 6vw, 76px); line-height: 1.04; margin: 16px 0 18px; max-width: 14em; }
 header p.sub { max-width: 34em; font-size: 19px; color: #e6e0d4; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
+.store { display: inline-flex; align-items: center; } .store img { display: block; height: 52px; width: auto; }
 .onair { color: var(--air); }
 .onair::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--air); margin-right: 8px; vertical-align: 1px; animation: blink 1.6s infinite; }
 @keyframes blink { 50% { opacity: .25; } }
@@ -233,6 +234,7 @@ footer a:hover { opacity: 1; }
     <div class="cta">
       <a class="btn solid" id="dl-mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac" data-i="dlmac">Mac 版をダウンロード</a>
       <a class="btn" id="dl-win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win" data-i="dlwin">Windows 版をダウンロード</a>
+      <a class="store" id="dl-store" href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct" data-goatcounter-click="download-win-store"><img src="https://get.microsoft.com/images/ja%20dark.svg" alt="Microsoft Store からダウンロード" width="190" height="52"></a>
       <button class="btn" id="share" data-goatcounter-click="sendself-share" hidden data-i="share">このページをパソコンに送る</button>
     </div>
     <p class="dim" style="font-size:15px" data-i="price">無料で始められます · Pro は 4.99 ドルの買い切り</p>
@@ -304,11 +306,12 @@ footer a:hover { opacity: 1; }
 <section id="install"><div class="wrap">
   <div class="caps dim" data-i="s4e">入れ方</div>
   <h2 class="serif" data-i="s4h">2 分で終わります。<wbr>ひとつだけ正直に。</h2>
-  <p class="dim" style="max-width:42em" data-i="s4p">Beatpaper は個人が作っていて、まだ Apple と Microsoft の署名がありません。そのため最初の起動で警告が出ます。押す所は次のとおりです。</p>
+  <p class="dim" style="max-width:42em" data-i="s4p">Beatpaper は個人が作っています。Windows は Microsoft Store から入れるのがいちばん簡単です（警告が出ず、新しい版にも自動でなります）。Mac 版と Windows のダウンロード版はまだ署名が無いので、最初の起動で警告が出ます。押す所は次のとおりです。</p>
   <div class="steps">
     <div><div class="caps">Mac <span class="dim">— macOS 14.2 以降、Apple シリコン・Intel</span></div>
       <ol><li data-i="m1">Beatpaper-Mac.dmg を開き、Beatpaper を「アプリケーション」に入れます。</li><li data-i="m2">開くと macOS の確認が出るので「完了」を押します（「ゴミ箱に入れる」は押しません）。</li><li data-i="m3">システム設定 → プライバシーとセキュリティ →「このまま開く」を押し、Mac のパスワードを入れます。最初の 1 回だけです。このボタンは、一度開こうとした後に出て、約 1 時間で消えます。見えない時は、もう一度 Beatpaper を開いてください。</li></ol></div>
     <div><div class="caps">Windows <span class="dim">— Windows 10 / 11、64 ビット</span></div>
+      <p class="dim" style="margin:8px 0 0" data-i="w0">いちばん簡単なのは <a href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct" data-goatcounter-click="download-win-store" style="text-decoration:underline">Microsoft Store から入れる</a> 方法です。警告は出ず、下の手順は要りません。ダウンロード版は次のとおり：</p>
       <ol><li data-i="w1">Beatpaper-Windows-Setup.exe を開きます。</li><li data-i="w2">「Windows によって PC が保護されました」と出たら、「詳細情報」（文の下の小さなリンク）→「実行」を押します。</li><li data-i="w3">自動で入って起動します。次からはスタートメニューから開けます。</li></ol></div>
   </div>
 </div></section>
@@ -336,7 +339,7 @@ footer a:hover { opacity: 1; }
     <div><h3 class="serif">音楽を聴きながら、デスクトップに歌詞を出すには？</h3><p class="dim">Beatpaper を起動したまま、パソコンでいつものように曲を流します（たとえば Apple Music や Spotify）。曲が LRCLIB（みんなで作る歌詞のデータベース）にあれば、曲に合わせた歌詞がデスクトップに出ます。じゃまにならないようにしたい時は、設定 → 歌詞 → 端に固定 で、大きさを小さくしてください（1.8.4 以降）。</p></div>
     <div><h3 class="serif">歌詞が出ない曲があるのはなぜですか？</h3><p class="dim">歌詞は LRCLIB（みんなで作る歌詞のデータベース）から取ります。そこに無い曲は、歌詞が出ません。</p></div>
     <div><h3 class="serif">壁紙が音楽に合わせて動きません。どこを見ればいいですか？</h3><p class="dim">Beatpaper は、同じパソコンで流している音楽に反応します。部屋の別の機械で流している音楽には反応しません。何も流れていない時は、時計と天気の画面になります。Bluetooth のイヤホンで動きが遅れて見える時は、設定 → 一般 から最新版に更新してください。1.8.4 以降は遅れのぶんを合わせます。それでも動かない時は、アプリの設定の「お問い合わせ」か、beatpaper.app@gmail.com に送ってください。</p></div>
-    <div><h3 class="serif">Beatpaper が開きません。入れたのに見つかりません。</h3><p class="dim">Mac では、最初の起動で警告が出ます。「完了」を押してから、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。Windows で「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押します。WebView2 の案内が出たら、その案内から入れて、もう一度 Beatpaper を開いてください。アプリは、Mac では画面上のメニューバー、Windows では右下のタスクトレイ（隠れている時は ^ の中）に入ります。警告が出るのは、Beatpaper にまだ Apple と Microsoft の署名が無いためです。</p></div>
+    <div><h3 class="serif">Beatpaper が開きません。入れたのに見つかりません。</h3><p class="dim">Mac では、最初の起動で警告が出ます。「完了」を押してから、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。Windows は、Microsoft Store 版なら警告は出ません。ダウンロード版で「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押します。WebView2 の案内が出たら、その案内から入れて、もう一度 Beatpaper を開いてください。アプリは、Mac では画面上のメニューバー、Windows では右下のタスクトレイ（隠れている時は ^ の中）に入ります。警告が出るのは、Mac 版と Windows のダウンロード版にまだ署名が無いためです。</p></div>
     <div><h3 class="serif">Beatpaper は無料ですか？</h3><p class="dim">はい。Mac と Windows で無料です。Essentials の 7 ルック、自分で作るルック 1 つ、歌詞、再生カード、時計と天気が使えます。2027 年 3 月 31 日までにアプリを開くと、After Hours の 10 ルックもずっと使えます。Pro は好きな方だけです。</p></div>
     <div><h3 class="serif">Pro で何が増えますか？サブスクですか？</h3><p class="dim">Pro は 4.99 ドルの買い切りで、サブスクではありません。5 コレクション・40 ルックすべて、曲を聴いて合うルックを選ぶ「お任せ」、形・色・歌詞の書体の自由な調整が使えます。お店・会場・イベントの画面で使う時は Business ライセンスを選んでください。29 ドルの買い切りで 1 か所ごと、機能は同じです。</p></div>
     <div><h3 class="serif">Beatpaper は音を録音したり、送ったりしますか？</h3><p class="dim">いいえ。音はパソコンの中で解析するだけで、録音も送信もしません。歌詞とジャケットを探すために、曲名とアーティスト名でインターネットに問い合わせます。</p></div>
@@ -398,7 +401,7 @@ if (mob) {
   mac.classList.remove("solid"); sh.hidden = false; sh.classList.add("solid"); document.getElementById("phone").style.display = "block";
   sh.onclick = async () => { const d = {title: "Beatpaper", text: "Beatpaper — live music wallpaper for Mac & Windows", url: location.origin + location.pathname + "?utm_source=" + encodeURIComponent(new URLSearchParams(location.search).get("utm_source") || "direct") + "&utm_medium=sendself"};
     try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); sh.textContent = lang === "ja" ? "リンクをコピーしました" : "Link copied"; } } catch (e) {} };
-} else if (/Windows/i.test(ua)) { mac.classList.remove("solid"); win.classList.add("solid"); win.parentNode.insertBefore(win, mac); }
+} else if (/Windows/i.test(ua)) { mac.classList.remove("solid"); win.classList.add("solid"); win.parentNode.insertBefore(win, mac); const st = document.getElementById("dl-store"); if (st) win.parentNode.insertBefore(st, win); }
 </script>
 </body>
 </html>
