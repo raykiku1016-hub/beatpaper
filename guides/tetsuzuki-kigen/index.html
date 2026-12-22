@@ -59,9 +59,11 @@ button.b{background:#fff;color:var(--btn)}
 <li>期限の日が土日・祝日・年末年始（12/29〜1/3）なら、その前の平日を出しています（退職の日より前になる時は、次の平日）。</li>
 <li>数え方が公式ページに書かれていないものは、早いほうの日にしています。</li>
 <li>2026年12月22日に公式ページで確かめました。決まりは変わることがあります。</li>
+<li>「カレンダーに入れる」は、期限の日に終日の予定を作るファイル（.ics）を保存します。3 日前の朝 9 時に知らせが出ます。ファイルを作るのはこの画面の中だけで、どこにも送りません。</li>
 <li>窓口や必要な書類は、住んでいる所や会社で違います。行く前に、市区町村や窓口のページも見てください。</li>
 <li>このページが開かれた回数だけを、合計で数えています。日付や選んだ内容は含みません。<a href="../../privacy/#ja">プライバシー</a></li></ul>
-<p style="margin-top:16px">作った人：<a href="https://note.com/otona_tetsuzuki">note「大人の手続きノート」</a></p></section>
+<p style="margin-top:16px">ほかの道具：<a href="../kikiwasure-check/index.html" data-goatcounter-click="kigen-to-kikiwasure">確定申告の前に：戻るお金の聞き忘れチェック</a></p>
+<p style="margin-top:6px">作った人：<a href="https://note.com/otona_tetsuzuki">note「大人の手続きノート」</a></p></section>
 </main>
 <script>
 const HOL=new Set('2026-11-03 2026-11-23 2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23'.split(' '));
@@ -94,13 +96,20 @@ function calc(o){const b=P(o.date),r=[],u=[];
   }else u.push(['健康保険と厚生年金','翌日から次の会社で入るなら、手続きは次の会社がします。加入の条件に当てはまるかは、次の会社に聞いてください。']);
   it(addM(b,1),'源泉徴収票が届いているか見る','会社は、退職から1か月以内に渡す決まりです。届いていなければ、会社に頼みます。',['国税庁','https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7411.htm'],['書類が届かない時の記事（100円）',N+'nd175f313bbc4']);
   if(o.dc)it(addM(b,6),'企業型の年金を移す','6か月以内に移さないと、国民年金基金連合会に自動で移されます。',['iDeCo公式サイト','https://www.ideco-koushiki.jp/retirement/'],['企業型の年金の記事（100円）',N+'na8fe1b77268b']);
-  if(o.next==='gap')u.push([`年内に再就職しない時の、税金の還付`,`${b.getUTCFullYear()+1}年1月1日から5年間、申告できます。給料から引かれた税金が戻ることがあります。`,['国税庁','https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1910.htm']]);
+  if(o.next==='gap')u.push([`年内に再就職しない時の、税金の還付`,`${b.getUTCFullYear()+1}年1月1日から5年間、申告できます。給料から引かれた税金が戻ることがあります。`,['国税庁','https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1910.htm'],['ほかにも戻るお金が無いか：聞き忘れチェック','../kikiwasure-check/index.html#c=a']]);
  }
  r.sort((a,b)=>a.d-b.d);return{r,u}}
 const W='日月火水木金土',E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const jd=d=>`${d.getUTCMonth()+1}月${d.getUTCDate()}日`;
-function ics(r){const q=s=>s.replace(/[\\;,]/g,'\\$&'),z=d=>I(d).replace(/-/g,''),fold=l=>{let o='',n=0;for(const c of l){const k=new TextEncoder().encode(c).length;if(n+k>73){o+='\r\n ';n=1}o+=c;n+=k}return o};
- return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//otona-tetsuzuki//kigen//JA',...r.flatMap((x,i)=>['BEGIN:VEVENT','UID:'+z(x.d)+'-'+i+'-'+Date.now()+'@kigen','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+z(x.d),'DTEND;VALUE=DATE:'+z(add(x.d,1)),'SUMMARY:'+q('【この日まで】'+x.t),'DESCRIPTION:'+q(x.n+' '+x.s[1]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x.t),'TRIGGER:-P2DT15H','END:VALARM','END:VEVENT']),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
+// カレンダー用のファイル（RFC 5545）。終日の予定（日付だけなので、開いた人の所の日付＝日本ならそのまま日本の日付）。
+// 行は CRLF、75 バイトで折る、文字の , ; \ と改行は逃がす。UID は日付と題から作るので、同じ予定をもう一度入れても二重になりにくい。
+function ics(r,now=new Date()){const q=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n'),z=d=>I(d).replace(/-/g,''),
+ h=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.codePointAt(0),16777619)>>>0;return x.toString(36)},
+ fold=l=>{let o='',n=0;for(const c of l){const k=new TextEncoder().encode(c).length;if(n+k>73){o+='\r\n ';n=1}o+=c;n+=k}return o},
+ st=now.toISOString().replace(/[-:]|\.\d+/g,'');
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//otona-tetsuzuki//kigen//JA','CALSCALE:GREGORIAN',...r.flatMap(x=>['BEGIN:VEVENT','UID:'+z(x.d)+'-'+h(x.t)+'@tetsuzuki-kigen','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+z(x.d),'DTEND;VALUE=DATE:'+z(add(x.d,1)),'SUMMARY:'+q('【この日まで】'+x.t),
+  'DESCRIPTION:'+q(x.n+(x.s?'\n出典：'+x.s[0]+' '+x.s[1]:'')+(x.a?'\nくわしい手順：'+x.a[1]:'')+'\n決まりは変わることがあります。行く前に出典のページで確かめてください。'),...(x.s?['URL:'+x.s[1]]:[]),'TRANSP:TRANSPARENT',
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x.t),'TRIGGER:-P2DT15H','END:VALARM','END:VEVENT']),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
 if(typeof document!=='undefined'){const f=document.getElementById('f'),out=document.getElementById('out'),di=document.getElementById('d');
  const lk=(a,c)=>a?`<br><a class="${c}" href="${a[1]}" target="_blank" rel="noopener">${E(a[0])}</a>`:'';
  function draw(){const o=Object.fromEntries([...f.elements].filter(e=>e.name&&(e.type==='radio'?e.checked:1)).map(e=>[e.name,e.type==='checkbox'?e.checked:e.value]));
@@ -110,8 +119,8 @@ if(typeof document!=='undefined'){const f=document.getElementById('f'),out=docum
   if(o.date<di.min||o.date>di.max){out.innerHTML='<p class="warn">2026年11月1日から2027年12月31日までの日付を入れてください。</p>';return}
   const n=new Date(),t=P(`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`),{r,u}=calc(o);
   const li=x=>{const g=Math.round((x.d-t)/864e5);return`<li><div class="d${g<=7?' near':''}"><b>${jd(x.d)}</b><span>${x.d.getUTCFullYear()}年・${W[x.d.getUTCDay()]}曜${g<0?'・過ぎています':g===0?'・今日':'・あと'+g+'日'}</span></div><div><h3>${E(x.t)}</h3><p class="n">${E(x.n)}${g<0?'過ぎていても、まず窓口に聞いてください。':''}${lk(x.s&&['出典：'+x.s[0],x.s[1]],'src')}${lk(x.a,'src')}</p></div></li>`};
-  out.innerHTML=`<h2>この日までに済ませる</h2><ol>${r.map(li).join('')}</ol><div class="acts"><button id="ic">カレンダーに入れる</button><button class="b" id="pr">印刷する</button></div>`+(r.some(x=>x.raw.getUTCFullYear()>2027)?'<p class="n">2028年の祝日は、まだ計算に入れていません。</p>':'')+(u.length?`<h2>日付で決まらないもの</h2><ol>${u.map(x=>`<li><div class="d"><span>早めに</span></div><div><h3>${E(x[0])}</h3><p class="n">${E(x[1])}${lk(x[2]&&['出典：'+x[2][0],x[2][1]],'src')}</p></div></li>`).join('')}</ol>`:'');
-  document.getElementById('ic').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics(r)],{type:'text/calendar'}));a.download='tetsuzuki-kigen.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+  out.innerHTML=`<h2>この日までに済ませる</h2><ol>${r.map(li).join('')}</ol><div class="acts"><button id="ic" data-goatcounter-click="kigen-ics">カレンダーに入れる</button><button class="b" id="pr" data-goatcounter-click="kigen-print">印刷する</button></div>`+(r.some(x=>x.raw.getUTCFullYear()>2027)?'<p class="n">2028年の祝日は、まだ計算に入れていません。</p>':'')+(u.length?`<h2>日付で決まらないもの</h2><ol>${u.map(x=>`<li><div class="d"><span>早めに</span></div><div><h3>${E(x[0])}</h3><p class="n">${E(x[1])}${lk(x[2]&&['出典：'+x[2][0],x[2][1]],'src')}${lk(x[3],'src')}</p></div></li>`).join('')}</ol>`:'');
+  document.getElementById('ic').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics(r)],{type:'text/calendar;charset=utf-8'}));a.download='tetsuzuki-kigen.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
   document.getElementById('pr').onclick=()=>print()}
  f.addEventListener('input',draw);draw()}
 </script></body></html>
