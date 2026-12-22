@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Beatpaper in your browser — a live wallpaper that moves with music</title>
+<meta name="description" content="Press play and watch the wallpaper move with the song. Try 7 free Beatpaper looks right in your browser, with our song or one of yours. Nothing to install.">
+<link rel="canonical" href="https://raykiku1016-hub.github.io/beatpaper/try/">
+<meta property="og:title" content="Press play. The wallpaper moves.">
+<meta property="og:description" content="Try Beatpaper in your browser. Nothing to install.">
+<meta property="og:image" content="https://raykiku1016-hub.github.io/beatpaper/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0a0a0a; --paper:#efe9dd; --dim:#b9b3a6; --line:#2a2926; --air:#e8874a; }
+* { box-sizing:border-box; margin:0; }
+[hidden] { display:none !important; }
+body { background:var(--ink); color:var(--paper); font:400 17px/1.6 Inter,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--air); outline-offset:3px; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 20px 72px; }
+header { display:flex; justify-content:space-between; align-items:center; height:60px; font-size:14px; }
+header a { text-decoration:none; } header .name { font-weight:600; letter-spacing:.14em; }
+h1 { font:500 clamp(34px,6vw,60px)/1.08 "Bodoni Moda","Noto Serif JP","Hiragino Mincho ProN",serif; margin:14px 0 10px; text-wrap:balance; }
+:lang(ja) h1 { font-weight:600; line-height:1.3; font-size:clamp(28px,5vw,48px); }
+.lead { color:var(--dim); max-width:64ch; margin-bottom:26px; text-wrap:balance; }
+/* パソコンの画面 */
+.mac { max-width:960px; margin:0 auto; }
+.lid { background:#1b1b1d; border-radius:18px; padding:12px 12px 14px; box-shadow:0 0 0 1px #38383b inset,0 30px 80px #0009; }
+.screen { position:relative; aspect-ratio:16/10; overflow:hidden; border-radius:7px; background:#0A1424; container-type:inline-size; }
+.screen iframe { position:absolute; left:0; top:0; border:0; transform-origin:0 0; pointer-events:none; }
+.base { height:13px; margin:0 -4%; background:linear-gradient(#48484c,#232326); border-radius:2px 2px 14px 14px; }
+.bar { position:absolute; inset:0 0 auto; height:3.4cqw; display:flex; align-items:center; gap:1.8cqw; padding:0 1.6cqw; background:#0005; color:#fffd; font-size:max(7px,1.5cqw); line-height:1; }
+.bar b { font-weight:600; } .bar .clock { margin-left:auto; font-variant-numeric:tabular-nums; }
+.icons { position:absolute; right:1.8cqw; bottom:1.6cqw; display:flex; align-items:end; gap:2cqw; color:#fffd; font-size:max(6px,1.25cqw); text-align:center; line-height:1.3; text-shadow:0 1px 3px #000a; }
+.icons i { display:block; width:4.6cqw; height:3.7cqw; margin:0 auto .5cqw; border-radius:.6cqw; background:linear-gradient(#8fb4d8,#5d86b0); }
+.icons .f i { width:3.5cqw; height:4.3cqw; background:#eee9df; }
+.play { position:absolute; inset:0; margin:auto; width:max(76px,13cqw); height:max(76px,13cqw); border:0; border-radius:50%; background:var(--paper); color:var(--ink); cursor:pointer; display:grid; place-items:center; box-shadow:0 10px 40px #000a; transition:transform .18s cubic-bezier(.2,.8,.2,1); }
+.play:active { transform:scale(.94); } .play svg { width:38%; margin-left:6%; }
+.ctl { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:26px 0 14px; }
+.looks { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+button.chip,label.chip { font:500 14px/1 Inter,-apple-system,"Hiragino Sans",sans-serif; min-height:44px; padding:0 16px; border-radius:22px; border:1px solid #45433e; background:none; color:var(--paper); cursor:pointer; display:inline-flex; align-items:center; transition:transform .12s; }
+.chip:active { transform:scale(.97); } .chip[aria-pressed=true] { background:var(--paper); color:var(--ink); border-color:var(--paper); }
+.chip:hover { border-color:var(--paper); }
+input[type=file] { position:absolute; opacity:0; width:1px; height:1px; } input[type=file]:focus-visible + label { outline:2px solid var(--air); outline-offset:3px; }
+.note { color:var(--dim); font-size:14px; text-align:center; min-height:1.6em; }
+.get { margin-top:60px; padding-top:44px; border-top:1px solid var(--line); text-align:center; }
+.get h2 { font:500 clamp(26px,4vw,40px)/1.15 "Bodoni Moda","Noto Serif JP",serif; margin-bottom:10px; } :lang(ja) .get h2 { font-weight:600; line-height:1.35; font-size:clamp(23px,3.6vw,34px); }
+.get p { color:var(--dim); margin:0 auto 22px; max-width:52ch; }
+.btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn { min-height:50px; padding:0 24px; border-radius:25px; display:inline-flex; align-items:center; text-decoration:none; font:600 16px/1 Inter,-apple-system,"Hiragino Sans",sans-serif; border:1px solid var(--paper); background:none; color:var(--paper); cursor:pointer; }
+.btn.solid { background:var(--paper); color:var(--ink); }
+.full .screen { position:fixed; inset:0; z-index:9; aspect-ratio:auto; border-radius:0; } .full .icons,.full .bar { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="name" href="../">BEATPAPER</a><a href="../" data-t="about">About the app</a></header>
+<main>
+<h1 data-t="h1">Press play. The wallpaper moves.</h1>
+<p class="lead" data-t="lead">This is Beatpaper, a wallpaper app for Mac and Windows, running in your browser. Turn your sound on.</p>
+<div class="mac" id="mac"><div class="lid"><div class="screen" id="screen">
+  <iframe id="wall" src="engine.html?theme=dome&palette=ember" title="Beatpaper wallpaper" tabindex="-1" aria-hidden="true"></iframe>
+  <div class="bar" aria-hidden="true"><b>Desktop</b><span>File</span><span>Edit</span><span>View</span><span class="clock" id="clock"></span></div>
+  <div class="icons" aria-hidden="true"><div><i></i>Work</div><div><i></i>Photos</div><div class="f"><i></i>notes.txt</div></div>
+  <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg></button>
+</div></div><div class="base"></div></div>
+<div class="ctl">
+  <button class="chip" id="toggle" data-t="play">Play</button>
+  <input type="file" id="file" accept="audio/*"><label class="chip" for="file" data-t="own">Use my own song</label>
+  <button class="chip" id="full" data-t="full">Full screen</button>
+</div>
+<div class="looks" id="looks" role="group" aria-label="Looks"></div>
+<p class="note" id="note" role="status" style="margin-top:16px" data-t="note">Your song stays in this browser. It is not uploaded.</p>
+<section class="get">
+  <h2 data-t="g1">Now put it behind your own windows.</h2>
+  <p id="gp" data-t="g2">The app moves with whatever plays on your computer and shows synced lyrics when they are available. These 7 looks are free for good.</p>
+  <div class="btns" id="desk">
+    <a class="btn" id="mac-dl" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="try-download-mac" data-t="mac">Download for Mac</a>
+    <a class="btn" id="win-dl" href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct" data-goatcounter-click="try-download-win-store" data-t="win">Get it from Microsoft Store</a>
+  </div>
+  <div class="btns" id="phone" hidden><button class="btn solid" id="send" data-t="send">Send the link to my computer</button></div>
+</section>
+</main>
+</div>
+<script>
+'use strict';
+const $ = i => document.getElementById(i);
+const JA = { about: 'アプリについて', h1: '再生を押すと、壁紙が動く。', lead: 'Mac と Windows の壁紙アプリ Beatpaper を、ブラウザーで動かしています。音を出してどうぞ。', play: '再生', pause: '止める', own: '自分の曲で試す', full: '全画面', note: '選んだ曲はこのブラウザーの中だけで使います。送信しません。', g1: '次は、自分のパソコンの壁紙に。', g2: 'アプリは、パソコンで流している曲に合わせて動き、見つかった曲は歌詞も出ます。この 7 つのルックはずっと無料です。', gp: 'Beatpaper は Mac と Windows のアプリです。パソコンにリンクを送って、そちらで開いてください。', mac: 'Mac 版をダウンロード', win: 'Microsoft Store で入手', send: 'リンクをパソコンに送る', copied: 'リンクをコピーしました。', bad: 'この曲は開けませんでした。mp3・m4a・wav を選んでください。', now: '再生中: ' };
+const EN = { play: 'Play', pause: 'Pause', gp: 'Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.', copied: 'Link copied.', bad: 'That file could not be opened. Try an mp3, m4a or wav.', now: 'Playing: ' };
+const ja = /^ja/.test(navigator.language || '');
+const T = k => (ja ? JA : EN)[k];
+if (ja) { document.documentElement.lang = 'ja'; document.querySelectorAll('[data-t]').forEach(e => { if (JA[e.dataset.t]) e.textContent = JA[e.dataset.t]; }); }
+const count = p => { try { window.goatcounter && goatcounter.count({ path: p, title: p, event: true }); } catch (e) {} };
+
+const P = { ember: ['#0A1424','#2A4D7A','#E07A3F','#F2E3C6'], deepsea: ['#001219','#005F73','#0A9396','#94D2BD','#E9F5EF'], midnight: ['#05070D','#22406E','#5F8FC9','#CFE0F5','#E6EEF8'], noir: ['#09090A','#9B2226','#CA6702','#E9D8A6'], forest: ['#0B1611','#2E6F40','#D4A017','#EDE6CF'], cobalt: ['#050B1F','#1E3FAE','#F2A541','#EAF0FF'], matcha: ['#0E140D','#55704A','#A9C47F','#EFF3E3'] };
+const LOOKS = [['Ember Night','dome','ember','wild','bold','center'],['Air Show','squadron','cobalt','normal','futura','center'],['Signal','matrix','noir','normal','futura','low'],['Deep Tide','ripple','deepsea','normal','thin','low'],['Summer Night','fireflies','matcha','calm','serif','center'],['Topography','contour','forest','calm','thin','center'],['Lo-fi Night','dust','midnight','calm','rounded','low']];
+const LINES = [[.4,'the room is quiet'],[4.2,'then you press play'],[8.3,'and the walls start moving'],[12.4,'every light on the beat'],[16.6,'stay a little longer'],[20.7,'let the city glow'],[24.8,'one more song'],[28.9,'before the morning']].map(([t, text]) => ({ t, text }));
+
+const fr = $('wall'), scr = $('screen'); let look = 0;
+const wall = () => fr.contentWindow && fr.contentWindow.wall;
+function fit() { const w = scr.clientWidth, h = scr.clientHeight, v = w < 640 ? 960 : Math.max(1280, w); fr.style.width = v + 'px'; fr.style.height = Math.round(v * h / w) + 'px'; fr.style.transform = `scale(${w / v})`; }
+new ResizeObserver(fit).observe(scr); fit();
+function setLook(i) {
+  look = i; const [, theme, p, motion, lyricStyle, lyricPos] = LOOKS[i], c = P[p];
+  if (wall()) wall().config({ theme, motion, lyricStyle, lyricPos, lyrics: true, nowPlaying: false, colors: { bg: c[0], c1: c[1], c2: c[2], c3: c[3], ink: c[4] || c[3] } });
+  [...$('looks').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+}
+LOOKS.forEach((l, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = l[0]; b.onclick = () => { setLook(i); count('try-look-' + l[1]); }; $('looks').append(b); });
+const ready = setInterval(() => { if (wall()) { clearInterval(ready); setLook(0); } }, 60);
+
+// 音：ブラウザーの中だけで聴く。32 の帯に分ける計算はアプリと同じ
+let ctx, an, buf, node, startAt = 0, offset = 0, playing = false, own = false, raf = 0, tf, ff; const NB = 32, ref = new Array(NB).fill(-40);
+async function init() {
+  if (ctx) return; ctx = new (window.AudioContext || webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; an.minDecibels = -120; an.connect(ctx.destination);
+  tf = new Float32Array(2048); ff = new Float32Array(1024);
+}
+function bands() {
+  an.getFloatTimeDomainData(tf); let r = 0; for (const v of tf) r += v * v; if (Math.sqrt(r / 2048) < .0003) return new Array(NB).fill(0);
+  an.getFloatFrequencyData(ff); const sr = ctx.sampleRate, hiF = Math.min(16000, sr / 2 - 1), out = [];
+  for (let b = 0; b < NB; b++) { const lo = 40 * Math.pow(hiF / 40, b / NB), hi = 40 * Math.pow(hiF / 40, (b + 1) / NB); let a = Math.max(1, Math.min(Math.floor(lo / sr * 2048), 1023)), z = Math.max(a + 1, Math.min(Math.floor(hi / sr * 2048), 1024)), m = -180; for (let i = a; i < z; i++) m = Math.max(m, ff[i]); m += 6;
+    ref[b] = Math.max(m, ref[b] - .04, -60); out.push(Math.max(0, Math.min(1, (m - (ref[b] - 42)) / 42))); }
+  return out;
+}
+const pos = () => playing ? (offset + ctx.currentTime - startAt) % buf.duration : offset;
+let lastPos = 0;
+function tick() { if (!playing) return; const w = wall(), p = pos(); if (w) { w.feed(bands(), Math.min(.3, ctx.outputLatency || 0)); if (p < lastPos - 1) w.playback({ playing: true, position: p }); } lastPos = p; raf = requestAnimationFrame(tick); }
+function track() { const w = wall(); if (w) w.track({ key: own ? 'own' + Date.now() : 'demo', title: '', artist: '', duration: buf.duration, lines: own ? [] : LINES }); }
+async function play() {
+  await init(); ctx.resume();
+  if (!buf) { const r = await fetch('demo.m4a'); buf = await ctx.decodeAudioData(await r.arrayBuffer()); track(); }
+  if (playing) return; node = ctx.createBufferSource(); node.buffer = buf; node.loop = true; node.connect(an); node.start(0, offset); startAt = ctx.currentTime; playing = true; lastPos = offset;
+  if (wall()) wall().playback({ playing: true, position: offset }); $('play').hidden = true; $('toggle').textContent = T('pause'); cancelAnimationFrame(raf); tick();
+}
+function pause() { if (!playing) return; offset = pos(); playing = false; node.stop(); if (wall()) wall().playback({ playing: false, position: offset }); $('play').hidden = false; $('toggle').textContent = T('play'); }
+$('play').onclick = () => { play(); count('try-play'); };
+$('toggle').onclick = () => playing ? pause() : (play(), count('try-play'));
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; await init(); ctx.resume();
+  try { const b = await ctx.decodeAudioData(await f.arrayBuffer()); pause(); buf = b; own = true; offset = 0; track(); play(); $('note').textContent = T('now') + f.name; count('try-own-song'); } catch (x) { $('note').textContent = T('bad'); }
+  e.target.value = '';
+};
+$('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else $('mac').requestFullscreen(); };
+if (!document.documentElement.requestFullscreen) $('full').hidden = true;
+document.addEventListener('fullscreenchange', () => { document.body.classList.toggle('full', !!document.fullscreenElement); fit(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+const clk = () => $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); clk(); setInterval(clk, 10000);
+
+// 見ている機械に合わせた出口
+const ua = navigator.userAgent, phone = /iPhone|iPad|Android/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+if (phone) { $('full').hidden = true; $('desk').hidden = true; $('phone').hidden = false; $('gp').textContent = T('gp'); }
+else { const el = /Windows/.test(ua) ? 'win-dl' : 'mac-dl'; $(el).classList.add('solid'); if (el === 'win-dl') $('desk').prepend($(el)); }
+$('send').onclick = async () => { const url = 'https://raykiku1016-hub.github.io/beatpaper/?from=try'; count('try-send'); try { if (navigator.share) await navigator.share({ title: 'Beatpaper', url }); else { await navigator.clipboard.writeText(url); $('send').textContent = T('copied'); } } catch (e) {} };
+</script>
+</body>
+</html>
