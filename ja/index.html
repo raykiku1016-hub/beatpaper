@@ -413,5 +413,6 @@ if (mob) {
     try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); sh.textContent = lang === "ja" ? "リンクをコピーしました" : "Link copied"; } } catch (e) {} };
 } else if (/Windows/i.test(ua)) { mac.classList.remove("solid"); win.classList.add("solid"); win.parentNode.insertBefore(win, mac); const st = document.getElementById("dl-store"); if (st) win.parentNode.insertBefore(st, win); }
 </script>
+<script defer src="../assets/count.js"></script>
 </body>
 </html>

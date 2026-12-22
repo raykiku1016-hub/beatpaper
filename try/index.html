@@ -155,5 +155,6 @@ if (phone) { $('full').hidden = true; $('desk').hidden = true; $('phone').hidden
 else { const el = /Windows/.test(ua) ? 'win-dl' : 'mac-dl'; $(el).classList.add('solid'); if (el === 'win-dl') $('desk').prepend($(el)); }
 $('send').onclick = async () => { const url = 'https://raykiku1016-hub.github.io/beatpaper/?from=try'; count('try-send'); try { if (navigator.share) await navigator.share({ title: 'Beatpaper', url }); else { await navigator.clipboard.writeText(url); $('send').textContent = T('copied'); } } catch (e) {} };
 </script>
+<script defer src="../assets/count.js"></script>
 </body>
 </html>
