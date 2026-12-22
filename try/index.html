@@ -81,7 +81,7 @@ input[type=file] { position:absolute; opacity:0; width:1px; height:1px; } input[
 <p class="note" id="note" role="status" style="margin-top:16px" data-t="note">Your song stays in this browser. It is not uploaded.</p>
 <section class="words">
   <label for="words" data-t="w1">Put your own words on the wallpaper</label>
-  <small id="wh" data-t="w2">One line at a time, up to 8 lines. They move with the song, like lyrics.</small>
+  <small id="wh" data-t="w2">Up to 8 lines, 40 characters each. They move with the song, like lyrics.</small>
   <textarea id="words" maxlength="330" spellcheck="false" aria-describedby="wh" data-p="wp" placeholder="happy birthday, Mia&#10;look outside&#10;it's snowing"></textarea>
   <div class="ctl"><button class="chip" id="wshow" data-t="w3">Show my words</button><button class="chip" id="wsend" data-t="w4">Get a link to send</button></div>
   <p class="note" id="wnote" role="status" style="text-align:left" data-t="w5">Your words stay in the link. We do not receive them.</p>
@@ -100,11 +100,11 @@ input[type=file] { position:absolute; opacity:0; width:1px; height:1px; } input[
 <script>
 'use strict';
 const $ = i => document.getElementById(i);
-const JA = { w1: '好きな言葉を、壁紙に流す', w2: '1 行ずつ、8 行まで。歌詞のように、曲に合わせて動きます。', w3: '言葉を流す', w4: '送るリンクを作る', w5: '言葉はリンクの中だけに入ります。こちらには届きません。', wc: 'リンクをコピーしました。開いた人の画面に、この言葉が流れます。', we: '先に言葉を入れてください。', wf: 'だれかがこの言葉を送ってくれました。再生を押してください。', wp: '誕生日おめでとう\n窓の外を見て\n雪が降ってる', wl: '下のリンクをコピーして送ってください。', about: 'アプリについて', h1: '再生を押すと、壁紙が動く。', lead: 'Mac と Windows の壁紙アプリ Beatpaper を、ブラウザーで動かしています。音を出してどうぞ。', play: '再生', pause: '止める', own: '自分の曲で試す', full: '全画面', note: '選んだ曲はこのブラウザーの中だけで使います。送信しません。', g1: '次は、自分のパソコンの壁紙に。', g2: 'アプリは、パソコンで流している曲に合わせて動き、見つかった曲は歌詞も出ます。この 7 つのルックはずっと無料です。', gp: 'Beatpaper は Mac と Windows のアプリです。パソコンにリンクを送って、そちらで開いてください。', mac: 'Mac 版をダウンロード', win: 'Microsoft Store で入手', send: 'リンクをパソコンに送る', copied: 'リンクをコピーしました。', bad: 'この曲は開けませんでした。mp3・m4a・wav を選んでください。', now: '再生中: ' };
-const EN = { wc: 'Link copied. Your words will play on their screen.', we: 'Type a few words first.', wf: 'Someone sent you these words. Press play.', wl: 'Copy this link and send it:', play: 'Play', pause: 'Pause', gp: 'Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.', copied: 'Link copied.', bad: 'That file could not be opened. Try an mp3, m4a or wav.', now: 'Playing: ' };
+const JA = { w1: '好きな言葉を、壁紙に流す', wt: '長い行は 40 字まで、行は 8 行までにしました。', w2: '1 行 40 字、8 行まで。歌詞のように、曲に合わせて動きます。', w3: '言葉を流す', w4: '送るリンクを作る', w5: '言葉はリンクの中だけに入ります。こちらには届きません。', wc: 'リンクをコピーしました。開いた人の画面に、この言葉が流れます。', we: '先に言葉を入れてください。', wf: 'だれかがこの言葉を送ってくれました。再生を押してください。', wp: '誕生日おめでとう\n窓の外を見て\n雪が降ってる', wl: '下のリンクをコピーして送ってください。', about: 'アプリについて', h1: '再生を押すと、壁紙が動く。', lead: 'Mac と Windows の壁紙アプリ Beatpaper を、ブラウザーで動かしています。音を出してどうぞ。', play: '再生', pause: '止める', own: '自分の曲で試す', full: '全画面', note: '選んだ曲はこのブラウザーの中だけで使います。送信しません。', g1: '次は、自分のパソコンの壁紙に。', g2: 'アプリは、パソコンで流している曲に合わせて動き、見つかった曲は歌詞も出ます。この 7 つのルックはずっと無料です。', gp: 'Beatpaper は Mac と Windows のアプリです。パソコンにリンクを送って、そちらで開いてください。', mac: 'Mac 版をダウンロード', win: 'Microsoft Store で入手', send: 'リンクをパソコンに送る', copied: 'リンクをコピーしました。', bad: 'この曲は開けませんでした。mp3・m4a・wav を選んでください。', now: '再生中: ' };
+const EN = { w5: 'Your words stay in the link. We do not receive them.', wt: 'Shortened to 40 characters a line and 8 lines.', wc: 'Link copied. Your words will play on their screen.', we: 'Type a few words first.', wf: 'Someone sent you these words. Press play.', wl: 'Copy this link and send it:', play: 'Play', pause: 'Pause', gp: 'Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.', copied: 'Link copied.', bad: 'That file could not be opened. Try an mp3, m4a or wav.', now: 'Playing: ' };
 const ja = /^ja/.test(new URLSearchParams(location.search).get('lang') || navigator.language || '');
 const T = k => (ja ? JA : EN)[k];
-if (ja) { document.documentElement.lang = 'ja'; document.querySelectorAll('header a').forEach(a => a.href = '../ja/'); document.querySelectorAll('[data-t]').forEach(e => { if (JA[e.dataset.t]) e.textContent = JA[e.dataset.t]; }); $('words').placeholder = JA.wp; }
+if (ja) { document.documentElement.lang = 'ja'; document.querySelectorAll('header a').forEach(a => a.href = '../ja/'); document.querySelectorAll('[data-t]').forEach(e => { if (JA[e.dataset.t]) e.textContent = JA[e.dataset.t]; }); $('words').placeholder = JA.wp; document.title = 'ブラウザーで試す Beatpaper｜曲に合わせて動く壁紙'; $('play').setAttribute('aria-label', '再生'); $('looks').setAttribute('aria-label', 'ルック'); }
 const count = p => { try { window.goatcounter && goatcounter.count({ path: p, title: p, event: true }); } catch (e) {} };
 
 const P = { ember: ['#0A1424','#2A4D7A','#E07A3F','#F2E3C6'], deepsea: ['#001219','#005F73','#0A9396','#94D2BD','#E9F5EF'], midnight: ['#05070D','#22406E','#5F8FC9','#CFE0F5','#E6EEF8'], noir: ['#09090A','#9B2226','#CA6702','#E9D8A6'], forest: ['#0B1611','#2E6F40','#D4A017','#EDE6CF'], cobalt: ['#050B1F','#1E3FAE','#F2A541','#EAF0FF'], matcha: ['#0E140D','#55704A','#A9C47F','#EFF3E3'] };
@@ -143,6 +143,7 @@ function track() { const w = wall(); if (w) w.track({ key: (own ? 'own' : 'demo'
 // 自分の言葉：打った行を、歌詞と同じ間で順に出す（足りなければくり返す）。送る時はリンクの # の後ろに入れる（# の後ろはサーバーに送られない）
 let mine = [];
 const clean = s => s.replace(/(https?:\/\/|www\.)\S*/gi, '').split('\n').map(x => [...x.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, ' ').trim()].slice(0, 40).join('')).filter(Boolean).slice(0, 8);
+const take = () => { const v = $('words').value, a = clean(v), l = v.split('\n').map(x => x.trim()).filter(Boolean), cut = a.length > 0 && (l.length > 8 || l.some(x => [...x].length > 40)); if (cut) $('words').value = a.join('\n'); return [a, cut]; };
 const timed = () => { const at = own ? Array.from({ length: Math.min(200, Math.max(1, Math.floor((buf.duration - .4) / 4.1))) }, (_, i) => .4 + i * 4.1) : LINES.map(l => l.t); return at.map((t, i) => ({ t, text: mine[i % mine.length] })); };
 const pack = a => btoa(String.fromCharCode(...new TextEncoder().encode(a.join('\n')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unpack = s => { try { return clean(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); } catch (e) { return []; } };
@@ -151,7 +152,7 @@ async function play() {
   await init(); ctx.resume();
   if (!buf) { const r = await fetch('demo.m4a'); buf = await ctx.decodeAudioData(await r.arrayBuffer()); track(); }
   if (playing) return; node = ctx.createBufferSource(); node.buffer = buf; node.loop = true; node.connect(an); node.start(0, offset); startAt = ctx.currentTime; playing = true; lastPos = offset;
-  if (wall()) wall().playback({ playing: true, position: offset }); $('play').hidden = true; $('toggle').textContent = T('pause'); cancelAnimationFrame(raf); tick();
+  if (wall()) wall().playback({ playing: true, position: offset }); if (document.activeElement === $('play')) $('toggle').focus({ preventScroll: true }); $('play').hidden = true; $('toggle').textContent = T('pause'); cancelAnimationFrame(raf); tick();
 }
 function pause() { if (!playing) return; offset = pos(); playing = false; node.stop(); if (wall()) wall().playback({ playing: false, position: offset }); $('play').hidden = false; $('toggle').textContent = T('play'); }
 $('play').onclick = () => { play(); count('try-play'); };
@@ -161,11 +162,11 @@ $('file').onchange = async e => {
   try { const b = await ctx.decodeAudioData(await f.arrayBuffer()); pause(); buf = b; own = true; offset = 0; track(); play(); $('note').textContent = T('now') + f.name; count('try-own-song'); } catch (x) { $('note').textContent = T('bad'); }
   e.target.value = '';
 };
-$('wshow').onclick = async () => { const a = clean($('words').value); if (!a.length) { $('wnote').textContent = T('we'); $('words').focus(); return; } useWords(a); offset = playing ? offset : 0; await play(); $('mac').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); count('try-look-words'); };
+$('wshow').onclick = async () => { const [a, cut] = take(); if (!a.length) { $('wnote').textContent = T('we'); $('words').focus(); return; } $('wnote').textContent = cut ? T('wt') : T('w5'); useWords(a); offset = playing ? offset : 0; await play(); $('mac').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); count('try-look-words'); };
 $('wsend').onclick = async () => {
-  const a = clean($('words').value); if (!a.length) { $('wnote').textContent = T('we'); $('words').focus(); return; }
+  const [a, cut] = take(); if (!a.length) { $('wnote').textContent = T('we'); $('words').focus(); return; }
   const url = 'https://raykiku1016-hub.github.io/beatpaper/try/?utm_source=words' + (look ? '&look=' + LOOKS[look][1] : '') + '#w=' + pack(a); count('try-look-sendwords');
-  try { if (phone && navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); $('wnote').textContent = T('wc'); } } catch (e) { if (e.name !== 'AbortError') $('wnote').textContent = T('wl') + ' ' + url; }
+  try { if (phone && navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); $('wnote').textContent = (cut ? T('wt') + ' ' : '') + T('wc'); } } catch (e) { if (e.name !== 'AbortError') $('wnote').textContent = T('wl') + ' ' + url; }
 };
 { const m = /^#w=([\w-]{1,1800})$/.exec(location.hash), a = m ? unpack(m[1]) : []; if (a.length) { mine = a; $('words').value = a.join('\n'); $('note').textContent = T('wf'); } }
 $('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else $('mac').requestFullscreen(); };
@@ -178,7 +179,7 @@ const clk = () => $('clock').textContent = new Date().toLocaleTimeString([], { h
 const ua = navigator.userAgent, phone = /iPhone|iPad|Android/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
 if (phone) { $('full').hidden = true; $('desk').hidden = true; $('phone').hidden = false; $('gp').textContent = T('gp'); }
 else { const el = /Windows/.test(ua) ? 'win-dl' : 'mac-dl'; $(el).classList.add('solid'); if (el === 'win-dl') $('desk').prepend($(el)); }
-$('send').onclick = async () => { const url = 'https://raykiku1016-hub.github.io/beatpaper/?from=try'; count('try-send'); try { if (navigator.share) await navigator.share({ title: 'Beatpaper', url }); else { await navigator.clipboard.writeText(url); $('send').textContent = T('copied'); } } catch (e) {} };
+$('send').onclick = async () => { const url = 'https://raykiku1016-hub.github.io/beatpaper/' + (ja ? 'ja/' : '') + '?from=try'; count('try-send'); try { if (navigator.share) await navigator.share({ title: 'Beatpaper', url }); else { await navigator.clipboard.writeText(url); $('send').textContent = T('copied'); } } catch (e) {} };
 </script>
 <script defer src="../assets/count.js"></script>
 </body>

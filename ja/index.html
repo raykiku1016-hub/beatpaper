@@ -155,7 +155,7 @@ nav a.l:hover { opacity: 1; }
 .btn.solid, .btn:hover { background: var(--paper); color: var(--ink); }
 .btn.solid:hover { background: #fff; }
 header { position: relative; padding-top: 64px; }
-.stage { position: relative; height: min(62svh, 56.25vw); min-height: 240px; overflow: hidden; }
+.stage { position: relative; height: min(38svh, 56.25vw); min-height: 240px; overflow: hidden; }
 .stage video, .stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(0deg, #0a0a0a, #0a0a0a00); }
 header .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; padding-top: 8px; }
@@ -200,6 +200,7 @@ footer a { text-decoration: none; opacity: .9; }
 footer a:hover { opacity: 1; }
 #phone { display: none; margin-top: 6px; font-size: 15px; color: #e6e0d4; max-width: 30em; }
 @media (max-width: 760px) {
+  h1 { font-size: min(38px, 8.6vw); }
   nav a.l { display: none; }
   .three, .plans, .steps, .front, .faq { grid-template-columns: 1fr; }
   .three > div { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; }
@@ -208,10 +209,13 @@ footer a:hover { opacity: 1; }
   section { padding: 68px 0; }
   .strip { grid-auto-columns: 132px; } .look img { width: 132px; height: 198px; }
 }
+@media (min-width: 761px) and (max-height: 860px) { h1 { font-size: clamp(38px, 4.6vw, 60px); margin: 10px 0 12px; } .cta { margin-top: 20px; } }
+.skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 12px; z-index: 20; background: var(--paper); color: var(--ink); padding: 10px 16px; }
 @media (prefers-reduced-motion: reduce) { .stage video { display: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">本文へ</a>
 <nav><div class="wrap">
   <a class="logo" href="#top" lang="en">BEATPAPER</a>
   <a class="l caps" href="#collections" data-i="nav1">コレクション</a>
@@ -222,6 +226,7 @@ footer a:hover { opacity: 1; }
   <a id="lang" href="../" hreflang="en" lang="en" aria-label="English page">English</a>
 </div></nav>
 
+<main id="main">
 <header id="top">
   <div class="stage">
   <img class="poster" src="../assets/hero.jpg" fetchpriority="high" alt="Night Map の壁紙：オレンジに光る東京の街と、デスクトップに流れる歌詞">
@@ -365,13 +370,14 @@ footer a:hover { opacity: 1; }
   </div>
 </div></section>
 
+</main>
 <footer><div class="wrap">
   <span class="logo caps" style="margin-right:auto">BEATPAPER</span>
   <a href="https://www.instagram.com/beatpaper.app/">Instagram</a>
   <a href="https://x.com/beatpaper_app">X</a>
   <a href="https://raykiku.gumroad.com/l/kqwst">Gumroad</a>
   <a href="#rights">権利者の方へ</a>
-  <a href="../privacy/" data-i="priv">プライバシー</a>
+  <a href="../privacy/#ja" data-i="priv">プライバシー</a>
   <a href="../" hreflang="en" lang="en">English</a>
   <p style="flex-basis:100%;margin:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px"><span class="caps dim">ガイド</span><a href="../guides/lyrics-on-desktop/" hreflang="en" lang="en">Lyrics on your desktop（英語）</a><a href="../guides/live-wallpaper-that-reacts-to-music/" hreflang="en" lang="en">Live wallpaper that reacts to music（英語）</a><a href="../guides/music-wallpaper-not-reacting-to-sound/" hreflang="en" lang="en">Wallpaper not reacting to sound?（英語）</a><a href="../guides/live-wallpaper-mac/" hreflang="en" lang="en">Live wallpaper on Mac（英語）</a></p>
   <p class="dim" data-i="legal" style="flex-basis:100%;margin:0;font-size:13px;line-height:1.7">Night Map：地図のデータ © <a href="https://www.openstreetmap.org/copyright" style="text-decoration:underline">OpenStreetMap contributors</a>。天気：MET Norway のデータ（CC BY 4.0）。歌詞：LRCLIB（みんなで作る公開データベース）。歌詞の権利はそれぞれの権利者にあります。Spotify、Apple Music、YouTube、Mac、Windows は、それぞれの会社の商標です。Beatpaper はこれらの会社と提携していません。Beatpaper は 13 歳未満のお子さま向けではありません。</p>
@@ -404,11 +410,13 @@ cols();
   document.querySelectorAll('a[href*="gumroad.com/l/"]').forEach(a => { const u = new URL(a.href);
     u.searchParams.set("utm_source", src); ["utm_medium", "utm_campaign"].forEach(k => { if (q.get(k)) u.searchParams.set(k, q.get(k)); }); a.href = u.toString(); });
 } catch (e) {} })();
+// 動きを減らす設定の人には、Player の動画を止めて操作のボタンを出す
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("#player video").forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
 // 使っている機械に合うボタンを目立たせる。スマホでは「パソコンに送る」を出す
 const ua = navigator.userAgent, mob = /iPhone|iPad|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
 const mac = document.getElementById("dl-mac"), win = document.getElementById("dl-win"), sh = document.getElementById("share");
 if (mob) {
-  mac.classList.remove("solid"); sh.hidden = false; sh.classList.add("solid"); mac.parentNode.prepend(document.getElementById("try")); /* スマホでは入れられないので、試すを先に */ document.getElementById("phone").style.display = "block";
+  const cta = mac.parentNode, ph = document.getElementById("phone"); sh.hidden = false; sh.classList.add("solid"); cta.prepend(sh, document.getElementById("try")); cta.before(ph); ph.style.display = "block"; ["dl-mac", "dl-win", "dl-store"].forEach(i => document.getElementById(i).style.display = "none"); /* スマホでは入れられないので、案内 → 送る → 試す。入れるボタンは出さない */
   sh.onclick = async () => { const d = {title: "Beatpaper", text: "Beatpaper — live music wallpaper for Mac & Windows", url: location.origin + location.pathname + "?utm_source=" + encodeURIComponent(new URLSearchParams(location.search).get("utm_source") || "direct") + "&utm_medium=sendself"};
     try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); sh.textContent = lang === "ja" ? "リンクをコピーしました" : "Link copied"; } } catch (e) {} };
 } else if (/Windows/i.test(ua)) { mac.classList.remove("solid"); win.classList.add("solid"); win.parentNode.insertBefore(win, mac); const st = document.getElementById("dl-store"); if (st) win.parentNode.insertBefore(st, win); }
