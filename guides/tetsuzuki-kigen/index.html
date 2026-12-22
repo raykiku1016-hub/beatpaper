@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>引っ越し・退職の手続き 期限の計算</title>
+<meta name="description" content="引っ越しの日か退職の日を入れると、手続きの期限が日付順に並びます。公式ページの出典つき。入れた日付は送信しません。">
+<link rel="canonical" href="https://raykiku1016-hub.github.io/beatpaper/guides/tetsuzuki-kigen/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://raykiku1016-hub.github.io/beatpaper/guides/tetsuzuki-kigen/">
+<meta property="og:title" content="引っ越し・退職の手続き、いつまで？"><meta property="og:description" content="日付を入れると、手続きの期限が早い順に並びます。">
+<script defer src="../../assets/count.js"></script>
+<style>
+:root{--ink:#16243a;--sub:#55627a;--line:#d5dce6;--bg:#fff;--tint:#eef3f9;--red:#c0282d;--btn:#1d4f91}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;word-break:auto-phrase}
+main{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:clamp(25px,6vw,36px);line-height:1.35;margin:0 0 10px;text-wrap:balance}
+p{margin:0}.lead{color:var(--sub);margin-bottom:28px}
+form{background:var(--tint);border-radius:14px;padding:22px 20px}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}fieldset:last-of-type{margin:0}
+legend,.lab{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.pick input{accent-color:var(--btn);width:18px;height:18px;margin:0}
+.pick label:has(:checked){border-color:var(--btn);box-shadow:inset 0 0 0 1px var(--btn)}
+input[type=date]{font:inherit;font-size:18px;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%;max-width:260px}
+:focus-visible{outline:3px solid #7fb0ee;outline-offset:2px}
+.hide{display:none!important}
+h2{font-size:21px;margin:40px 0 4px}
+ol{list-style:none;margin:16px 0 0;padding:0}
+li{display:grid;grid-template-columns:128px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.d{font-variant-numeric:tabular-nums;line-height:1.3}.d b{display:block;font-size:25px;letter-spacing:-.01em;white-space:nowrap}
+.d span{font-size:14px;color:var(--sub)}.near b,.near span{color:var(--red)}
+h3{font-size:18px;margin:0 0 4px;line-height:1.5}
+.n{font-size:15px;color:var(--sub)}.n a,.src{color:var(--btn)}.src{font-size:14px;display:inline-block;padding:4px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer}
+button.b{background:#fff;color:var(--btn)}
+.warn{color:var(--red);font-weight:700;margin-top:14px}
+.box{margin-top:36px;font-size:15px;color:var(--sub)}.box ul{padding-left:1.3em;margin:6px 0 0}.box ul li{display:list-item;border:0;padding:2px 0}
+.box a{color:var(--btn)}.box h2{color:var(--ink);font-size:18px;margin:0}
+@media(max-width:520px){li{grid-template-columns:1fr;gap:4px}.d{display:flex;align-items:baseline;gap:10px}.acts button{width:100%}}
+@media print{form,.acts{display:none}main{padding:0}li{break-inside:avoid}}
+</style></head><body><main>
+<h1>引っ越し・退職の手続き、いつまで？</h1>
+<p class="lead">日付を入れると、期限が早い順に並びます。入れた日付は、このページの外に送りません。</p>
+<form id="f" onsubmit="return false">
+<fieldset><legend>どちらの手続きですか</legend><div class="pick">
+<label><input type="radio" name="k" value="move" checked>引っ越し</label><label><input type="radio" name="k" value="quit">退職</label></div></fieldset>
+<fieldset><label class="lab" for="d" id="dl">引っ越しの日</label><input type="date" id="d" min="2026-11-01" max="2027-12-31"></fieldset>
+<fieldset data-k="move"><legend>引っ越し先</legend><div class="pick">
+<label><input type="radio" name="to" value="other" checked>ほかの市区町村</label><label><input type="radio" name="to" value="same">同じ市区町村の中</label></div></fieldset>
+<fieldset data-k="move"><legend>当てはまるもの</legend><div class="pick">
+<label><input type="checkbox" name="card" checked>マイナンバーカード</label><label><input type="checkbox" name="lic" checked>運転免許証</label><label><input type="checkbox" name="car">自分の車</label><label><input type="checkbox" name="kid">児童手当を受けている</label></div></fieldset>
+<fieldset data-k="quit"><legend>次の仕事</legend><div class="pick">
+<label><input type="radio" name="next" value="gap" checked>まだ・間が空く</label><label><input type="radio" name="next" value="soon">退職の翌日から働く</label></div></fieldset>
+<fieldset data-k="quit"><legend>当てはまるもの</legend><div class="pick">
+<label><input type="checkbox" name="dc">企業型の確定拠出年金がある</label></div></fieldset>
+</form>
+<section id="out" aria-live="polite"></section>
+<section class="box"><h2>日付の出し方</h2><ul>
+<li>期限の日が土日・祝日・年末年始（12/29〜1/3）なら、その前の平日を出しています（退職の日より前になる時は、次の平日）。</li>
+<li>数え方が公式ページに書かれていないものは、早いほうの日にしています。</li>
+<li>2026年12月22日に公式ページで確かめました。決まりは変わることがあります。</li>
+<li>窓口や必要な書類は、住んでいる所や会社で違います。行く前に、市区町村や窓口のページも見てください。</li>
+<li>このページが開かれた回数だけを、合計で数えています。日付や選んだ内容は含みません。<a href="../../privacy/">プライバシー</a></li></ul>
+<p style="margin-top:16px">作った人：<a href="https://note.com/otona_tetsuzuki">note「大人の手続きノート」</a></p></section>
+</main>
+<script>
+const HOL=new Set('2026-11-03 2026-11-23 2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23'.split(' '));
+const N='https://note.com/otona_tetsuzuki/n/';
+// 日付は全部 UTC の 0 時で持つ（夏時間や時差でずれないように）
+const P=s=>new Date(s+'T00:00:00Z'),I=d=>d.toISOString().slice(0,10),add=(d,n)=>new Date(+d+n*864e5);
+const addM=(d,m)=>{const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+m,1)),e=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate();x.setUTCDate(Math.min(d.getUTCDate(),e));return x};
+const off=d=>{const w=d.getUTCDay(),md=I(d).slice(5);return w===0||w===6||HOL.has(I(d))||md>='12-29'||md<='01-03'};
+const open=d=>{while(off(d))d=add(d,-1);return d};
+const biz=(d,n)=>{while(n>0){d=add(d,-1);if(!off(d))n--}return d};
+function calc(o){const b=P(o.date),r=[],u=[];
+ const safe=d=>{let x=open(d);if(d>b&&x<=b){x=d;while(off(x))x=add(x,1)}return x};
+ const it=(d,t,n,s,a)=>r.push({d:safe(d),raw:d,t,n,s,a});
+ if(o.k==='move'){const ot=o.to==='other';
+  it(biz(b,7),'郵便の転送を頼む','登録に3〜7営業日かかります。転送は、届け出た日から1年間です。',['日本郵便','https://www.post.japanpost.jp/service/receive/relocation/']);
+  if(ot)it(b,'転出届を出す（今までの役所）','受付が始まる日は役所で違います（1か月前から、14日前からなど）。オンラインの受付が止まっている時もあるので、先に役所のページを見てください。',['さいたま市','https://www.city.saitama.lg.jp/007/004/001/p001393.html']);
+  it(add(b,14),ot?'転入届を出す（新しい役所）':'転居届を出す（役所）','住み始めてから14日以内です。住む前には出せません。'+(o.card?'マイナンバーカードも持って行き、同じ日に住所を書きかえます。':''),ot?['中央区','https://www.city.chuo.lg.jp/a0012/kurashi/touroku/juuminidou/tennyuu/mynocd-nashi/tennyu.html']:['京都市','https://www.city.kyoto.lg.jp/sogo/page/0000246814.html'],['引っ越しの役所手続きの記事（100円）',N+'nbf8a61678cd2']);
+  if(ot&&o.kid)it(add(b,15),'児童手当を申請する（新しい役所）','転出予定日の翌日から15日以内です。引っ越しの日と転出予定日が同じ時の日付です。遅れると、受け取れない月が出ることがあります。',['世田谷区','https://www.city.setagaya.lg.jp/02413/18187.html']);
+  if(o.car)it(add(b,14),'車検証の住所を変える（運輸支局）','引っ越しから15日以内です。普通の車の期限で、軽自動車は窓口が違います。先に車庫証明が要る地域があります。',['国土交通省','https://www.jidoushatouroku-portal.mlit.go.jp/jidousha/kensatoroku/faq/index.html'],['車の手続きの記事（100円）',N+'n5c5cb1aae659']);
+  if(ot&&o.card)u.push(['マイナンバーカードを使い続ける手続き','転入届と同じ日に済ませるのが安全です。転出予定日から30日を過ぎて転入届を出した時や、転入届から90日のうちに手続きをしなかった時は、カードが使えなくなります。',['さいたま市','https://www.city.saitama.lg.jp/001/001/008/p095170.html']]);
+  if(o.lic)u.push(['運転免許証の住所を変える（警察署）','日数の決まりはなく、「速やかに」とされています。新しい住所が分かるものを持って行きます。',['埼玉県警察','https://www.police.pref.saitama.lg.jp/f0110/menkyo/kisaihenko.html']]);
+  u.push(['国民年金に自分で入っている人','マイナンバーと年金の番号が結び付いていれば、住所変更の届け出は原則いりません。',['日本年金機構','https://www.nenkin.go.jp/service/kokunen/kanyu/20120803.html']]);
+ }else{
+  if(o.next==='gap'){
+   it(add(b,5),'健康保険①：家族の扶養に入る','①〜③のどれか1つを選びます。家族の会社が、5日以内に届け出ます。退職が決まったら、早めに家族の会社へ聞いてください。',['日本年金機構','https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20141202.html']);
+   it(add(b,14),'健康保険②：国民健康保険に入る（役所）','退職日の翌日から14日以内です。会社の都合で辞めた人は、保険料が安くなることがあります。',['神戸市','https://faq.city.kobe.lg.jp/faq/show/1722?site_domain=default'],['会社の都合で辞めた人の国保の記事（100円）',N+'n834ef1bba4ec']);
+   it(add(b,20),'健康保険③：今の保険を続ける（任意継続）','退職日の翌日から20日以内に、書類が届く必要があります。辞める前に2か月以上入っていた人が使えます。協会けんぽの期限です。',['協会けんぽ','https://www.kyoukaikenpo.or.jp/benefit/voluntary_continuation/']);
+   it(add(b,14),'国民年金に切り替える（役所）','退職日の翌日から14日以内です。20歳から59歳までの人が対象です。配偶者の扶養に入る人は、配偶者の会社に聞きます。',['日本年金機構','https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-04.html'],['国民年金の切り替えの記事（100円）',N+'n2de458b36f54']);
+   it(addM(b,12),'失業給付を受け終える（原則）','受け取れるのは、退職日の翌日から1年の間だけです。申し込みが遅いと、残りを受け取れないことがあります。離職票が届いたら、すぐハローワークへ。',['ハローワーク','https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html'],['失業給付の申請の記事（100円）',N+'n07b6706b2595']);
+  }else u.push(['健康保険と厚生年金','翌日から次の会社で入るなら、手続きは次の会社がします。加入の条件に当てはまるかは、次の会社に聞いてください。']);
+  it(addM(b,1),'源泉徴収票が届いているか見る','会社は、退職から1か月以内に渡す決まりです。届いていなければ、会社に頼みます。',['国税庁','https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7411.htm'],['書類が届かない時の記事（100円）',N+'nd175f313bbc4']);
+  if(o.dc)it(addM(b,6),'企業型の年金を移す','6か月以内に移さないと、国民年金基金連合会に自動で移されます。',['iDeCo公式サイト','https://www.ideco-koushiki.jp/retirement/'],['企業型の年金の記事（100円）',N+'na8fe1b77268b']);
+  if(o.next==='gap')u.push([`年内に再就職しない時の、税金の還付`,`${b.getUTCFullYear()+1}年1月1日から5年間、申告できます。給料から引かれた税金が戻ることがあります。`,['国税庁','https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1910.htm']]);
+ }
+ r.sort((a,b)=>a.d-b.d);return{r,u}}
+const W='日月火水木金土',E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const jd=d=>`${d.getUTCMonth()+1}月${d.getUTCDate()}日`;
+function ics(r){const q=s=>s.replace(/[\\;,]/g,'\\$&'),z=d=>I(d).replace(/-/g,''),fold=l=>{let o='',n=0;for(const c of l){const k=new TextEncoder().encode(c).length;if(n+k>73){o+='\r\n ';n=1}o+=c;n+=k}return o};
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//otona-tetsuzuki//kigen//JA',...r.flatMap((x,i)=>['BEGIN:VEVENT','UID:'+z(x.d)+'-'+i+'-'+Date.now()+'@kigen','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+z(x.d),'DTEND;VALUE=DATE:'+z(add(x.d,1)),'SUMMARY:'+q('【この日まで】'+x.t),'DESCRIPTION:'+q(x.n+' '+x.s[1]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x.t),'TRIGGER:-P2DT15H','END:VALARM','END:VEVENT']),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
+if(typeof document!=='undefined'){const f=document.getElementById('f'),out=document.getElementById('out'),di=document.getElementById('d');
+ const lk=(a,c)=>a?`<br><a class="${c}" href="${a[1]}" target="_blank" rel="noopener">${E(a[0])}</a>`:'';
+ function draw(){const o=Object.fromEntries([...f.elements].filter(e=>e.name&&(e.type==='radio'?e.checked:1)).map(e=>[e.name,e.type==='checkbox'?e.checked:e.value]));
+  f.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('hide',e.dataset.k!==o.k));
+  document.getElementById('dl').textContent=o.k==='move'?'引っ越しの日':'退職の日（最後に会社にいた日ではなく、退職した日）';
+  o.date=di.value;if(!o.date){out.innerHTML='';return}
+  if(o.date<di.min||o.date>di.max){out.innerHTML='<p class="warn">2026年11月1日から2027年12月31日までの日付を入れてください。</p>';return}
+  const n=new Date(),t=P(`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`),{r,u}=calc(o);
+  const li=x=>{const g=Math.round((x.d-t)/864e5);return`<li><div class="d${g<=7?' near':''}"><b>${jd(x.d)}</b><span>${x.d.getUTCFullYear()}年・${W[x.d.getUTCDay()]}曜${g<0?'・過ぎています':g===0?'・今日':'・あと'+g+'日'}</span></div><div><h3>${E(x.t)}</h3><p class="n">${E(x.n)}${g<0?'過ぎていても、まず窓口に聞いてください。':''}${lk(x.s&&['出典：'+x.s[0],x.s[1]],'src')}${lk(x.a,'src')}</p></div></li>`};
+  out.innerHTML=`<h2>この日までに済ませる</h2><ol>${r.map(li).join('')}</ol><div class="acts"><button id="ic">カレンダーに入れる</button><button class="b" id="pr">印刷する</button></div>`+(r.some(x=>x.raw.getUTCFullYear()>2027)?'<p class="n">2028年の祝日は、まだ計算に入れていません。</p>':'')+(u.length?`<h2>日付で決まらないもの</h2><ol>${u.map(x=>`<li><div class="d"><span>早めに</span></div><div><h3>${E(x[0])}</h3><p class="n">${E(x[1])}${lk(x[2]&&['出典：'+x[2][0],x[2][1]],'src')}</p></div></li>`).join('')}</ol>`:'');
+  document.getElementById('ic').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics(r)],{type:'text/calendar'}));a.download='tetsuzuki-kigen.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+  document.getElementById('pr').onclick=()=>print()}
+ f.addEventListener('input',draw);draw()}
+</script></body></html>
