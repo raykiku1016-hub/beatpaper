@@ -235,6 +235,7 @@ footer a:hover { opacity: 1; }
       <a class="btn solid" id="dl-mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac" data-i="dlmac">Download for Mac</a>
       <a class="btn" id="dl-win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win" data-i="dlwin">Download for Windows</a>
       <a class="store" id="dl-store" href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct" data-goatcounter-click="download-win-store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Download from the Microsoft Store" width="190" height="52"></a>
+      <a class="btn" id="try" href="try/" data-goatcounter-click="try-open" data-i="try">Try it in your browser</a>
       <button class="btn" id="share" data-goatcounter-click="sendself-share" hidden data-i="share">Send the link to my computer</button>
     </div>
     <p class="dim" style="font-size:15px" data-i="price">Free to start · Pro is $4.99 once, no subscription</p>
@@ -407,7 +408,7 @@ cols();
 const ua = navigator.userAgent, mob = /iPhone|iPad|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
 const mac = document.getElementById("dl-mac"), win = document.getElementById("dl-win"), sh = document.getElementById("share");
 if (mob) {
-  mac.classList.remove("solid"); sh.hidden = false; sh.classList.add("solid"); document.getElementById("phone").style.display = "block";
+  mac.classList.remove("solid"); sh.hidden = false; sh.classList.add("solid"); mac.parentNode.prepend(document.getElementById("try")); /* スマホでは入れられないので、試すを先に */ document.getElementById("phone").style.display = "block";
   sh.onclick = async () => { const d = {title: "Beatpaper", text: "Beatpaper — live music wallpaper for Mac & Windows", url: location.origin + location.pathname + "?utm_source=" + encodeURIComponent(new URLSearchParams(location.search).get("utm_source") || "direct") + "&utm_medium=sendself"};
     try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); sh.textContent = lang === "ja" ? "リンクをコピーしました" : "Link copied"; } } catch (e) {} };
 } else if (/Windows/i.test(ua)) { mac.classList.remove("solid"); win.classList.add("solid"); win.parentNode.insertBefore(win, mac); const st = document.getElementById("dl-store"); if (st) win.parentNode.insertBefore(st, win); }

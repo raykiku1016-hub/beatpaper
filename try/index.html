@@ -91,9 +91,9 @@ input[type=file] { position:absolute; opacity:0; width:1px; height:1px; } input[
 const $ = i => document.getElementById(i);
 const JA = { about: 'アプリについて', h1: '再生を押すと、壁紙が動く。', lead: 'Mac と Windows の壁紙アプリ Beatpaper を、ブラウザーで動かしています。音を出してどうぞ。', play: '再生', pause: '止める', own: '自分の曲で試す', full: '全画面', note: '選んだ曲はこのブラウザーの中だけで使います。送信しません。', g1: '次は、自分のパソコンの壁紙に。', g2: 'アプリは、パソコンで流している曲に合わせて動き、見つかった曲は歌詞も出ます。この 7 つのルックはずっと無料です。', gp: 'Beatpaper は Mac と Windows のアプリです。パソコンにリンクを送って、そちらで開いてください。', mac: 'Mac 版をダウンロード', win: 'Microsoft Store で入手', send: 'リンクをパソコンに送る', copied: 'リンクをコピーしました。', bad: 'この曲は開けませんでした。mp3・m4a・wav を選んでください。', now: '再生中: ' };
 const EN = { play: 'Play', pause: 'Pause', gp: 'Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.', copied: 'Link copied.', bad: 'That file could not be opened. Try an mp3, m4a or wav.', now: 'Playing: ' };
-const ja = /^ja/.test(navigator.language || '');
+const ja = /^ja/.test(new URLSearchParams(location.search).get('lang') || navigator.language || '');
 const T = k => (ja ? JA : EN)[k];
-if (ja) { document.documentElement.lang = 'ja'; document.querySelectorAll('[data-t]').forEach(e => { if (JA[e.dataset.t]) e.textContent = JA[e.dataset.t]; }); }
+if (ja) { document.documentElement.lang = 'ja'; document.querySelectorAll('header a').forEach(a => a.href = '../ja/'); document.querySelectorAll('[data-t]').forEach(e => { if (JA[e.dataset.t]) e.textContent = JA[e.dataset.t]; }); }
 const count = p => { try { window.goatcounter && goatcounter.count({ path: p, title: p, event: true }); } catch (e) {} };
 
 const P = { ember: ['#0A1424','#2A4D7A','#E07A3F','#F2E3C6'], deepsea: ['#001219','#005F73','#0A9396','#94D2BD','#E9F5EF'], midnight: ['#05070D','#22406E','#5F8FC9','#CFE0F5','#E6EEF8'], noir: ['#09090A','#9B2226','#CA6702','#E9D8A6'], forest: ['#0B1611','#2E6F40','#D4A017','#EDE6CF'], cobalt: ['#050B1F','#1E3FAE','#F2A541','#EAF0FF'], matcha: ['#0E140D','#55704A','#A9C47F','#EFF3E3'] };
