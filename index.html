@@ -124,245 +124,357 @@
 }
 </script>
 <link rel="icon" href="assets/icon.png">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
 <style>
-:root { --ink: #0a0a0a; --ink2: #121212; --paper: #efe9dd; --dim: #b9b3a6; --line: #2a2926; --air: #e8874a; }
-* { box-sizing: border-box; margin: 0; }
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
-body { background: var(--ink); color: var(--paper); font: 400 17px/1.65 Inter, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-.serif { font-family: "Bodoni Moda", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 500; font-variation-settings: "opsz" 11; letter-spacing: 0; }
-:lang(ja) .serif { font-weight: 600; letter-spacing: .01em; line-height: 1.3; }
-.caps { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
-.dim { color: var(--dim); }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-nav { position: fixed; inset: 0 0 auto 0; z-index: 10; background: #0a0a0ad9; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #ffffff10; }
-nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-nav .logo { font-weight: 600; letter-spacing: .3em; font-size: 13px; text-decoration: none; margin-right: auto; }
-nav a.l { text-decoration: none; opacity: .9; }
-nav a.l:hover { opacity: 1; }
-#lang { background: none; border: 1px solid #55514a; color: var(--paper); padding: 7px 12px; cursor: pointer; font: inherit; font-size: 13px; letter-spacing: .1em; text-decoration: none; }
-.faq { margin-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
-.faq > div { padding: 26px 0 22px; border-bottom: 1px solid var(--line); }
-.faq h3 { font-size: 22px; line-height: 1.25; margin-bottom: 10px; }
-.faq p { font-size: 16px; }
-.rights { max-width: 46em; font-size: 15px; }
-.rights p + p { margin-top: 12px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1px solid var(--paper); text-decoration: none; font-size: 15px; letter-spacing: .03em; font-weight: 600; transition: background .15s, color .15s; background: none; color: var(--paper); cursor: pointer; font-family: inherit; }
-.btn.solid, .btn:hover { background: var(--paper); color: var(--ink); }
-.btn.solid:hover { background: #fff; }
-header { position: relative; padding-top: 64px; }
-.stage { position: relative; height: min(38svh, 56.25vw); min-height: 240px; overflow: hidden; }
-.stage video, .stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(0deg, #0a0a0a, #0a0a0a00); }
-header .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; padding-top: 8px; }
-h1 { font-size: clamp(38px, 6vw, 76px); line-height: 1.04; margin: 16px 0 18px; max-width: 14em; }
-header p.sub { max-width: 34em; font-size: 19px; color: #e6e0d4; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
-.store { display: inline-flex; align-items: center; } .store img { display: block; height: 52px; width: auto; }
-.onair { color: var(--air); }
-.onair::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--air); margin-right: 8px; vertical-align: 1px; animation: blink 1.6s infinite; }
-@keyframes blink { 50% { opacity: .25; } }
-section { padding: 96px 0; border-top: 1px solid var(--line); }
-h1, h2, h3 { text-wrap: balance; }
-:lang(ja) h1, :lang(ja) h2 { word-break: keep-all; overflow-wrap: anywhere; }
-h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; margin: 14px 0 18px; }
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 44px; border-top: 1px solid var(--line); }
-.three > div { padding: 28px 28px 8px 0; border-right: 1px solid var(--line); margin-right: 28px; }
-.three > div:last-child { border: 0; margin: 0; }
-.three h3 { font-size: 24px; margin: 10px 0 8px; }
-.col { margin-top: 56px; }
-.colhead { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
-.colhead h3 { font-size: 30px; }
-.colhead .tag { margin-left: auto; }
-.strip { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 12px; overflow-x: auto; padding: 16px 0 10px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.look img { width: 168px; height: 252px; object-fit: cover; display: block; background: var(--ink2); }
-.look span { display: block; margin-top: 8px; font-size: 14px; }
-.look i { font-style: normal; color: var(--dim); margin-right: 8px; font-variant-numeric: tabular-nums; }
-.front { border: 1px solid var(--air); padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
-.front h2 { margin-top: 10px; }
-.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 40px; border: 1px solid var(--line); }
-.plans > div { padding: 36px; }
-.plans > div + div { border-left: 1px solid var(--line); }
-.plans h3 { font-size: 34px; margin: 8px 0 4px; }
-.plans ul { list-style: none; padding: 0; margin: 20px 0 28px; }
-.plans li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; }
-.shot { width: 100%; display: block; border: 1px solid var(--line); margin-top: 40px; }
-.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; }
-.steps ol { padding-left: 22px; color: #e6e0d4; font-size: 16px; }
-.steps li { margin: 8px 0; }
-footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 15px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
-footer a { text-decoration: none; opacity: .9; }
-footer a:hover { opacity: 1; }
-#phone { display: none; margin-top: 6px; font-size: 15px; color: #e6e0d4; max-width: 30em; }
-@media (max-width: 760px) {
-  nav a.l { display: none; }
-  .three, .plans, .steps, .front, .faq { grid-template-columns: 1fr; }
-  .three > div { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; }
-  .plans > div + div { border-left: 0; border-top: 1px solid var(--line); }
-  .front { padding: 26px; gap: 20px; }
-  section { padding: 68px 0; }
-  .strip { grid-auto-columns: 132px; } .look img { width: 132px; height: 198px; }
+:root { --ink:#0a0a0a; --ink2:#131312; --paper:#efe9dd; --soft:#e6e0d4; --dim:#b9b3a6; --line:#2a2926; --air:#e8874a; --b:0; }
+* { box-sizing:border-box; margin:0; }
+[hidden] { display:none !important; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+body { background:var(--ink); color:var(--paper); font:400 17px/1.65 Inter,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+:lang(ja) body { line-height:1.8; }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--air); outline-offset:3px; }
+.serif { font-family:"Bodoni Moda","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif; font-weight:500; font-variation-settings:"opsz" 11; letter-spacing:-.01em; }
+:lang(ja) .serif { font-weight:600; letter-spacing:.01em; line-height:1.35; }
+.caps { font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:500; }
+.dim { color:var(--dim); }
+.small { font-size:15px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+h1,h2,h3 { text-wrap:balance; }
+:lang(ja) h1, :lang(ja) h2 { word-break:keep-all; overflow-wrap:anywhere; }
+.u { text-decoration:underline; text-underline-offset:3px; }
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.skip { position:absolute; left:-9999px; } .skip:focus { left:12px; top:12px; z-index:30; background:var(--paper); color:var(--ink); padding:10px 16px; }
+
+/* 上の帯 */
+nav { position:fixed; inset:0 0 auto 0; z-index:20; background:#0a0a0ad9; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid #ffffff10; }
+nav .wrap { display:flex; align-items:center; gap:26px; height:56px; }
+nav .logo { font-weight:600; letter-spacing:.3em; font-size:13px; text-decoration:none; margin-right:auto; display:inline-flex; align-items:center; gap:10px; }
+.led { width:7px; height:7px; border-radius:50%; background:var(--air); opacity:calc(.35 + var(--b)*.65); transform:scale(calc(1 + var(--b)*.9)); }
+nav a.l { text-decoration:none; opacity:.9; padding:14px 0; } nav .logo { padding:12px 0; } nav .lang, nav .get { min-height:44px; display:inline-flex; align-items:center; } nav a.l:hover { opacity:1; }
+nav .lang { border:1px solid #55514a; padding:0 12px; font-size:13px; letter-spacing:.08em; text-decoration:none; }
+nav .snd { background:none; color:var(--air); border-color:var(--air); font-family:inherit; cursor:pointer; white-space:nowrap; }
+nav .get { background:var(--paper); color:var(--ink); padding:0 18px; border-radius:99px; font-size:13.5px; font-weight:600; text-decoration:none; }
+
+/* ボタン：押した瞬間に沈む */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:14px 26px; border:1px solid var(--paper); border-radius:99px; text-decoration:none; font-size:16px; font-weight:600; background:none; color:var(--paper); cursor:pointer; font-family:inherit; transition:transform .1s ease-out, background .15s, color .15s; }
+.btn:active, nav .get:active, .key:active { transform:scale(.97); }
+.btn.solid, .btn:hover { background:var(--paper); color:var(--ink); } .btn.solid:hover { background:#fff; }
+.paper .btn { border-color:var(--ink); color:var(--ink); } .paper .btn.solid, .paper .btn:hover { background:var(--ink); color:var(--paper); }
+.store { display:inline-flex; } .store img { display:block; height:52px; width:auto; }
+
+/* 1 画面目 */
+header { padding:84px 0 40px; text-align:center; position:relative; }
+header .caps { color:var(--soft); }
+h1 { font-size:clamp(34px,4.4vw,60px); line-height:1.06; margin:14px 0 14px; }
+:lang(ja) h1 { font-size:clamp(29px,4vw,54px); line-height:1.25; }
+.nb { display:inline-block; }
+header .sub { max-width:46em; margin:0 auto; font-size:18px; color:var(--soft); }
+.cta { display:flex; flex-direction:column; align-items:center; gap:10px; margin:20px 0 0; }
+.cta .small a { white-space:nowrap; }
+.sale { color:var(--air); font-weight:600; }
+.phone { max-width:30em; color:var(--soft); }
+
+.rig { max-width:min(744px, calc((100svh - var(--used, 500px)) * 1.7778 + 68px)); margin:24px auto 0; padding:0 24px; }
+.mon { background:#1a1a1b; border-radius:16px; padding:10px; box-shadow:0 0 0 1px #343436 inset, 0 30px 90px #000a, 0 0 calc(40px + var(--b)*70px) rgba(232,135,74,calc(.05 + var(--b)*.22)); }
+.screen { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:7px; background:#0b0906; container-type:inline-size; }
+.screen > img, .screen > video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.screen iframe { position:absolute; left:0; top:0; border:0; transform-origin:0 0; pointer-events:none; opacity:0; transition:opacity .35s; } .screen iframe.on { opacity:1; }
+.bar { position:absolute; inset:0 0 auto 0; z-index:2; display:flex; gap:2.2cqw; align-items:center; height:3.4cqw; padding:0 1.6cqw; font-size:1.55cqw; color:#fffc; background:#0005; } .bar b { font-weight:600; } .bar .clock { margin-left:auto; }
+.icons { position:absolute; z-index:2; left:1.8cqw; top:5.4cqw; display:grid; gap:1.8cqw; font-size:1.35cqw; color:#fffd; text-align:center; text-shadow:0 1px 3px #000; }
+.icons i { display:block; width:5cqw; height:3.9cqw; margin:0 auto .5cqw; border-radius:.7cqw; background:#6fa7dc; box-shadow:0 .2cqw .8cqw #0008; } .icons .f i { width:3.6cqw; height:4.5cqw; background:#eee; }
+.neck { width:120px; height:12px; margin:0 auto; background:linear-gradient(#222,#171717); }
+/* 卓：再生・文字・つまみ */
+.console { display:none; }
+.js .console { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:20px; background:#151514; border:1px solid var(--line); border-radius:16px; padding:9px 20px; }
+.key { width:48px; height:48px; border-radius:50%; border:0; background:var(--air); color:#140a03; cursor:pointer; display:grid; place-items:center; transition:transform .1s ease-out; box-shadow:0 0 0 calc(var(--b)*9px) rgba(232,135,74,.22); }
+.key svg { width:22px; height:22px; } .key .pa { display:none; } .key[aria-pressed=true] .pl { display:none; } .key[aria-pressed=true] .pa { display:block; }
+#dots { display:block; width:100%; height:28px; }
+.knob { position:relative; width:50px; height:50px; border-radius:50%; cursor:grab; touch-action:none; background:radial-gradient(circle at 35% 30%,#3a3937,#1c1c1b 70%); box-shadow:0 0 0 1px #4a4844, 0 6px 14px #0009; }
+.knob.grab { cursor:grabbing; }
+.knob i { position:absolute; inset:0; border-radius:50%; transition:transform .38s cubic-bezier(.3,1.5,.5,1); } .knob.grab i { transition:none; }
+.knob i::after { content:""; position:absolute; left:50%; top:6px; width:4px; height:15px; margin-left:-2px; border-radius:2px; background:var(--air); }
+.ticks { position:absolute; inset:-9px; pointer-events:none; }
+.ticks b { position:absolute; left:50%; top:50%; width:4px; height:4px; margin:-2px; border-radius:50%; background:#5a5650; } .ticks b.on { background:var(--air); }
+.hint { display:none; margin-top:12px; font-size:14px; color:var(--dim); } .js .hint { display:block; }
+.nojs { margin-top:12px; font-size:14px; color:var(--dim); } .js .nojs { display:none; }
+
+/* 節 */
+section { padding:72px 0; border-top:1px solid var(--line); }
+h2 { font-size:clamp(30px,4.6vw,56px); line-height:1.06; margin:14px 0 18px; }
+.lead { max-width:40em; }
+.rows { margin-top:40px; border-top:1px solid var(--line); }
+.row { display:grid; grid-template-columns:208px 1fr 1.25fr; gap:36px; align-items:center; padding:18px 0; border-bottom:1px solid var(--line); }
+.row .n { display:block; margin-bottom:10px; }
+/* 小さな動く絵（CSS だけ）。見えている時だけ動く */
+.mini { position:relative; width:208px; aspect-ratio:16/9; border-radius:8px; overflow:hidden; background:#0d1220; box-shadow:0 0 0 1px var(--line); }
+.js .mini:not(.go) * { animation-play-state:paused !important; }
+.m1 { background:#0b1322; } .m1 b { position:absolute; bottom:22%; width:3.4%; aspect-ratio:1; border-radius:50%; background:#f2e3c6; animation:hop .625s cubic-bezier(.2,.7,.3,1) infinite; } .m1 b:nth-child(3n) { background:var(--air); }
+@keyframes hop { 0%,100% { transform:translateY(0); } 35% { transform:translateY(var(--h)); } }
+.m2 { background:#140d0a; display:flex; flex-wrap:wrap; align-content:center; gap:0 .35em; padding:0 12%; font:600 19px/1.15 Inter,"Hiragino Sans",sans-serif; color:#f2e3c6; } .m2 span { animation:word 4.8s infinite both; } .m2 span:nth-child(2) { animation-delay:.5s; } .m2 span:nth-child(3) { animation-delay:1s; color:var(--air); } .m2 span:nth-child(4) { animation-delay:1.5s; }
+@keyframes word { 0% { opacity:.12; transform:translateY(5px); } 7%,72% { opacity:1; transform:none; } 86%,100% { opacity:.12; transform:none; } }
+.m3 { background:linear-gradient(#0c1420,#16202e); display:grid; place-items:center; } .m3 time { font:500 32px/1 Inter,sans-serif; color:#efe9dd; letter-spacing:.01em; font-variant-numeric:tabular-nums; } .m3 time i { font-style:normal; animation:colon 2s steps(1) infinite; }
+.m3 .sun { position:absolute; right:13%; top:16%; width:9%; aspect-ratio:1; border-radius:50%; background:#f2c87a; animation:glow 4s ease-in-out infinite; } .m3 .cloud { position:absolute; right:6%; top:23%; width:17%; height:9%; border-radius:99px; background:#cfd6df; animation:drift 9s ease-in-out infinite; }
+@keyframes colon { 50% { opacity:.25; } } @keyframes glow { 50% { transform:scale(1.18); } } @keyframes drift { 50% { transform:translateX(-70%); } }
+.row .n { font:600 13px/1 Inter,sans-serif; letter-spacing:.2em; color:var(--air); opacity:calc(.55 + var(--b)*.45); }
+.row h3 { font-size:clamp(26px,3vw,38px); line-height:1.1; }
+.duo { display:grid; grid-template-columns:1fr 1.45fr; gap:48px; align-items:center; } .duo h2 { font-size:clamp(28px,3.3vw,42px); } :lang(ja) .duo h2, :lang(ja) .front h2 { word-break:normal; overflow-wrap:normal; text-wrap:pretty; font-size:clamp(25px,2.7vw,34px) !important; }
+.vid { width:100%; height:auto; aspect-ratio:16/9; display:block; background:var(--ink2); border-radius:10px; }
+.col { margin-top:44px; }
+/* コレクション：大きい画面 1 つ＋選ぶ形（JS がある時）。JS が無い時は下の並びのまま */
+.js #cols { display:none; }
+.cvtabs { display:flex; gap:8px; flex-wrap:wrap; margin-top:28px; }
+.cvtab { min-height:44px; padding:8px 18px; border-radius:99px; border:1px solid #55514a; background:none; color:var(--paper); font:500 15px/1.2 Inter,sans-serif; cursor:pointer; transition:transform .1s ease-out, background .15s, color .15s; white-space:nowrap; } .cvtab:active { transform:scale(.97); }
+.cvtab small { font-size:11px; letter-spacing:.14em; text-transform:uppercase; margin-left:8px; color:var(--air); } .cvtab[aria-pressed=true] { background:var(--paper); color:var(--ink); border-color:var(--paper); } .cvtab[aria-pressed=true] small { color:#8a4a1c; }
+.cvbody { display:grid; grid-template-columns:minmax(0,580px) 1fr; gap:40px; align-items:start; margin-top:24px; }
+.cvscreen { margin:0; } .cvscreen .screen { aspect-ratio:16/10; } .cvscreen img { transition:opacity .18s; }
+.cvside h3 { font-size:34px; line-height:1.1; } .cvside .caps { display:block; margin-bottom:8px; } .cvside p { font-size:15.5px; margin:6px 0 16px; }
+.cvlist { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:0 20px; border-top:1px solid var(--line); }
+.cvlist button { width:100%; min-height:44px; text-align:left; background:none; border:0; border-bottom:1px solid var(--line); color:var(--dim); font:400 15px/1.2 Inter,sans-serif; cursor:pointer; padding:6px 0; } .cvlist i { font-style:normal; margin-right:10px; font-variant-numeric:tabular-nums; opacity:.7; }
+.cvlist button:hover { color:var(--paper); } .cvlist button[aria-pressed=true] { color:var(--paper); font-weight:600; } .cvlist button[aria-pressed=true] i { color:var(--air); opacity:1; }
+.cvnow { margin-top:12px; font-size:15px; }
+.colhead { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:12px; }
+.colhead h3 { font-size:30px; } .colhead .tag { margin-left:auto; } .onair { color:var(--air); }
+.strip { display:grid; grid-auto-flow:column; grid-auto-columns:224px; gap:14px; overflow-x:auto; padding:18px 0 12px; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
+.look img { width:224px; height:140px; object-fit:cover; display:block; background:var(--ink2); border-radius:6px; transform:translateY(calc(var(--b)*-5px)); }
+.look:nth-child(even) img { transform:translateY(calc(var(--b)*5px)); }
+.look span { display:block; margin-top:8px; font-size:14px; } .look i { font-style:normal; color:var(--dim); margin-right:8px; font-variant-numeric:tabular-nums; }
+.front { border:1px solid var(--air); border-radius:14px; padding:36px 40px; display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center; }
+.front .btns { display:flex; flex-direction:column; gap:12px; align-items:stretch; }
+.paper { background:var(--paper); color:var(--ink); border-top:0; } .paper .dim { color:#4d4940; }
+.plans { display:grid; grid-template-columns:1fr 1fr; gap:0 56px; margin-top:36px; }
+.plans h3 { font-size:clamp(44px,6vw,72px); line-height:1; margin:10px 0 6px; }
+.plans ul { list-style:none; padding:0; margin:22px 0 28px; } .plans li { padding:10px 0; border-top:1px solid #0a0a0a26; font-size:16px; }
+.shot { width:100%; max-width:560px; height:auto; display:block; border-radius:10px; margin:40px auto 0; box-shadow:0 20px 60px #0003; }
+.steps { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:36px; }
+.steps > div { border:1px solid var(--line); border-radius:14px; padding:30px; }
+.steps h3 { font-size:30px; } .steps .req { display:block; margin:2px 0 18px; }
+.steps ol { padding-left:22px; color:var(--soft); font-size:16px; margin-top:16px; } .steps li { margin:8px 0; }
+.steps .mine { display:none; color:var(--air); margin-left:10px; }
+html[data-os=mac] [data-col=mac], html[data-os=win] [data-col=win] { border-color:var(--air); }
+html[data-os=mac] [data-col=mac] .mine, html[data-os=win] [data-col=win] .mine { display:inline; }
+html[data-os=win] [data-col=win] { order:-1; }
+.started { border-left:3px solid var(--air); padding:6px 0 6px 16px; margin-top:22px; color:var(--paper); }
+details { border-bottom:1px solid var(--line); }
+.faq { border-top:1px solid var(--line); }
+.split { display:grid; grid-template-columns:1fr 2fr; gap:48px; align-items:start; } .split h2 { font-size:clamp(28px,3.4vw,42px); } .split.wide { grid-template-columns:1fr 1.15fr; } :lang(ja) .split h2 { word-break:normal; overflow-wrap:normal; text-wrap:pretty; font-size:clamp(25px,2.8vw,36px); }
+summary { cursor:pointer; list-style:none; padding:18px 40px 18px 0; position:relative; font-size:clamp(19px,2vw,23px); line-height:1.3; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:"+"; position:absolute; right:6px; top:14px; font:400 26px/1 Inter,sans-serif; color:var(--air); transition:transform .2s; } details[open] summary::after { transform:rotate(45deg); }
+details p { padding:0 0 24px; font-size:16px; max-width:44em; }
+.rights { max-width:46em; font-size:15px; } .rights p + p { margin-top:12px; }
+footer { border-top:1px solid var(--line); padding:40px 0 56px; font-size:15px; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:22px; align-items:center; } footer a { text-decoration:none; opacity:.9; } footer a:hover { opacity:1; }
+
+@media (max-width:900px) { nav a.l { display:none; } }
+@media (max-width:760px) {
+  header { padding:80px 0 40px; } header .sub { font-size:17px; }
+  .rig { padding:0 16px; margin-top:24px; } .mon { padding:6px; border-radius:11px; } .neck { height:10px; width:80px; }
+  .js .console { grid-template-columns:auto 1fr auto; gap:12px 14px; padding:12px 14px; } #dots { grid-column:1/-1; grid-row:1; } .key { grid-row:2; grid-column:1; } .console .mid { grid-row:2; grid-column:3; }
+  section { padding:60px 0; }
+  .row { grid-template-columns:1fr; gap:14px; padding:26px 0; } .mini { width:100%; max-width:300px; }
+  .cvbody, .split, .split.wide, .duo { grid-template-columns:1fr; gap:22px; } .cvtabs { flex-wrap:nowrap; overflow-x:auto; margin-right:-24px; padding-right:24px; scrollbar-width:none; } .cvside h3 { font-size:28px; }
+  .plans, .steps, .front { grid-template-columns:1fr; } .plans > div + div { margin-top:48px; } .front { padding:26px; gap:22px; } .steps > div { padding:22px; }
+  .strip { grid-auto-columns:176px; } .look img { width:176px; height:110px; }
+  nav .wrap { gap:12px; } nav .logo { letter-spacing:.22em; }
 }
-@media (min-width: 761px) and (max-height: 860px) { h1 { font-size: clamp(38px, 4.6vw, 60px); margin: 10px 0 12px; } .cta { margin-top: 20px; } }
-.skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 12px; z-index: 20; background: var(--paper); color: var(--ink); padding: 10px 16px; }
-@media (prefers-reduced-motion: reduce) { .stage video { display: none; } html { scroll-behavior: auto; } }
+@media (min-width:761px) { .console .mid { display:contents; } }
+@media (min-width:761px) and (max-height:840px) { header { padding:70px 0 36px; --used:432px; } h1 { font-size:clamp(34px,3.7vw,46px); margin:8px 0 8px; } :lang(ja) h1 { font-size:clamp(29px,3.3vw,42px); } header .sub { font-size:16.5px; } .cta { margin-top:12px; gap:6px; } .cta .btn { min-height:46px; padding:10px 24px; } .cta .small { font-size:14px; line-height:1.5; } .rig { margin-top:14px; } .neck { height:8px; } .js .console { padding:6px 18px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; animation:none !important; } .look img, .led { transform:none !important; } .m2 span { opacity:1; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav><div class="wrap">
-  <a class="logo" href="#top">BEATPAPER</a>
-  <a class="l caps" href="#collections" data-i="nav1">Collections</a>
-  <a class="l caps" href="#pro" data-i="nav2">Free &amp; Pro</a>
-  <a class="l caps" href="#install" data-i="nav3">Install</a>
-  <a class="l caps" href="#business" data-i="nav4">For shops</a>
+<nav aria-label="Sections"><div class="wrap">
+  <a class="logo" href="#top" lang="en"><span class="led" aria-hidden="true"></span>BEATPAPER</a>
+  <a class="l caps" href="#collections">Collections</a>
+  <a class="l caps" href="#pro">Free &amp; Pro</a>
+  <a class="l caps" href="#install">Install</a>
+  <a class="l caps" href="#business">For shops</a>
   <a class="l caps" href="#faq">FAQ</a>
-  <a id="lang" href="ja/" hreflang="ja" lang="ja" aria-label="日本語のページ">日本語</a>
+  <button class="lang snd" id="np" hidden>Stop sound</button>
+  <a class="lang" href="ja/" hreflang="ja" lang="ja" aria-label="日本語のページ">日本語</a>
+  <a class="get" href="#install">Download</a>
 </div></nav>
 
 <main id="main">
 <header id="top">
-  <div class="stage">
-  <img class="poster" src="assets/hero.jpg" fetchpriority="high" alt="Night Map wallpaper: Tokyo streets lit in orange, with lyrics across the desktop">
-  <video autoplay muted loop playsinline preload="metadata" poster="assets/hero.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
-  </div>
   <div class="wrap">
-    <div class="caps onair" data-i="eyebrow">Now showing — Collection 01, After Hours</div>
-    <h1 class="serif" data-i="h1">Your desktop, in time with your music.</h1>
-    <p class="sub" data-i="sub">Beatpaper is a live wallpaper for Mac and Windows. It moves with whatever you are playing and puts the lyrics across your desktop.</p>
-    <div class="cta">
-      <a class="btn solid" id="dl-mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac" data-i="dlmac">Download for Mac</a>
-      <a class="btn" id="dl-win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win" data-i="dlwin">Download for Windows</a>
-      <a class="store" id="dl-store" href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct" data-goatcounter-click="download-win-store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Download from the Microsoft Store" width="190" height="52"></a>
-      <a class="btn" id="try" href="try/" data-goatcounter-click="try-open" data-i="try">Try it in your browser</a>
-      <button class="btn" id="share" data-goatcounter-click="sendself-share" hidden data-i="share">Send the link to my computer</button>
+    <p class="caps">Live wallpaper · Mac &amp; Windows · Free</p>
+    <h1 class="serif">Your desktop, in time with your music.</h1>
+    <p class="sub">A live wallpaper that moves with the song you are playing, with the lyrics on your desktop.</p>
+    <!-- セールの 1 行はここ（今は出さない）。出す時は次の行のコメントを外して文を入れる -->
+    <!-- <p class="sale small" style="margin-top:14px">Sale line goes here</p> -->
+    <div class="cta" data-os="any">
+      <a class="btn solid" href="#install">Download free</a>
+      <p class="small dim">For Mac (macOS 14.2 or later) and Windows 10 / 11 · <a class="u" href="try/" data-goatcounter-click="try-open">Try it in your browser</a><br>Free to start · Pro is $4.99 once, no subscription</p>
     </div>
-    <p class="dim" style="font-size:15px" data-i="price">Free to start · Pro is $4.99 once, no subscription</p>
-    <p id="phone" data-i="phone">Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.</p>
+    <div class="cta" data-os="mac" hidden>
+      <a class="btn solid" data-dl="mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac">Download free for Mac</a>
+      <p class="small dim">macOS 14.2 or later · <a class="u" href="#install">Also for Windows</a> · <a class="u" href="try/" data-goatcounter-click="try-open">Try it in your browser</a><br>Free to start · Pro is $4.99 once, no subscription</p>
+    </div>
+    <div class="cta" data-os="win" hidden>
+      <a class="btn solid" href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct" data-goatcounter-click="download-win-store">Get it free from Microsoft Store</a>
+      <p class="small dim">Windows 10 / 11 · <a class="u" data-dl="win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win">Or download the installer</a> · <a class="u" href="#install">Also for Mac</a> · <a class="u" href="try/" data-goatcounter-click="try-open">Try it in your browser</a><br>Free to start · Pro is $4.99 once, no subscription</p>
+    </div>
+    <div class="cta" data-os="phone" hidden>
+      <p class="phone small">Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.</p>
+      <button class="btn solid" id="share" data-goatcounter-click="sendself-share">Send the link to my computer</button>
+      <p class="small dim"><a class="u" href="try/" data-goatcounter-click="try-open">Try it in your browser</a><br>Free to start · Pro is $4.99 once, no subscription</p>
+    </div>
+  </div>
+  <div class="rig">
+    <div class="mon"><div class="screen" id="screen">
+      <img src="assets/hero.jpg" width="1600" height="900" alt="Night Map wallpaper: Tokyo streets lit in orange, with lyrics across the desktop">
+      <video id="herov" muted loop playsinline preload="none" poster="assets/hero.jpg" aria-hidden="true" tabindex="-1" data-auto><source src="assets/hero.mp4" type="video/mp4"></video>
+      <div class="bar" aria-hidden="true"><b>Desktop</b><span>File</span><span>Edit</span><span>View</span><span class="clock" id="clock"></span></div>
+      <div class="icons" aria-hidden="true"><div><i></i>Work</div><div class="f"><i></i>notes.txt</div></div>
+    </div></div>
+    <div class="neck" aria-hidden="true"></div>
+    <div class="console">
+      <button class="key" id="play" aria-pressed="false" aria-label="Play a beat" data-goatcounter-click="home-play">
+        <svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+        <svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <div class="mid"><div class="knob" id="knob" role="slider" tabindex="0" aria-label="Wallpaper look" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-valuetext="Ember Night"><i></i><span class="ticks" aria-hidden="true"></span></div></div>
+      <span class="vh" id="say" aria-live="polite"></span>
+    </div>
+    <p class="hint" id="hint">Sound starts only when you press play. Turn the dial to change the wallpaper.</p>
+    <p class="nojs">This is Night Map, one of the 40 looks.</p>
   </div>
 </header>
 
 <section><div class="wrap">
-  <div class="caps dim" data-i="s1e">What it does</div>
-  <h2 class="serif" data-i="s1h">Press play. The room changes.</h2>
-  <div class="three">
-    <div><div class="caps dim">01</div><h3 class="serif" data-i="f1h">It listens</h3><p class="dim" data-i="f1p">Each look reacts to the bass and treble of the sound in real time. Quiet verse, loud chorus: you can see the difference.</p></div>
-    <div><div class="caps dim">02</div><h3 class="serif" data-i="f2h">Lyrics on the wall</h3><p class="dim" data-i="f2p">Synced lyrics, large and well set, right on the desktop. Works with Apple Music, Spotify, YouTube Music and more. Lyrics come from LRCLIB, a community database, when the song is there.</p></div>
-    <div><div class="caps dim">03</div><h3 class="serif" data-i="f3h">Calm when it is quiet</h3><p class="dim" data-i="f3p">When the music stops it becomes a clock with the weather and your next plan. A small player card lets you play, skip and set the volume.</p></div>
+  <div class="caps dim">What it does</div>
+  <h2 class="serif">Press play. The room changes.</h2>
+  <div class="rows">
+    <div class="row"><div class="mini m1" aria-hidden="true"><b style="left:8.0%;--h:-714%;animation-delay:0s"></b><b style="left:15.2%;--h:-442%;animation-delay:0.04s"></b><b style="left:22.4%;--h:-255%;animation-delay:0.08s"></b><b style="left:29.6%;--h:-153%;animation-delay:0.1s"></b><b style="left:36.8%;--h:-340%;animation-delay:0.31s"></b><b style="left:44.0%;--h:-561%;animation-delay:0.33s"></b><b style="left:51.2%;--h:-204%;animation-delay:0.36s"></b><b style="left:58.4%;--h:-102%;animation-delay:0.4s"></b><b style="left:65.6%;--h:-408%;animation-delay:0.16s"></b><b style="left:72.8%;--h:-646%;animation-delay:0.18s"></b><b style="left:80.0%;--h:-289%;animation-delay:0.2s"></b><b style="left:87.2%;--h:-136%;animation-delay:0.24s"></b></div><div><span class="n" aria-hidden="true">01</span><h3 class="serif">It listens</h3></div><p class="dim">Each look reacts to the bass and treble of the sound in real time. Quiet verse, loud chorus: you can see the difference.</p></div>
+    <div class="row"><div class="mini m2" aria-hidden="true"><span>every</span><span>light</span><span>on the</span><span>beat</span></div><div><span class="n" aria-hidden="true">02</span><h3 class="serif">Lyrics on the wall</h3></div><p class="dim">Synced lyrics, large and well set, right on the desktop. Works with Apple Music, Spotify, YouTube Music and more. Lyrics come from LRCLIB, a community database, when the song is there.</p></div>
+    <div class="row"><div class="mini m3" aria-hidden="true"><span class="sun"></span><span class="cloud"></span><time id="mclock">9<i>:</i>41</time></div><div><span class="n" aria-hidden="true">03</span><h3 class="serif">Calm when it is quiet</h3></div><p class="dim">When the music stops it becomes a clock with the weather and your next plan. A small player card lets you play, skip and set the volume.</p></div>
   </div>
 </div></section>
 
-<section id="player"><div class="wrap">
-  <div class="caps dim">New in 1.9.4 — Player</div>
+<section id="player"><div class="wrap duo">
+  <div><div class="caps dim">New in 1.9.4 — Player</div>
   <h2 class="serif">Your wallpaper becomes the song you’re playing.</h2>
-  <p class="dim" style="max-width:40em">Big cover art, the controls and the lyrics, on your desktop. The cover’s colors flow behind it and move with the song. Press a lyric line and the song jumps there, in music apps that allow it. The cover design is free. The record — a disc in the cover’s colors, with eight patterns or your own photo on it — is Pro.</p>
-  <video autoplay muted loop playsinline preload="none" poster="assets/player.jpg" aria-label="Player wallpaper: cover art with playback controls and lyrics on the desktop" style="width:100%;height:auto;aspect-ratio:16/9;display:block;margin-top:28px"><source src="assets/player.mp4" type="video/mp4"></video>
+  <p class="dim lead">Big cover art, the controls and the lyrics, on your desktop. The cover’s colors flow behind it and move with the song. Press a lyric line and the song jumps there, in music apps that allow it. The cover design is free. The record — a disc in the cover’s colors, with eight patterns or your own photo on it — is Pro.</p></div>
+  <video class="vid" muted loop playsinline preload="none" poster="assets/player.jpg" aria-label="Player wallpaper: cover art with playback controls and lyrics on the desktop" data-auto><source src="assets/player.mp4" type="video/mp4"></video>
 </div></section>
 
 <section id="collections"><div class="wrap">
-  <div class="caps dim" data-i="s2e">40 looks · 5 collections</div>
-  <h2 class="serif" data-i="s2h">Wallpapers arrive as collections.</h2>
-  <p class="dim" style="max-width:40em" data-i="s2p">Like a fashion house, each collection has a theme and its own show notes. Press “Play the show” and the looks walk across your desktop, one per song. New collections arrive in updates, and you can pick the ones you like one by one.</p>
-  <div id="cols"></div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="front">
+  <div class="caps dim">40 looks · 5 collections</div>
+  <h2 class="serif">Wallpapers arrive as collections.</h2>
+  <p class="dim lead">Like a fashion house, each collection has a theme and its own show notes. Press “Play the show” and the looks walk across your desktop, one per song. New collections arrive in updates, and you can pick the ones you like one by one.</p>
+  <p class="caps onair" style="margin-top:22px">Now showing — Collection 01, After Hours</p>
+  <div id="cview" hidden></div>
+  <div id="cols">
+  <div class="col"><div class="colhead"><span class="caps dim">Collection 01</span><h3 class="serif">After Hours</h3><span class="dim" style="font-size:15.5px">Midnight places, and one thing that floats.</span><span class="caps tag onair">Front Row</span></div>
+    <div class="strip" tabindex="0" role="group" aria-label="After Hours"><div class="look"><img loading="lazy" src="looks/laundry.jpg" alt="Coin Laundry wallpaper" width="224" height="140"><span><i>01</i>Coin Laundry</span></div><div class="look"><img loading="lazy" src="looks/breakshot.jpg" alt="Break Shot wallpaper" width="224" height="140"><span><i>02</i>Break Shot</span></div><div class="look"><img loading="lazy" src="looks/mosaic.jpg" alt="Mosaic wallpaper" width="224" height="140"><span><i>03</i>Mosaic</span></div><div class="look"><img loading="lazy" src="looks/monoshape.jpg" alt="Mono Shapes wallpaper" width="224" height="140"><span><i>04</i>Mono Shapes</span></div><div class="look"><img loading="lazy" src="looks/megatower.jpg" alt="Megastructure wallpaper" width="224" height="140"><span><i>05</i>Megastructure</span></div><div class="look"><img loading="lazy" src="looks/smokeseal.jpg" alt="Smoke Seal wallpaper" width="224" height="140"><span><i>06</i>Smoke Seal</span></div><div class="look"><img loading="lazy" src="looks/forestlights.jpg" alt="Forest Lights wallpaper" width="224" height="140"><span><i>07</i>Forest Lights</span></div><div class="look"><img loading="lazy" src="looks/snowfall.jpg" alt="Snowfall wallpaper" width="224" height="140"><span><i>08</i>Snowfall</span></div><div class="look"><img loading="lazy" src="looks/visitor.jpg" alt="Night Visitor wallpaper" width="224" height="140"><span><i>09</i>Night Visitor</span></div><div class="look"><img loading="lazy" src="looks/burst.jpg" alt="Burst wallpaper" width="224" height="140"><span><i>10</i>Burst</span></div></div></div>
+  <div class="col"><div class="colhead"><span class="caps dim">Collection A3</span><h3 class="serif">City Lights</h3><span class="dim" style="font-size:15.5px">The city at night: maps, lit windows, the highway.</span><span class="caps tag dim">Pro</span></div>
+    <div class="strip" tabindex="0" role="group" aria-label="City Lights"><div class="look"><img loading="lazy" src="looks/nightmap.jpg" alt="Night Map wallpaper" width="224" height="140"><span><i>01</i>Night Map</span></div><div class="look"><img loading="lazy" src="looks/windows.jpg" alt="City Windows wallpaper" width="224" height="140"><span><i>02</i>City Windows</span></div><div class="look"><img loading="lazy" src="looks/bluehour.jpg" alt="Blue Hour wallpaper" width="224" height="140"><span><i>03</i>Blue Hour</span></div><div class="look"><img loading="lazy" src="looks/highway.jpg" alt="Midnight Drive wallpaper" width="224" height="140"><span><i>04</i>Midnight Drive</span></div><div class="look"><img loading="lazy" src="looks/club.jpg" alt="Club wallpaper" width="224" height="140"><span><i>05</i>Club</span></div><div class="look"><img loading="lazy" src="looks/lounge.jpg" alt="Espresso Lounge wallpaper" width="224" height="140"><span><i>06</i>Espresso Lounge</span></div><div class="look"><img loading="lazy" src="looks/noir.jpg" alt="Noir wallpaper" width="224" height="140"><span><i>07</i>Noir</span></div></div></div>
+  <div class="col"><div class="colhead"><span class="caps dim">Collection A2</span><h3 class="serif">Horizon</h3><span class="dim" style="font-size:15.5px">Sky and horizon: northern lights, sunsets, open ocean.</span><span class="caps tag dim">Pro</span></div>
+    <div class="strip" tabindex="0" role="group" aria-label="Horizon"><div class="look"><img loading="lazy" src="looks/boreal.jpg" alt="Northern Lights wallpaper" width="224" height="140"><span><i>01</i>Northern Lights</span></div><div class="look"><img loading="lazy" src="looks/rosefjord.jpg" alt="Rose Aurora wallpaper" width="224" height="140"><span><i>02</i>Rose Aurora</span></div><div class="look"><img loading="lazy" src="looks/haze.jpg" alt="Forest Haze wallpaper" width="224" height="140"><span><i>03</i>Forest Haze</span></div><div class="look"><img loading="lazy" src="looks/golden.jpg" alt="Golden Hour wallpaper" width="224" height="140"><span><i>04</i>Golden Hour</span></div><div class="look"><img loading="lazy" src="looks/ocean.jpg" alt="Open Ocean wallpaper" width="224" height="140"><span><i>05</i>Open Ocean</span></div><div class="look"><img loading="lazy" src="looks/dusk.jpg" alt="Murmuration wallpaper" width="224" height="140"><span><i>06</i>Murmuration</span></div><div class="look"><img loading="lazy" src="looks/retro.jpg" alt="Retro Sunset wallpaper" width="224" height="140"><span><i>07</i>Retro Sunset</span></div><div class="look"><img loading="lazy" src="looks/festival.jpg" alt="Festival wallpaper" width="224" height="140"><span><i>08</i>Festival</span></div></div></div>
+  <div class="col"><div class="colhead"><span class="caps dim">Collection A1</span><h3 class="serif">Atelier</h3><span class="dim" style="font-size:15.5px">Paper, ink and geometry.</span><span class="caps tag dim">Pro</span></div>
+    <div class="strip" tabindex="0" role="group" aria-label="Atelier"><div class="look"><img loading="lazy" src="looks/poster.jpg" alt="Poster wallpaper" width="224" height="140"><span><i>01</i>Poster</span></div><div class="look"><img loading="lazy" src="looks/print.jpg" alt="Sunset Print wallpaper" width="224" height="140"><span><i>02</i>Sunset Print</span></div><div class="look"><img loading="lazy" src="looks/interfere.jpg" alt="Interference wallpaper" width="224" height="140"><span><i>03</i>Interference</span></div><div class="look"><img loading="lazy" src="looks/inkline.jpg" alt="Ink Lines wallpaper" width="224" height="140"><span><i>04</i>Ink Lines</span></div><div class="look"><img loading="lazy" src="looks/blocks.jpg" alt="Blocks wallpaper" width="224" height="140"><span><i>05</i>Blocks</span></div><div class="look"><img loading="lazy" src="looks/tempo.jpg" alt="Tempo wallpaper" width="224" height="140"><span><i>06</i>Tempo</span></div><div class="look"><img loading="lazy" src="looks/terra.jpg" alt="Terracotta wallpaper" width="224" height="140"><span><i>07</i>Terracotta</span></div><div class="look"><img loading="lazy" src="looks/halo.jpg" alt="Midnight Halo wallpaper" width="224" height="140"><span><i>08</i>Midnight Halo</span></div></div></div>
+  <div class="col"><div class="colhead"><span class="caps dim">Permanent</span><h3 class="serif">Essentials</h3><span class="dim" style="font-size:15.5px">The house classics. Seven looks, free for good.</span><span class="caps tag dim">Free</span></div>
+    <div class="strip" tabindex="0" role="group" aria-label="Essentials"><div class="look"><img loading="lazy" src="looks/ember.jpg" alt="Ember Night wallpaper" width="224" height="140"><span><i>01</i>Ember Night</span></div><div class="look"><img loading="lazy" src="looks/signal.jpg" alt="Signal wallpaper" width="224" height="140"><span><i>02</i>Signal</span></div><div class="look"><img loading="lazy" src="looks/airshow.jpg" alt="Air Show wallpaper" width="224" height="140"><span><i>03</i>Air Show</span></div><div class="look"><img loading="lazy" src="looks/tide.jpg" alt="Deep Tide wallpaper" width="224" height="140"><span><i>04</i>Deep Tide</span></div><div class="look"><img loading="lazy" src="looks/lofi.jpg" alt="Lo-fi Night wallpaper" width="224" height="140"><span><i>05</i>Lo-fi Night</span></div><div class="look"><img loading="lazy" src="looks/topo.jpg" alt="Topography wallpaper" width="224" height="140"><span><i>06</i>Topography</span></div><div class="look"><img loading="lazy" src="looks/summer.jpg" alt="Summer Night wallpaper" width="224" height="140"><span><i>07</i>Summer Night</span></div></div></div>
+  </div>
+  <div class="front" style="margin-top:56px">
     <div>
-      <div class="caps onair" data-i="frE">Front Row — until March 31, 2027</div>
-      <h2 class="serif" data-i="frH">Open the app by March 31 and After Hours is yours to keep.</h2>
-      <p class="dim" data-i="frP">All 10 looks of Collection 01 stay unlocked for good, without Pro. Nothing to enter. Just download Beatpaper and open it once before the date.</p>
+      <div class="caps onair">Front Row — until March 31, 2027</div>
+      <h2 class="serif" style="font-size:clamp(28px,3.6vw,44px)">Open the app by March 31 and After Hours is yours to keep.</h2>
+      <p class="dim">All 10 looks of Collection 01 stay unlocked for good, without Pro. Nothing to enter. Just download Beatpaper and open it once before the date.</p>
     </div>
-    <div class="cta" style="margin:0">
-      <a class="btn solid" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac" data-i="dlmac">Download for Mac</a>
-      <a class="btn" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win" data-i="dlwin">Download for Windows</a>
+    <div class="btns">
+      <a class="btn" data-dl="mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac">Download for Mac</a>
+      <a class="btn" data-dl="win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win">Download for Windows</a>
     </div>
   </div>
 </div></section>
 
-<section id="pro"><div class="wrap">
-  <div class="caps dim" data-i="s3e">Free &amp; Pro</div>
-  <h2 class="serif" data-i="s3h">Pay once. Keep it.</h2>
+<section id="pro" class="paper"><div class="wrap">
+  <div class="caps dim">Free &amp; Pro</div>
+  <h2 class="serif">Pay once. Keep it.</h2>
+  <!-- セールの 1 行はここ（今は出さない）。出す時は次の行のコメントを外して文を入れる -->
+  <!-- <p class="small" style="font-weight:600">Sale line goes here</p> -->
   <div class="plans">
     <div>
-      <div class="caps dim" data-i="p1e">Free</div>
+      <div class="caps dim">Free</div>
       <h3 class="serif">$0</h3>
-      <ul>
-        <li data-i="p1a">Essentials: 7 looks, free for good</li>
-        <li>Player: cover art, controls and lyrics as your wallpaper</li>
-        <li data-i="p1b">After Hours: 10 looks, if you open the app by March 31, 2027</li>
-        <li data-i="p1c">Synced lyrics, player card, clock and weather</li>
-        <li data-i="p1d">One look of your own</li>
-      </ul>
-      <a class="btn" href="#top" data-i="p1btn">Download free</a>
+      <ul><li>Essentials: 7 looks, free for good</li><li>Player: cover art, controls and lyrics as your wallpaper</li><li>After Hours: 10 looks, if you open the app by March 31, 2027</li><li>Synced lyrics, player card, clock and weather</li><li>One look of your own</li></ul>
+      <a class="btn" href="#install">Download free</a>
     </div>
     <div>
-      <div class="caps dim" data-i="p2e">Pro — one-time</div>
+      <div class="caps dim">Pro — one-time</div>
       <h3 class="serif">$4.99</h3>
-      <ul>
-        <li data-i="p2a">All 5 collections, 40 looks</li>
-        <li data-i="p2b">Auto mode: picks a look for each song by listening to it</li>
-        <li data-i="p2c">Full customization: shapes, colors, lyric type</li>
-        <li>Player as a record: eight patterns, or your own photo on the disc</li>
-        <li data-i="p2d">All collections released so far. New collections are sold one by one — 30% off for Pro</li>
-      </ul>
-      <a class="btn solid" href="https://raykiku.gumroad.com/l/vhohm" data-goatcounter-click="buy-pro" data-i="p2btn">Get Pro</a>
+      <ul><li>All 5 collections, 40 looks</li><li>Auto mode: picks a look for each song by listening to it</li><li>Full customization: shapes, colors, lyric type</li><li>Player as a record: eight patterns, or your own photo on the disc</li><li>All collections released so far. New collections are sold one by one — 30% off for Pro</li></ul>
+      <a class="btn solid" href="https://raykiku.gumroad.com/l/vhohm" data-goatcounter-click="buy-pro">Get Pro</a>
     </div>
   </div>
-  <img class="shot" src="assets/app.jpg" loading="lazy" alt="The Beatpaper settings window showing Collection 01, After Hours, and its ten looks">
+  <img class="shot" src="assets/app.jpg" loading="lazy" width="1600" height="1076" alt="The Beatpaper settings window showing Collection 01, After Hours, and its ten looks">
 </div></section>
 
 <section id="install"><div class="wrap">
-  <div class="caps dim" data-i="s4e">Install</div>
-  <h2 class="serif" data-i="s4h">Two minutes, one honest note.</h2>
-  <p class="dim" style="max-width:42em" data-i="s4p">Beatpaper is made by one person. On Windows, the easiest way is the Microsoft Store: it installs with no warning and updates by itself. The Mac app and the Windows download are not signed yet, so their first launch shows a warning. Here is exactly what to click.</p>
+  <div class="split wide" style="align-items:end"><div><div class="caps dim">Install</div>
+  <h2 class="serif" style="margin-bottom:0">Two minutes, one honest note.</h2></div>
+  <p class="dim">Beatpaper is made by one person. On Windows, the easiest way is the Microsoft Store: it installs with no warning and updates by itself. The Mac app and the Windows download are not signed yet, so their first launch shows a warning. Here is exactly what to click.</p></div>
+  <p class="started" id="started" hidden tabindex="-1">Your download has started. Here is what to click next.</p>
   <div class="steps">
-    <div><div class="caps">Mac <span class="dim">— macOS 14.2+, Apple silicon &amp; Intel</span></div>
-      <ol><li data-i="m1">Open Beatpaper-Mac.dmg and drag Beatpaper into Applications.</li><li data-i="m2">Open it. macOS asks you to confirm: click “Done” (not “Move to Trash”).</li><li data-i="m3">Go to System Settings → Privacy &amp; Security → “Open Anyway”, and enter your Mac password. Only the first time. The button shows up after you have tried to open the app and stays for about an hour. If it is not there, open Beatpaper once more.</li></ol></div>
-    <div><div class="caps">Windows <span class="dim">— Windows 10 / 11, 64-bit</span></div>
-      <p class="dim" style="margin:8px 0 0" data-i="w0">Easiest: <a href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct" data-goatcounter-click="download-win-store" style="text-decoration:underline">get it from the Microsoft Store</a> — no warning, nothing below to do. Or use the download:</p>
-      <ol><li data-i="w1">Open Beatpaper-Windows-Setup.exe.</li><li data-i="w2">If you see “Windows protected your PC”, click “More info” (the small link under the text) → “Run anyway”.</li><li data-i="w3">Beatpaper installs and starts by itself. Next time, open it from the Start menu.</li></ol></div>
+    <div data-col="mac">
+      <h3 class="serif">Mac<span class="caps mine">Your computer</span></h3>
+      <span class="dim small req">macOS 14.2 or later · Apple silicon and Intel</span>
+      <a class="btn solid" data-dl="mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac">Download for Mac</a>
+      <ol><li>Open Beatpaper-Mac.dmg and drag Beatpaper into Applications.</li><li>Open it. macOS asks you to confirm: click “Done” (not “Move to Trash”).</li><li>Go to System Settings → Privacy &amp; Security → “Open Anyway”, and enter your Mac password. Only the first time. The button shows up after you have tried to open the app and stays for about an hour. If it is not there, open Beatpaper once more.</li></ol>
+    </div>
+    <div data-col="win">
+      <h3 class="serif">Windows<span class="caps mine">Your computer</span></h3>
+      <span class="dim small req">Windows 10 / 11 · 64-bit</span>
+      <a class="store" href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct" data-goatcounter-click="download-win-store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" loading="lazy" alt="Download from the Microsoft Store" width="190" height="52"></a>
+      <p class="dim small" style="margin:12px 0 14px">Easiest: <a href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct" data-goatcounter-click="download-win-store" style="text-decoration:underline">get it from the Microsoft Store</a> — no warning, nothing below to do. Or use the download:</p>
+      <a class="btn" data-dl="win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win">Download for Windows</a>
+      <ol><li>Open Beatpaper-Windows-Setup.exe.</li><li>If you see “Windows protected your PC”, click “More info” (the small link under the text) → “Run anyway”.</li><li>Beatpaper installs and starts by itself. Next time, open it from the Start menu.</li></ol>
+    </div>
   </div>
+  <p class="dim small" style="margin-top:22px">Not ready to install? <a class="u" href="try/" data-goatcounter-click="try-open">Try it in your browser</a> first.</p>
 </div></section>
 
 <section id="business"><div class="wrap">
   <div class="front" style="border-color:var(--line)">
     <div>
-      <div class="caps dim" data-i="bzE">For shops, venues and events</div>
-      <h2 class="serif" data-i="bzH">On the screen in your shop.</h2>
-      <p class="dim" data-i="bzP">Using Beatpaper on a screen in a café, bar, salon or studio, or at an event? Choose the Business licence: $29, one-time, for one shop or location. It has the same features as the $4.99 Pro, and you can try the free version first.</p>
-      <p class="dim" style="font-size:15px;margin-top:14px" data-i="bzN">Beatpaper is the visuals. It does not provide music or a music licence, and rights to music and lyrics are not included. Licensing the music played in your venue is the venue’s responsibility. On screens your customers can see, we suggest turning lyrics off in Settings.</p>
+      <div class="caps dim">For shops, venues and events</div>
+      <h2 class="serif" style="font-size:clamp(28px,3.6vw,44px)">On the screen in your shop.</h2>
+      <p class="dim">Using Beatpaper on a screen in a café, bar, salon or studio, or at an event? Choose the Business licence: $29, one-time, for one shop or location. It has the same features as the $4.99 Pro, and you can try the free version first.</p>
+      <p class="dim small" style="margin-top:14px">Beatpaper is the visuals. It does not provide music or a music licence, and rights to music and lyrics are not included. Licensing the music played in your venue is the venue’s responsibility. On screens your customers can see, we suggest turning lyrics off in Settings.</p>
     </div>
     <div>
-      <a class="btn solid" href="https://raykiku.gumroad.com/l/vhohm" data-goatcounter-click="buy-business" data-i="bzBtn">Get Business — $29</a>
-      <p class="dim" style="font-size:15px;margin-top:14px" data-i="bzHow">On the Gumroad page, choose “Business”. Buying inside the app opens Personal, so please buy Business from this page.</p>
+      <a class="btn" href="https://raykiku.gumroad.com/l/vhohm" data-goatcounter-click="buy-business">Get Business — $29</a>
+      <p class="dim small" style="margin-top:14px">On the Gumroad page, choose “Business”. Buying inside the app opens Personal, so please buy Business from this page.</p>
     </div>
   </div>
 </div></section>
 
-<section id="faq"><div class="wrap">
-  <div class="caps dim">FAQ</div>
-  <h2 class="serif">Questions, answered.</h2>
+<section id="faq"><div class="wrap split">
+  <div><div class="caps dim">FAQ</div>
+  <h2 class="serif">Questions, answered.</h2></div>
   <div class="faq">
-    <div><h3 class="serif">Can I have a live wallpaper on Mac or Windows that moves with music?</h3><p class="dim">Yes. Beatpaper is a live wallpaper app for Mac (macOS 14.2 or later, Apple silicon and Intel) and Windows 10 / 11 (64-bit). It moves with the music playing on that computer and shows the lyrics on your desktop. There is no phone or tablet version.</p></div>
-    <div><h3 class="serif">How do I show lyrics on my desktop while my music player is playing?</h3><p class="dim">Keep Beatpaper running and play music on your computer as usual, for example in Apple Music or Spotify. When the song is in LRCLIB, a community lyrics database, synced lyrics appear on your desktop. To keep them out of the way, use Settings → Lyrics → Pin to edge and choose a small size (version 1.8.4 or later).</p></div>
-    <div><h3 class="serif">Why don’t lyrics show for some songs?</h3><p class="dim">Lyrics come from LRCLIB, a community database. If a song is not in it, no lyrics are shown for that song.</p></div>
-    <div><h3 class="serif">The wallpaper is not moving with my music. What can I check?</h3><p class="dim">Beatpaper reacts to music played on the same computer. It does not react to music from another device in the room. When nothing is playing, it shows a clock and the weather. If the movement looks late with Bluetooth headphones, update to the latest version from Settings → General: version 1.8.4 and later correct for the delay. If it still does not move, write to us from Contact in the app’s Settings, or email beatpaper.app@gmail.com.</p></div>
-    <div><h3 class="serif">Beatpaper will not open, or I cannot find it after installing.</h3><p class="dim">On Mac, the first launch shows a warning: click “Done”, then go to System Settings → Privacy &amp; Security → “Open Anyway”. On Windows, the Microsoft Store version opens with no warning. With the download, if you see “Windows protected your PC”, click “More info” → “Run anyway”. If Windows asks for WebView2, install it from that prompt and open Beatpaper again. The app sits in the menu bar on Mac, and in the system tray on Windows (inside ^ if it is hidden). The warning appears because the Mac app and the Windows download are not signed yet.</p></div>
-    <div><h3 class="serif">Is Beatpaper free?</h3><p class="dim">Yes. It is free on Mac and Windows: the 7 Essentials looks, one look of your own, synced lyrics, the player card, and the clock and weather. If you open the app by March 31, 2027, the 10 After Hours looks are yours to keep. Pro is optional.</p></div>
-    <div><h3 class="serif">What does Pro add? Is it a subscription?</h3><p class="dim">Pro is $4.99, one-time. It is not a subscription. It unlocks all 5 collections (40 looks), Auto mode, which picks a look for each song by listening to it, and full customization of shapes, colors and lyric type. For a screen in a shop, venue or event, choose the Business licence: $29, one-time, for one location, with the same features.</p></div>
-    <div><h3 class="serif">Does Beatpaper record or send my sound?</h3><p class="dim">No. Sound is analysed on your computer and is not recorded or sent. To find lyrics and artwork, the app looks up the song title and artist online.</p></div>
+    <details><summary class="serif">Can I have a live wallpaper on Mac or Windows that moves with music?</summary><p class="dim">Yes. Beatpaper is a live wallpaper app for Mac (macOS 14.2 or later, Apple silicon and Intel) and Windows 10 / 11 (64-bit). It moves with the music playing on that computer and shows the lyrics on your desktop. There is no phone or tablet version.</p></details>
+    <details><summary class="serif">How do I show lyrics on my desktop while my music player is playing?</summary><p class="dim">Keep Beatpaper running and play music on your computer as usual, for example in Apple Music or Spotify. When the song is in LRCLIB, a community lyrics database, synced lyrics appear on your desktop. To keep them out of the way, use Settings → Lyrics → Pin to edge and choose a small size (version 1.8.4 or later).</p></details>
+    <details><summary class="serif">Why don’t lyrics show for some songs?</summary><p class="dim">Lyrics come from LRCLIB, a community database. If a song is not in it, no lyrics are shown for that song.</p></details>
+    <details><summary class="serif">The wallpaper is not moving with my music. What can I check?</summary><p class="dim">Beatpaper reacts to music played on the same computer. It does not react to music from another device in the room. When nothing is playing, it shows a clock and the weather. If the movement looks late with Bluetooth headphones, update to the latest version from Settings → General: version 1.8.4 and later correct for the delay. If it still does not move, write to us from Contact in the app’s Settings, or email beatpaper.app@gmail.com.</p></details>
+    <details><summary class="serif">Beatpaper will not open, or I cannot find it after installing.</summary><p class="dim">On Mac, the first launch shows a warning: click “Done”, then go to System Settings → Privacy &amp; Security → “Open Anyway”. On Windows, the Microsoft Store version opens with no warning. With the download, if you see “Windows protected your PC”, click “More info” → “Run anyway”. If Windows asks for WebView2, install it from that prompt and open Beatpaper again. The app sits in the menu bar on Mac, and in the system tray on Windows (inside ^ if it is hidden). The warning appears because the Mac app and the Windows download are not signed yet.</p></details>
+    <details><summary class="serif">Is Beatpaper free?</summary><p class="dim">Yes. It is free on Mac and Windows: the 7 Essentials looks, one look of your own, synced lyrics, the player card, and the clock and weather. If you open the app by March 31, 2027, the 10 After Hours looks are yours to keep. Pro is optional.</p></details>
+    <details><summary class="serif">What does Pro add? Is it a subscription?</summary><p class="dim">Pro is $4.99, one-time. It is not a subscription. It unlocks all 5 collections (40 looks), Auto mode, which picks a look for each song by listening to it, and full customization of shapes, colors and lyric type. For a screen in a shop, venue or event, choose the Business licence: $29, one-time, for one location, with the same features.</p></details>
+    <details><summary class="serif">Does Beatpaper record or send my sound?</summary><p class="dim">No. Sound is analysed on your computer and is not recorded or sent. To find lyrics and artwork, the app looks up the song title and artist online.</p></details>
   </div>
 </div></section>
 
-<section id="rights"><div class="wrap">
-  <div class="caps dim">For rights holders</div>
-  <h2 class="serif">Lyrics in Beatpaper</h2>
+<section id="rights"><div class="wrap split">
+  <div>  <div class="caps dim">For rights holders</div>
+  <h2 class="serif">Lyrics in Beatpaper</h2></div>
   <div class="rights dim">
     <p>Beatpaper is a wallpaper app that can show the lyrics of the song you are playing. Beatpaper does not host lyrics. The user’s computer looks them up in LRCLIB, a public, community-made lyrics database.</p>
     <p>If you are a rights holder and do not want the lyrics of a song or an artist to be shown in Beatpaper, please email <a href="mailto:beatpaper.app@gmail.com" style="text-decoration:underline">beatpaper.app@gmail.com</a> with the song title(s) and artist, your name and the rights you represent, and how we can reach you. We will reply and act on your request as soon as we can.</p>
@@ -383,42 +495,152 @@ footer a:hover { opacity: 1; }
 </div></footer>
 
 <script>
-const COLS = [
-  {no: "01", name: "After Hours", season: "Winter 2026", tag: "Front Row", note: {en: "Midnight places, and one thing that floats.", ja: "真夜中の場所と、ひとつだけ浮かぶ存在。"},
-   looks: [["laundry","Coin Laundry"],["breakshot","Break Shot"],["mosaic","Mosaic"],["monoshape","Mono Shapes"],["megatower","Megastructure"],["smokeseal","Smoke Seal"],["forestlights","Forest Lights"],["snowfall","Snowfall"],["visitor","Night Visitor"],["burst","Burst"]]},
-  {no: "A3", name: "City Lights", season: "Archive", tag: "Pro", note: {en: "The city at night: maps, lit windows, the highway.", ja: "夜の街。地図、窓の明かり、高速道路、フロアの熱。"},
-   looks: [["nightmap","Night Map"],["windows","City Windows"],["bluehour","Blue Hour"],["highway","Midnight Drive"],["club","Club"],["lounge","Espresso Lounge"],["noir","Noir"]]},
-  {no: "A2", name: "Horizon", season: "Archive", tag: "Pro", note: {en: "Sky and horizon: northern lights, sunsets, open ocean.", ja: "空と水平線。オーロラ、夕焼け、外洋、鳥の群れ、花火。"},
-   looks: [["boreal","Northern Lights"],["rosefjord","Rose Aurora"],["haze","Forest Haze"],["golden","Golden Hour"],["ocean","Open Ocean"],["dusk","Murmuration"],["retro","Retro Sunset"],["festival","Festival"]]},
-  {no: "A1", name: "Atelier", season: "Archive", tag: "Pro", note: {en: "Paper, ink and geometry.", ja: "紙とインクと幾何学。ポスター、網点、干渉縞、墨の線。"},
-   looks: [["poster","Poster"],["print","Sunset Print"],["interfere","Interference"],["inkline","Ink Lines"],["blocks","Blocks"],["tempo","Tempo"],["terra","Terracotta"],["halo","Midnight Halo"]]},
-  {no: "", name: "Essentials", season: "The house line", tag: "Free", note: {en: "The house classics. Seven looks, free for good.", ja: "Beatpaper の定番。ずっと無料の 7 ルック。"},
-   looks: [["ember","Ember Night"],["signal","Signal"],["airshow","Air Show"],["tide","Deep Tide"],["lofi","Lo-fi Night"],["topo","Topography"],["summer","Summer Night"]]},
-];
-// 日本語は別のページ（ja/index.html）に HTML で直接書いてある。ここは英語だけ
-const lang = "en";
-function cols() {
-  document.getElementById("cols").innerHTML = COLS.map(c => `<div class="col"><div class="colhead">
-    <span class="caps dim">${c.no ? "Collection " + c.no : "Permanent"}</span><h3 class="serif">${c.name}</h3><span class="dim" style="font-size:15.5px">${c.note[lang]}</span>
-    <span class="caps tag ${c.tag === "Front Row" ? "onair" : "dim"}">${c.tag}</span></div>
-    <div class="strip">${c.looks.map(([id, n], i) => `<div class="look"><img loading="lazy" src="looks/${id}.jpg" alt="${n} wallpaper" width="168" height="252"><span><i>${String(i + 1).padStart(2, "0")}</i>${n}</span></div>`).join("")}</div></div>`).join("");
-}
-cols();
-// 来た道の名前（utm_*）を、このページの中の Gumroad へのリンクに付け直す（Gumroad は買う時の URL の印だけを記録する）。個人の情報は入れない
-(() => { try { const q = new URLSearchParams(location.search), src = q.get("utm_source"); if (!src) return;
-  document.querySelectorAll('a[href*="gumroad.com/l/"]').forEach(a => { const u = new URL(a.href);
-    u.searchParams.set("utm_source", src); ["utm_medium", "utm_campaign"].forEach(k => { if (q.get(k)) u.searchParams.set(k, q.get(k)); }); a.href = u.toString(); });
-} catch (e) {} })();
-// 動きを減らす設定の人には、Player の動画を止めて操作のボタンを出す
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("#player video").forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
-// 使っている機械に合うボタンを目立たせる。スマホでは「パソコンに送る」を出す
+(() => {
+'use strict';
+const D = document, H = D.documentElement, $ = i => D.getElementById(i), BASE = '', JA = 'en' === 'ja';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+H.classList.add('js');
+const say = p => { try { window.goatcounter && goatcounter.count({ path: p }); } catch (e) {} };
+
+// 使っている機械に合う主なボタンを 1 つだけ出す
 const ua = navigator.userAgent, mob = /iPhone|iPad|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
-const mac = document.getElementById("dl-mac"), win = document.getElementById("dl-win"), sh = document.getElementById("share");
-if (mob) {
-  const cta = mac.parentNode, ph = document.getElementById("phone"); sh.hidden = false; sh.classList.add("solid"); cta.prepend(sh, document.getElementById("try")); cta.before(ph); ph.style.display = "block"; ["dl-mac", "dl-win", "dl-store"].forEach(i => document.getElementById(i).style.display = "none"); /* スマホでは入れられないので、案内 → 送る → 試す。入れるボタンは出さない */
-  sh.onclick = async () => { const d = {title: "Beatpaper", text: "Beatpaper — live music wallpaper for Mac & Windows", url: location.origin + location.pathname + "?utm_source=" + encodeURIComponent(new URLSearchParams(location.search).get("utm_source") || "direct") + "&utm_medium=sendself"};
-    try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); sh.textContent = lang === "ja" ? "リンクをコピーしました" : "Link copied"; } } catch (e) {} };
-} else if (/Windows/i.test(ua)) { mac.classList.remove("solid"); win.classList.add("solid"); win.parentNode.insertBefore(win, mac); const st = document.getElementById("dl-store"); if (st) win.parentNode.insertBefore(st, win); }
+const os = mob ? 'phone' : /Windows/i.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : 'any';
+D.querySelectorAll('[data-os]').forEach(e => e.hidden = e.dataset.os !== os); H.dataset.os = os;
+const sh = $('share');
+sh.onclick = async () => { const d = { title: 'Beatpaper', text: 'Beatpaper — live music wallpaper for Mac & Windows', url: location.origin + location.pathname + '?utm_source=' + encodeURIComponent(new URLSearchParams(location.search).get('utm_source') || 'direct') + '&utm_medium=sendself' };
+  try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); sh.textContent = JA ? 'リンクをコピーしました' : 'Link copied'; } } catch (e) {} };
+// ダウンロードを押したら、次に押す所（入れ方）をすぐ見せる
+D.querySelectorAll('a[data-dl]').forEach(a => a.addEventListener('click', () => { H.dataset.os = a.dataset.dl; const n = $('started'); n.hidden = false;
+  if (!a.closest('#install')) setTimeout(() => { $('install').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); n.focus({ preventScroll: true }); }, 0); }));
+// 来た道の名前（utm_*）を Gumroad へのリンクに付け直す。個人の情報は入れない
+try { const q = new URLSearchParams(location.search), src = q.get('utm_source'); if (src) D.querySelectorAll('a[href*="gumroad.com/l/"]').forEach(a => { const u = new URL(a.href);
+  u.searchParams.set('utm_source', src); ['utm_medium', 'utm_campaign'].forEach(k => { if (q.get(k)) u.searchParams.set(k, q.get(k)); }); a.href = u.toString(); }); } catch (e) {}
+
+// 動画は見えている時だけ動かす。動きを減らす設定の人には動かさない
+const hv = $('herov');
+if (RM) D.querySelectorAll('video.vid').forEach(v => v.controls = true);
+else addEventListener('load', () => { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !v.dataset.off) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 }); D.querySelectorAll('video[data-auto]').forEach(v => io.observe(v)); });
+const clk = () => { const t = new Date(); $('clock').textContent = t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); $('mclock').innerHTML = t.getHours() + '<i>:</i>' + String(t.getMinutes()).padStart(2, '0'); }; clk(); setInterval(clk, 20000);
+// 小さな動く絵は、見えている時だけ動かす
+{ const mo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('go', e.isIntersecting))); D.querySelectorAll('.mini').forEach(m => mo.observe(m)); }
+// 1 画面目：画面の高さに合わせてモニターの大きさを決め、再生とつまみまで入れる
+const rig = D.querySelector('.rig'), monEl = D.querySelector('.mon'), conEl = D.querySelector('.console');
+function fitHero() { if (innerWidth < 761) { rig.style.maxWidth = ''; return; } rig.style.maxWidth = '744px'; const top = monEl.getBoundingClientRect().top + scrollY, h = innerHeight - top - 20 - conEl.offsetHeight - parseFloat(getComputedStyle(D.querySelector('.neck')).height) - 10; rig.style.maxWidth = Math.max(420, Math.min(744, h * 16 / 9 + 68)) + 'px'; }
+fitHero(); addEventListener('resize', fitHero); if (D.fonts && D.fonts.ready) D.fonts.ready.then(fitHero);
+
+// コレクション：下の並び（JS なしの形）から読んで、大きい画面 1 つ＋選ぶ形を作る
+{ const cols = [...D.querySelectorAll('#cols .col')].map(c => ({ label: c.querySelector('.colhead .caps').textContent, name: c.querySelector('h3').textContent, note: c.querySelector('.colhead .dim:not(.caps)').textContent, tag: c.querySelector('.tag').textContent, looks: [...c.querySelectorAll('.look')].map(l => ({ src: l.querySelector('img').getAttribute('src'), alt: l.querySelector('img').alt, name: l.querySelector('span').lastChild.textContent })) }));
+  const v = $('cview'), el = (t, c, h) => { const e = D.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+  const tabs = el('div', 'cvtabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Collections');
+  const body = el('div', 'cvbody'), fig = el('figure', 'cvscreen', '<div class="mon"><div class="screen"><img alt="" width="400" height="600"></div></div><figcaption class="cvnow dim" aria-live="polite"></figcaption>'), side = el('div', 'cvside'), img = fig.querySelector('img'), now = fig.querySelector('figcaption');
+  body.append(fig, side); v.append(tabs, body); let ci = -1;
+  const showLook = (c, i) => { const l = c.looks[i]; if (img.getAttribute('src') !== l.src) { img.style.opacity = .25; img.onload = () => img.style.opacity = 1; img.src = l.src; } img.alt = l.alt; now.textContent = String(i + 1).padStart(2, '0') + ' — ' + l.name; side.querySelectorAll('.cvlist button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+  const showCol = i => { if (i === ci) return; ci = i; const c = cols[i]; [...tabs.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    side.innerHTML = '<span class="caps dim"></span><h3 class="serif"></h3><p class="dim"></p><ol class="cvlist"></ol>'; side.children[0].textContent = c.label + ' · ' + c.tag; side.children[1].textContent = c.name; side.children[2].textContent = c.note;
+    c.looks.forEach((l, k) => { const li = el('li'), b = el('button', '', '<i>' + String(k + 1).padStart(2, '0') + '</i>'); b.type = 'button'; b.append(l.name); b.onclick = () => showLook(c, k); b.onpointerenter = e => { if (e.pointerType === 'mouse') showLook(c, k); }; li.append(b); side.lastChild.append(li); }); showLook(c, 0); };
+  cols.forEach((c, i) => { const b = el('button', 'cvtab'); b.type = 'button'; b.textContent = c.name; if (c.tag !== 'Pro') b.append(el('small', '', c.tag)); b.onclick = () => showCol(i); tabs.append(b); });
+  if (cols.length) { v.hidden = false; showCol(0); } }
+
+// ---- 点の粒の文字（自分で描いた 5×7 の点）
+const G = { A:'0e11111f111111',B:'1e11111e11111e',C:'0e11101010110e',D:'1e11111111111e',E:'1f10101e10101f',F:'1f10101e101010',G:'0e11101711110f',H:'1111111f111111',I:'0e04040404040e',J:'0702020202120c',K:'11121418141211',L:'1010101010101f',M:'111b1515111111',N:'11191513111111',O:'0e11111111110e',P:'1e11111e101010',Q:'0e11111115120d',R:'1e11111e141211',S:'0f10100e01011e',T:'1f040404040404',U:'1111111111110e',V:'11111111110a04',W:'1111111515151b',X:'11110a040a1111',Y:'11110a04040404',Z:'1f01020408101f','0':'0e11131519110e','1':'040c040404040e','2':'0e11010204081f','3':'1f02040201110e','4':'02060a121f0202','5':'1f101e0101110e','6':'0608101e11110e','7':'1f010204080808','8':'0e11110e11110e','9':'0e11110f01020c','-':'0000001f000000','/':'01010204081010' };
+const cv = $('dots'), g2 = cv.getContext('2d'), CW = 96, CH = 7, N = CW * CH, cur = new Float32Array(N), tgt = new Uint8Array(N), dly = new Float32Array(N);
+let pitch = 3, t0 = 0, settled = false;
+function put(s, col) { for (const ch of s) { const g = G[ch]; if (g) for (let r = 0; r < 7; r++) { const row = parseInt(g.substr(r * 2, 2), 16); for (let c = 0; c < 5; c++) if (row & (16 >> c) && col + c < CW && col + c >= 0) tgt[r * CW + col + c] = 1; } col += 6; } }
+function text(left, right) { tgt.fill(0); put(left, 0); put(right, CW - right.length * 6 + 1); for (let i = 0; i < N; i++) dly[i] = Math.random() * .28; t0 = performance.now(); settled = false; if (RM) cur.set(tgt); kick(); }
+function size() { const w = cv.clientWidth, d = Math.min(2, devicePixelRatio || 1); pitch = w / CW; const h = Math.ceil(pitch * CH); cv.style.height = h + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(h * d); g2.setTransform(d, 0, 0, d, 0, 0); settled = false; kick(); }
+function dots(now, dt) { const el = (now - t0) / 1000; let moving = false; g2.clearRect(0, 0, cv.clientWidth, cv.clientHeight);
+  for (let i = 0; i < N; i++) { const goal = tgt[i]; if (el > dly[i] && cur[i] !== goal) { cur[i] += (goal - cur[i]) * Math.min(1, dt * 16); if (Math.abs(goal - cur[i]) < .01) cur[i] = goal; } if (cur[i] !== goal) moving = true;
+    const v = cur[i], x = (i % CW + .5) * pitch, y = ((i / CW | 0) + .5) * pitch;
+    g2.fillStyle = v > .02 ? `rgba(${239 - 7 * beat * v | 0},${233 - 98 * beat * v | 0},${221 - 147 * beat * v | 0},${.12 + .88 * v})` : 'rgba(239,233,221,.11)';
+    g2.beginPath(); g2.arc(x, y, pitch * (.3 + .1 * v + .07 * beat * v), 0, 6.283); g2.fill(); }
+  settled = !moving; }
+
+// ---- 音：このページのために作ったビート。押すまで鳴らさない
+const BPM = 96, S = 60 / BPM / 4, STEPS = 128, LOOP = STEPS * S, mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const CH4 = [[57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 60, 64], [55, 59, 62, 64]], ROOT = [45, 41, 48, 43];
+const MEL = [{ 0: 76, 6: 72, 12: 74, 20: 69, 26: 72 }, { 0: 72, 6: 69, 14: 72, 22: 76 }, { 0: 79, 6: 76, 12: 72, 20: 74, 28: 76 }, { 0: 74, 8: 71, 16: 67, 24: 74 }];
+const PENTA = { a: 57, s: 60, d: 62, f: 64, g: 67, h: 69, j: 72, k: 74, l: 76 };
+let ctx, bus, master, an, noise, playing = false, step = 0, nextT = 0, origin = 0, timer = 0, beat = 0, kicks = [], tf, ff, lastPos = 0; const NB = 32, ref = new Array(NB).fill(-40);
+function init() { if (ctx) return; ctx = new (window.AudioContext || webkitAudioContext)(); bus = ctx.createGain(); bus.gain.value = .8; const cp = ctx.createDynamicsCompressor(); master = ctx.createGain(); master.gain.value = 0;
+  an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; an.minDecibels = -120; bus.connect(cp); cp.connect(master); master.connect(an); an.connect(ctx.destination); tf = new Float32Array(2048); ff = new Float32Array(1024);
+  noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+const env = (t, a, peak, dur) => { const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dur); g.connect(bus); return g; };
+function tone(type, f, t, a, peak, dur, lp) { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); let n = o; if (lp) { const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = lp; o.connect(fl); n = fl; } n.connect(env(t, a, peak, dur)); o.start(t); o.stop(t + a + dur + .05); return o; }
+function hiss(t, type, f, peak, dur) { const s = ctx.createBufferSource(); s.buffer = noise; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; s.connect(fl); fl.connect(env(t, .002, peak, dur)); s.start(t, Math.random() * .5); s.stop(t + dur + .05); }
+function kickS(t, v) { const o = tone('sine', 150, t, .003, .9 * v, .3); o.frequency.exponentialRampToValueAtTime(46, t + .12); kicks.push(t); }
+function pluck(t, m, v) { tone('triangle', mtof(m), t, .005, .2 * v, .55, 2400); tone('sine', mtof(m + 12), t, .005, .05 * v, .3); }
+function sched(s, t) { const bar = s >> 4, q = s & 15, ph = (bar >> 1) & 3, ps = s & 31;
+  if (q === 0) kickS(t, 1); if (q === 10) kickS(t, .8); if (q === 7 && bar % 2) kickS(t, .5);
+  if (q === 4 || q === 12) { hiss(t, 'bandpass', 1900, .3, .13); tone('triangle', 190, t, .002, .12, .08); }
+  if (q % 2 === 0) hiss(t, 'highpass', 7500, q % 4 === 2 ? .1 : .05, .04);
+  if (q === 0 || q === 3 || q === 10) tone('triangle', mtof(ROOT[ph]), t, .01, .34, q === 0 ? .5 : .28, 420);
+  if (ps === 0) CH4[ph].forEach((m, i) => { tone('sawtooth', mtof(m) * (i % 2 ? 1.003 : .997), t, .35, .028, 32 * S - .2, 950); });
+  if (MEL[ph][ps]) pluck(t, MEL[ph][ps], 1); }
+function pump() { while (nextT < ctx.currentTime + .12) { sched(step, nextT); nextT += S; step = (step + 1) % STEPS; } }
+const pos = () => ((ctx.currentTime - origin) % LOOP + LOOP) % LOOP;
+function bands() { an.getFloatTimeDomainData(tf); let r = 0; for (const v of tf) r += v * v; if (Math.sqrt(r / 2048) < .0003) return new Array(NB).fill(0);
+  an.getFloatFrequencyData(ff); const sr = ctx.sampleRate, hiF = Math.min(16000, sr / 2 - 1), out = [];
+  for (let b = 0; b < NB; b++) { const lo = 40 * Math.pow(hiF / 40, b / NB), hi = 40 * Math.pow(hiF / 40, (b + 1) / NB); let a = Math.max(1, Math.min(Math.floor(lo / sr * 2048), 1023)), z = Math.max(a + 1, Math.min(Math.floor(hi / sr * 2048), 1024)), m = -180; for (let i = a; i < z; i++) m = Math.max(m, ff[i]); m += 6;
+    ref[b] = Math.max(m, ref[b] - .04, -60); out.push(Math.max(0, Math.min(1, (m - (ref[b] - 42)) / 42))); } return out; }
+const sim = t => { const k = Math.exp(-((t % .625) / .625) * 5), o = []; for (let b = 0; b < NB; b++) o.push(b < 6 ? .2 + .45 * k : .12 + .2 * Math.pow(Math.sin(t * 1.1 + b * .45), 2)); return o; };
+
+// ---- 本物の壁紙（体験版と同じエンジン）を画面の中に出す
+const P = { ember:['#0A1424','#2A4D7A','#E07A3F','#F2E3C6'], deepsea:['#001219','#005F73','#0A9396','#94D2BD','#E9F5EF'], midnight:['#05070D','#22406E','#5F8FC9','#CFE0F5','#E6EEF8'], noir:['#09090A','#9B2226','#CA6702','#E9D8A6'], forest:['#0B1611','#2E6F40','#D4A017','#EDE6CF'], cobalt:['#050B1F','#1E3FAE','#F2A541','#EAF0FF'], matcha:['#0E140D','#55704A','#A9C47F','#EFF3E3'] };
+const LOOKS = [['Ember Night','dome','ember','wild','bold','center'],['Air Show','squadron','cobalt','normal','futura','center'],['Signal','matrix','noir','normal','futura','low'],['Deep Tide','ripple','deepsea','normal','thin','low'],['Summer Night','fireflies','matcha','calm','serif','center'],['Topography','contour','forest','calm','thin','center'],['Lo-fi Night','dust','midnight','calm','rounded','low']];
+const LINES = ["the room is quiet", "then you press play", "and the walls start moving", "every light on the beat"].map((x, i) => ({ t: .4 + i * 5, text: x }));
+const scr = $('screen'); let fr, look = 0, seen = true;
+const wall = () => fr && fr.contentWindow && fr.contentWindow.wall;
+function fit() { if (!fr) return; const w = scr.clientWidth, h = scr.clientHeight, v = w < 640 ? 960 : Math.max(1280, w); fr.style.width = v + 'px'; fr.style.height = Math.round(v * h / w) + 'px'; fr.style.transform = `scale(${w / v})`; }
+function apply() { const w = wall(); if (!w) return; const [, theme, p, motion, lyricStyle, lyricPos] = LOOKS[look], c = P[p];
+  w.config({ theme, motion, lyricStyle, lyricPos, lyrics: true, nowPlaying: false, colors: { bg: c[0], c1: c[1], c2: c[2], c3: c[3], ink: c[4] || c[3] } }); }
+function live() { if (fr) return; fr = D.createElement('iframe'); fr.src = BASE + 'try/engine.html?theme=dome&palette=ember'; fr.title = 'Beatpaper wallpaper'; fr.tabIndex = -1; fr.setAttribute('aria-hidden', 'true'); scr.insertBefore(fr, scr.querySelector('.bar')); fit();
+  const ready = setInterval(() => { let w; try { w = wall(); } catch (e) { clearInterval(ready); return; } if (!w) return; clearInterval(ready); apply(); w.track({ key: 'page', title: '', artist: '', duration: LOOP, lines: LINES }); if (playing) w.playback({ playing: true, position: pos() });
+    fr.classList.add('on'); hv.dataset.off = 1; hv.pause(); kick(); }, 60); }
+new ResizeObserver(() => { fit(); size(); }).observe(scr);
+new IntersectionObserver(es => { seen = es[0].isIntersecting; try { const w = wall(); if (w) w.active(seen); } catch (e) {} kick(); }).observe(scr);
+function setLook(i, quiet) { look = i; apply(); text(LOOKS[i][0].toUpperCase(), (i + 1) + '/7'); kn.setAttribute('aria-valuenow', i + 1); kn.setAttribute('aria-valuetext', LOOKS[i][0]); [...tk.children].forEach((b, k) => b.classList.toggle('on', k === i)); if (!quiet) $('say').textContent = LOOKS[i][0]; }
+
+// ---- 1 つの時計で、壁紙・点の文字・ページ全体を動かす
+let raf = 0, prev = 0;
+function kick() { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(frame); } }
+function frame(now) { raf = 0; const dt = Math.min(.1, (now - prev) / 1000); prev = now; let w; try { w = wall(); } catch (e) {}
+  if (playing) { const t = ctx.currentTime - Math.min(.3, ctx.outputLatency || 0); while (kicks.length && kicks[0] <= t) { kicks.shift(); beat = 1; }
+    if (w && seen) { w.feed(bands(), Math.min(.3, ctx.outputLatency || 0)); const p = pos(); if (p < lastPos - 1) w.playback({ playing: true, position: p }); lastPos = p; } }
+  else if (w && seen && !RM) w.feed(sim(now / 1000), 0);
+  beat *= Math.pow(.015, dt); if (beat < .004) beat = 0;
+  if (!RM) H.style.setProperty('--b', beat.toFixed(3));
+  dots(now, dt);
+  if (playing || beat > 0 || !settled || (w && seen && !RM)) raf = requestAnimationFrame(frame); }
+
+const pb = $('play');
+function play() { init(); ctx.resume(); live(); if (playing) return; playing = true; step -= step % 16; nextT = ctx.currentTime + .08; origin = nextT - step * S; lastPos = step * S; kicks = [];
+  master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.55, ctx.currentTime, .03); pump(); timer = setInterval(pump, 25);
+  try { const w = wall(); if (w) w.playback({ playing: true, position: step * S }); } catch (e) {}
+  pb.setAttribute('aria-pressed', 'true'); pb.setAttribute('aria-label', 'Pause the beat'); if (!on1) { on1 = true; setLook(look, true); } $('np').hidden = false; kick(); }
+function pause() { if (!playing) return; playing = false; clearInterval(timer); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, .04); setTimeout(() => { if (!playing) ctx.suspend(); }, 300);
+  try { const w = wall(); if (w) w.playback({ playing: false, position: pos() }); } catch (e) {}
+  pb.setAttribute('aria-pressed', 'false'); pb.setAttribute('aria-label', 'Play a beat'); const np = $('np'); if (D.activeElement === np) pb.focus({ preventScroll: true }); np.hidden = true; }
+let on1 = false;
+pb.onclick = () => playing ? pause() : play(); $('np').onclick = pause;
+D.addEventListener('visibilitychange', () => { if (D.hidden) pause(); });
+// 音を出した後だけ、A〜L のキーで音が鳴る
+D.addEventListener('keydown', e => { if (!playing || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const m = PENTA[e.key.toLowerCase()]; if (!m) return; pluck(ctx.currentTime + .005, m, 1.3); beat = Math.max(beat, .8); kick(); });
+
+// ---- つまみ：回すと壁紙が替わる（指に 1:1・端はゴム・離すとばねで吸いつく）
+const kn = $('knob'), ki = kn.firstElementChild, tk = kn.querySelector('.ticks'), A0 = -135, STEP = 45, MAXA = 135;
+for (let i = 0; i < 7; i++) { const b = D.createElement('b'), a = (A0 + i * STEP - 90) * Math.PI / 180; b.style.transform = `translate(${Math.cos(a) * 33}px,${Math.sin(a) * 33}px)`; tk.append(b); }
+let ang = A0, last = 0, moved = 0, dialed = false;
+const show = a => { const o = a < A0 ? A0 - a : a > MAXA ? a - MAXA : 0, r = o ? (a < A0 ? A0 - o * 40 / (o + 40) : MAXA + o * 40 / (o + 40)) : a; ki.style.transform = `rotate(${r}deg)`; };
+const pa = e => { const r = kn.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+const pick = i => { i = Math.max(0, Math.min(6, i)); ang = A0 + i * STEP; show(ang); if (i !== look || !on1) { on1 = true; live(); setLook(i); if (!dialed) { dialed = true; say('home-dial'); } } };
+kn.addEventListener('pointerdown', e => { kn.setPointerCapture(e.pointerId); last = pa(e); moved = 0; kn.classList.add('grab'); e.preventDefault(); kn.focus({ preventScroll: true }); });
+kn.addEventListener('pointermove', e => { if (!kn.classList.contains('grab')) return; const a = pa(e); let d = a - last; if (d > 180) d -= 360; if (d < -180) d += 360; last = a; moved += Math.abs(d); ang += d; show(ang);
+  const i = Math.max(0, Math.min(6, Math.round((ang - A0) / STEP))); if (i !== look && moved > 6) { on1 = true; live(); setLook(i); if (!dialed) { dialed = true; say('home-dial'); } } });
+const up = () => { if (!kn.classList.contains('grab')) return; kn.classList.remove('grab'); if (moved < 6) pick(on1 ? (look + 1) % 7 : 0); else pick(Math.round((ang - A0) / STEP)); };
+kn.addEventListener('pointerup', up); kn.addEventListener('pointercancel', up);
+kn.addEventListener('keydown', e => { const k = e.key, i = k === 'ArrowRight' || k === 'ArrowUp' ? look + 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? look - 1 : k === 'Home' ? 0 : k === 'End' ? 6 : k === 'Enter' || k === ' ' ? (look + 1) % 7 : -9; if (i === -9) return; e.preventDefault(); pick(on1 ? i : 0); });
+show(ang); size(); text('PRESS PLAY', '');
+})();
 </script>
 <script defer src="assets/count.js"></script>
 </body>
