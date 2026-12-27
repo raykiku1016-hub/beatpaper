@@ -6,7 +6,7 @@
   const page = !p ? 'home' : p.startsWith('guides/') ? 'guide-' + p.slice(7) : p.split('/').pop();
   const host = (() => { try { return new URL(document.referrer).hostname; } catch (e) { return ''; } })();
   const same = host === location.hostname, KNOWN = { instagram: /instagram/, tiktok: /tiktok/, youtube: /youtu/, x: /(^|\.)(t\.co|x\.com|twitter\.com)$/, google: /google/, bing: /bing/, gumroad: /gumroad/, github: /^github\.com$/, reddit: /reddit/, note: /note\.com$/ };
-  let src = (q.get('utm_source') || '').toLowerCase(); if (q.get('utm_medium') === 'sendself' || q.get('from') === 'try') src = 'sendself';
+  let src = (q.get('utm_source') || q.get('src') || '').toLowerCase(); if (q.get('utm_medium') === 'sendself' || q.get('from') === 'try') src = 'sendself';
   if (!/^[a-z0-9_-]{1,20}$/.test(src)) src = same ? 'inside' : !host ? 'direct' : Object.keys(KNOWN).find(k => KNOWN[k].test(host)) || 'other';
   const phone = /iPhone|iPad|Android/i.test(ua) || (/Mac/.test(ua) && n.maxTouchPoints > 1), dev = phone ? 'phone' : /Mac/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'win' : 'other';
   const once = new Set();

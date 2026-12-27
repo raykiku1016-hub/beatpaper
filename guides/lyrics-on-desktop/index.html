@@ -21,7 +21,7 @@
  "description": "Two ways to keep song lyrics in view on a Mac or Windows PC: keep your player’s lyrics view beside your work, or show lyrics on your wallpaper. What each one can and can’t do.",
  "inLanguage": "en",
  "datePublished": "2026-12-15",
- "dateModified": "2026-12-22",
+ "dateModified": "2026-12-27",
  "author": {
   "@type": "Organization",
   "name": "Beatpaper",
@@ -210,7 +210,7 @@ article .crumb a { text-decoration: none; }
   <figure><img src="../../assets/hero.jpg" loading="lazy" width="1600" height="900" alt="Beatpaper’s Night Map wallpaper with lyrics on the desktop"><figcaption>Lyrics on the wallpaper (Night Map look). Your windows sit on top of this layer.</figcaption></figure>
   <h3 class="serif">Keep the lyrics small and out of the way</h3>
   <p>In version 1.8.4 or later, open Settings → Lyrics → Pin to edge and choose left, right, top or bottom. Set the size to small to make them as quiet as possible. Turn pinning off and Beatpaper picks a layout to suit the wallpaper and the song: a corner, a column, stairs, one word at a time and more.</p>
-  <p>When the music stops, the wallpaper becomes a calm clock with the weather.</p>
+  <p>When the music stops, the wallpaper becomes a calm clock (you can add the weather in Settings).</p>
 <div class="cta">
       <a class="btn solid" id="dl-mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac">Download for Mac</a>
       <a class="btn" id="dl-win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win">Download for Windows</a>
@@ -231,7 +231,7 @@ article .crumb a { text-decoration: none; }
     <li>Make sure the music is playing on this computer, not on a phone or a speaker in the room.</li>
     <li>Try another song. If some songs show lyrics and others don’t, the missing ones are probably not in LRCLIB.</li>
     <li>If no song ever shows lyrics on a Mac, try a different player and tell us which one did not work.</li>
-    <li>Update to the latest version from Settings → General → Update (1.8.5 at the time of writing).</li>
+    <li>Update to the latest version from Settings → General → Update.</li>
     <li>Still stuck? Write from Contact in the app’s Settings, or email <a href="mailto:beatpaper.app@gmail.com">beatpaper.app@gmail.com</a>. Tell us Mac or Windows and its version, the app version shown in Settings, and the player you use. A screenshot helps.</li>
   </ol>
 
@@ -244,7 +244,7 @@ article .crumb a { text-decoration: none; }
   <p>The app can show them, but Beatpaper has no licence for lyrics, so on screens your customers can see we suggest turning lyrics off in Settings.</p>
   <p>Related: <a href="../../guides/live-wallpaper-that-reacts-to-music/">Live wallpaper that reacts to music</a> · <a href="../../guides/music-wallpaper-not-reacting-to-sound/">Wallpaper not reacting to sound?</a></p>
 
-  <p class="meta">Last updated: <time datetime="2026-12-22">2026-12-22</time> · How this page was made: Written by Beatpaper (made by one person). Drafted with AI help, then every statement about the app was checked against Beatpaper’s own release notes and help notes. Statements about macOS and Windows describe the systems’ standard settings.<br><a href="../../">Back to the Beatpaper home page</a></p>
+  <p class="meta">Last updated: <time datetime="2026-12-27">2026-12-27</time> · How this page was made: Written by Beatpaper (made by one person). Drafted with AI help, then every statement about the app was checked against Beatpaper’s own release notes and help notes. Statements about macOS and Windows describe the systems’ standard settings.<br><a href="../../">Back to the Beatpaper home page</a></p>
 </div></article>
 
 </main>
@@ -254,7 +254,7 @@ article .crumb a { text-decoration: none; }
   <a href="https://x.com/beatpaper_app">X</a>
   <a href="https://raykiku.gumroad.com/l/kqwst">Gumroad</a>
   <a href="../../#rights">For rights holders</a>
-  <a href="https://github.com/raykiku1016-hub/beatpaper-updates/blob/main/privacy.md">Privacy</a>
+  <a href="../../privacy/">Privacy</a>
   <a href="../../ja/" hreflang="ja" lang="ja">日本語</a>
   <p class="glist"><span class="caps dim">Guides</span><a href="../../guides/lyrics-on-desktop/" hreflang="en">Lyrics on your desktop</a><a href="../../guides/live-wallpaper-that-reacts-to-music/" hreflang="en">Live wallpaper that reacts to music</a><a href="../../guides/music-wallpaper-not-reacting-to-sound/" hreflang="en">Wallpaper not reacting to sound?</a><a href="../../guides/live-wallpaper-mac/" hreflang="en">Live wallpaper on Mac</a></p>
   <p class="dim" style="flex-basis:100%;margin:0;font-size:13px;line-height:1.7">Spotify, Apple Music, YouTube, Mac and Windows are trademarks of their respective owners. Beatpaper is not affiliated with them.</p>
@@ -264,6 +264,7 @@ article .crumb a { text-decoration: none; }
 (() => { const m = document.getElementById("dl-mac"), w = document.getElementById("dl-win");
   if (m && w && /Windows/i.test(navigator.userAgent)) { m.classList.remove("solid"); w.classList.add("solid"); w.parentNode.insertBefore(w, m); } })();
 </script>
+<script defer src="../../assets/send.js"></script>
 <script defer src="../../assets/count.js"></script>
 </body>
 </html>
