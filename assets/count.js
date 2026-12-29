@@ -3,7 +3,7 @@
   const URL_ = 'https://script.google.com/macros/s/AKfycbzql348s2e3anU3jP8F3JjhAtNLulHFd0ggJUiT7JFd3qOHohtABJGktVdUjICy96qYdg/exec?p=visit', n = navigator, ua = n.userAgent;
   if (n.doNotTrack === '1' || n.globalPrivacyControl || n.webdriver || location.hostname !== 'raykiku1016-hub.github.io') return;
   const q = new URLSearchParams(location.search), p = location.pathname.replace(/^\/beatpaper\/|index\.html$|\/$/g, '');
-  const page = !p ? 'home' : p.startsWith('guides/') ? 'guide-' + p.slice(7) : p.split('/').pop();
+  const page = !p ? 'home' : /^(ja\/)?guides\//.test(p) ? 'guide-' + p.replace(/^(ja\/)?guides\//, '') : p.split('/').pop();
   const host = (() => { try { return new URL(document.referrer).hostname; } catch (e) { return ''; } })();
   const same = host === location.hostname, KNOWN = { instagram: /instagram/, tiktok: /tiktok/, youtube: /youtu/, x: /(^|\.)(t\.co|x\.com|twitter\.com)$/, google: /google/, bing: /bing/, gumroad: /gumroad/, github: /^github\.com$/, reddit: /reddit/, note: /note\.com$/ };
   let src = (q.get('utm_source') || q.get('src') || '').toLowerCase(); if (q.get('utm_medium') === 'sendself' || q.get('from') === 'try') src = 'sendself';

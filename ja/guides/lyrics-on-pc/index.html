@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パソコンで歌詞を表示する方法（Mac・Windows） – Beatpaper</title>
+<meta name="description" content="作業しながらパソコンで歌詞を見る 3 つのやり方（プレーヤーの歌詞の画面を横に並べる・2 枚目の画面・壁紙に出す）と、それぞれにできないこと。Mac と Windows の手順つき。">
+<link rel="canonical" href="https://raykiku1016-hub.github.io/beatpaper/ja/guides/lyrics-on-pc/">
+<meta property="og:title" content="パソコンで歌詞を表示する方法（Mac・Windows）">
+<meta property="og:description" content="作業しながらパソコンで歌詞を見る 3 つのやり方（プレーヤーの歌詞の画面を横に並べる・2 枚目の画面・壁紙に出す）と、それぞれにできないこと。Mac と Windows の手順つき。">
+<meta property="og:image" content="https://raykiku1016-hub.github.io/beatpaper/assets/hero.jpg">
+<meta property="og:url" content="https://raykiku1016-hub.github.io/beatpaper/ja/guides/lyrics-on-pc/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "パソコンで歌詞を表示する方法（Mac・Windows）",
+ "description": "作業しながらパソコンで歌詞を見る 3 つのやり方（プレーヤーの歌詞の画面を横に並べる・2 枚目の画面・壁紙に出す）と、それぞれにできないこと。Mac と Windows の手順つき。",
+ "inLanguage": "ja",
+ "datePublished": "2026-12-29",
+ "dateModified": "2026-12-29",
+ "author": {
+  "@type": "Organization",
+  "name": "Beatpaper",
+  "url": "https://raykiku1016-hub.github.io/beatpaper/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Beatpaper",
+  "url": "https://raykiku1016-hub.github.io/beatpaper/"
+ },
+ "image": "https://raykiku1016-hub.github.io/beatpaper/assets/hero.jpg",
+ "mainEntityOfPage": "https://raykiku1016-hub.github.io/beatpaper/ja/guides/lyrics-on-pc/"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Beatpaper",
+   "item": "https://raykiku1016-hub.github.io/beatpaper/ja/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "パソコンで歌詞を表示する方法（Mac・Windows）",
+   "item": "https://raykiku1016-hub.github.io/beatpaper/ja/guides/lyrics-on-pc/"
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../../../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0a0a0a; --ink2: #121212; --paper: #efe9dd; --dim: #b9b3a6; --line: #2a2926; --air: #e8874a; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--paper); font: 400 17px/1.65 Inter, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.serif { font-family: "Bodoni Moda", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 500; font-variation-settings: "opsz" 11; letter-spacing: 0; }
+:lang(ja) .serif { font-weight: 600; letter-spacing: .01em; line-height: 1.3; }
+.caps { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
+.dim { color: var(--dim); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+nav { position: fixed; inset: 0 0 auto 0; z-index: 10; background: #0a0a0ad9; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #ffffff10; }
+nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+nav .logo { font-weight: 600; letter-spacing: .3em; font-size: 13px; text-decoration: none; margin-right: auto; }
+nav a.l { text-decoration: none; opacity: .9; }
+nav a.l:hover { opacity: 1; }
+#lang { background: none; border: 1px solid #55514a; color: var(--paper); padding: 7px 12px; cursor: pointer; font: inherit; font-size: 13px; letter-spacing: .1em; text-decoration: none; }
+.faq { margin-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.faq > div { padding: 26px 0 22px; border-bottom: 1px solid var(--line); }
+.faq h3 { font-size: 22px; line-height: 1.25; margin-bottom: 10px; }
+.faq p { font-size: 16px; }
+.rights { max-width: 46em; font-size: 15px; }
+.rights p + p { margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1px solid var(--paper); text-decoration: none; font-size: 15px; letter-spacing: .03em; font-weight: 600; transition: background .15s, color .15s; background: none; color: var(--paper); cursor: pointer; font-family: inherit; }
+.btn.solid, .btn:hover { background: var(--paper); color: var(--ink); }
+.btn.solid:hover { background: #fff; }
+header { position: relative; padding-top: 64px; }
+.stage { position: relative; height: min(62svh, 56.25vw); min-height: 240px; overflow: hidden; }
+.stage video, .stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(0deg, #0a0a0a, #0a0a0a00); }
+header .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; padding-top: 8px; }
+h1 { font-size: clamp(38px, 6vw, 76px); line-height: 1.04; margin: 16px 0 18px; max-width: 14em; }
+header p.sub { max-width: 34em; font-size: 19px; color: #e6e0d4; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
+.onair { color: var(--air); }
+.onair::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--air); margin-right: 8px; vertical-align: 1px; animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+section { padding: 96px 0; border-top: 1px solid var(--line); }
+h1, h2, h3 { text-wrap: balance; }
+:lang(ja) h1, :lang(ja) h2 { word-break: keep-all; overflow-wrap: anywhere; }
+h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; margin: 14px 0 18px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 44px; border-top: 1px solid var(--line); }
+.three > div { padding: 28px 28px 8px 0; border-right: 1px solid var(--line); margin-right: 28px; }
+.three > div:last-child { border: 0; margin: 0; }
+.three h3 { font-size: 24px; margin: 10px 0 8px; }
+.col { margin-top: 56px; }
+.colhead { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.colhead h3 { font-size: 30px; }
+.colhead .tag { margin-left: auto; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 12px; overflow-x: auto; padding: 16px 0 10px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.look img { width: 168px; height: 252px; object-fit: cover; display: block; background: var(--ink2); }
+.look span { display: block; margin-top: 8px; font-size: 14px; }
+.look i { font-style: normal; color: var(--dim); margin-right: 8px; font-variant-numeric: tabular-nums; }
+.front { border: 1px solid var(--air); padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+.front h2 { margin-top: 10px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 40px; border: 1px solid var(--line); }
+.plans > div { padding: 36px; }
+.plans > div + div { border-left: 1px solid var(--line); }
+.plans h3 { font-size: 34px; margin: 8px 0 4px; }
+.plans ul { list-style: none; padding: 0; margin: 20px 0 28px; }
+.plans li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.shot { width: 100%; display: block; border: 1px solid var(--line); margin-top: 40px; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; }
+.steps ol { padding-left: 22px; color: #e6e0d4; font-size: 16px; }
+.steps li { margin: 8px 0; }
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+footer a { text-decoration: none; opacity: .9; }
+footer a:hover { opacity: 1; }
+#phone { display: none; margin-top: 6px; font-size: 15px; color: #e6e0d4; max-width: 30em; }
+@media (max-width: 760px) {
+  nav a.l { display: none; }
+  .three, .plans, .steps, .front, .faq { grid-template-columns: 1fr; }
+  .three > div { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; }
+  .plans > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .front { padding: 26px; gap: 20px; }
+  section { padding: 68px 0; }
+  .strip { grid-auto-columns: 132px; } .look img { width: 132px; height: 198px; }
+}
+@media (prefers-reduced-motion: reduce) { .stage video { display: none; } html { scroll-behavior: auto; } }
+article { padding: 120px 0 72px; }
+article .wrap { max-width: 780px; }
+article h1 { font-size: clamp(34px, 5vw, 56px); max-width: none; }
+article .lede { font-size: 19px; color: #e6e0d4; margin-bottom: 8px; }
+article h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 56px 0 14px; }
+article h3 { font-size: 21px; margin: 28px 0 8px; }
+article p, article li { color: #e6e0d4; }
+article p + p { margin-top: 14px; }
+article ol, article ul { padding-left: 22px; margin: 12px 0; }
+article li { margin: 7px 0; }
+article a { text-decoration: underline; text-underline-offset: 3px; }
+article a.btn { text-decoration: none; }
+article .note { border-left: 2px solid var(--air); padding: 4px 0 4px 18px; margin: 22px 0; }
+article table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15.5px; }
+article th, article td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-top: 1px solid var(--line); }
+article th { font-weight: 600; color: var(--paper); }
+article figure { margin: 26px 0; }
+article figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+article figcaption { font-size: 14px; color: var(--dim); margin-top: 8px; }
+article .looks4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+article .looks4 img { aspect-ratio: 2 / 3; object-fit: cover; }
+article .meta { font-size: 14px; color: var(--dim); margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; }
+article .crumb { font-size: 14px; color: var(--dim); }
+article .crumb a { text-decoration: none; }
+.glist { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
+@media (max-width: 760px) { article .looks4 { grid-template-columns: repeat(2, 1fr); } article table { font-size: 14px; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="../../../ja/" lang="en">BEATPAPER</a>
+  <a class="l caps" href="../../../ja/#collections">コレクション</a>
+  <a class="l caps" href="../../../ja/#pro">無料と Pro</a>
+  <a class="l caps" href="../../../ja/#install">入れ方</a>
+  <a class="l caps" href="../../../ja/#faq">よくある質問</a>
+</div></nav>
+<main>
+
+<article><div class="wrap">
+  <p class="crumb"><a href="../../../ja/">Beatpaper</a> / ガイド</p>
+  <h1 class="serif">パソコンで歌詞を表示する方法（Mac・Windows）</h1>
+
+  <p class="lede">まずは、音楽プレーヤーの歌詞の画面を開き、その窓を作業の横に並べる方法です。Mac にも Windows にも、窓を左右に並べる機能が最初から入っています。デスクトップそのものに歌詞を出したいなら、Beatpaper のような壁紙のアプリで、流している曲の歌詞を壁紙の上に出せます。</p>
+  <div class="note"><p><strong>先に正直に書いておくこと。</strong>「ほかの窓の上に、いつも歌詞が浮かんでいてほしい」という人は多いのですが、Beatpaper はそれはできません。壁紙の歌詞は、開いた窓の下に隠れます。</p></div>
+
+  <h2 class="serif">3 つのやり方の比べ</h2>
+  <table>
+    <tr><th>やり方</th><th>追加のアプリ</th><th>作業中に見えるか</th><th>弱いところ</th></tr>
+    <tr><td>① プレーヤーの歌詞の画面を横に並べる</td><td>いらない</td><td>並べている間は見える</td><td>作業の場所が狭くなる。窓を重ねると見えない</td></tr>
+    <tr><td>② 2 枚目の画面に歌詞を出す</td><td>いらない</td><td>見える</td><td>2 枚目の画面が要る</td></tr>
+    <tr><td>③ 壁紙に歌詞を出す（Beatpaper）</td><td>いる（無料で始められる）</td><td>デスクトップが見えている所だけ</td><td>窓の下に隠れる。LRCLIB に無い曲は出ない</td></tr>
+  </table>
+
+  <h2 class="serif">① プレーヤーの歌詞の画面を横に並べる</h2>
+  <ol>
+    <li>音楽プレーヤーで歌詞の画面を開きます。ボタンの場所はプレーヤーごとに違うので、見つからない時はお使いのプレーヤーのヘルプを見てください。</li>
+    <li>プレーヤーの窓を細くして、作業している窓の横に置きます。
+      <ul>
+        <li><strong>Mac：</strong>窓の左上の緑のボタンにポインタを乗せると、左か右に並べる配置を選べます。新しい macOS では、窓を画面の左右の端までドラッグしても並べられます。</li>
+        <li><strong>Windows 11：</strong>最大化ボタンにマウスを乗せると「スナップ レイアウト」が出ます。Windows キー + Z でも出せます。</li>
+        <li><strong>Windows 10・11：</strong>Windows キー + ← か → で、窓を画面の左か右に寄せられます。</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2 class="serif">② 2 枚目の画面に歌詞を出す</h2>
+  <p>モニターをもう 1 枚つないでいるなら、プレーヤーをそちらに動かし、歌詞の画面を大きく開いたままにします。使っていない古いモニターでも足ります。</p>
+
+  <h2 class="serif">③ 壁紙に歌詞を出す（Beatpaper）</h2>
+  <p>Beatpaper は Mac（macOS 14.2 以降、Apple シリコン・Intel）と Windows 10 / 11（64 ビット）の、音楽に合わせて動く壁紙のアプリです。流している曲の歌詞をデスクトップに出します。</p>
+  <ol>
+    <li>無料版を入れます。Windows は <a href="https://apps.microsoft.com/detail/9MZ2H8638F0R?referrer=appbadge&amp;mode=direct&amp;cid=guide-ja-lyrics" data-goatcounter-click="download-win-store">Microsoft Store</a> からなら警告なしで入ります。Mac 版と Windows のインストーラー版は、最初の起動で警告が出ます（まだ Apple と Microsoft の署名が無いため）。押す所は<a href="../../../ja/#install">トップページの入れ方</a>にあります。</li>
+    <li>パソコンで、いつものように曲を流します（Apple Music、Spotify、YouTube Music など）。</li>
+    <li>曲が LRCLIB（みんなで作る歌詞のデータベース）にあれば、曲を流している間、歌詞が壁紙の上に出ます。</li>
+    <li>壁紙も曲のビートに合わせて動かしたい時は、設定 → 音への反応 →「音に合わせて動かす」がオンかを確かめます（1.9.2 までの版は、入れたばかりの時はオフです）。</li>
+  </ol>
+  <figure><img src="../../../assets/hero.jpg" loading="lazy" width="1600" height="900" alt="Beatpaper の Night Map の壁紙と、デスクトップに流れる歌詞"><figcaption>壁紙に出た歌詞（Night Map のルック）。開いた窓は、この上に重なります。</figcaption></figure>
+  <h3 class="serif">歌詞を小さく、端に置く</h3>
+  <p>1.8.4 以降は、設定 → 歌詞 →「端に固定」で、左・右・上・下を選べます。同じ画面の「大きさ」を「小」にすると、目立ちにくくなります。固定を「しない」に戻すと、壁紙と曲に合わせて、隅・柱・階段・1 語ずつ などの出し方が自動で選ばれます。曲が止まると、落ち着いた時計の画面になります（天気は設定で足せます）。</p>
+<div class="cta">
+      <a class="btn solid" id="dl-mac" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Mac.dmg" data-goatcounter-click="download-mac">Mac 版をダウンロード</a>
+      <a class="btn" id="dl-win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win">Windows 版をダウンロード</a>
+    </div>
+    <p class="dim" style="font-size:15px">無料で始められます · Pro は 4.99 ドルの買い切り</p>
+
+  <h2 class="serif">歌詞が出ない時</h2>
+  <h3 class="serif">プレーヤーの歌詞の画面で出ない時</h3>
+  <p>理由はプレーヤーごとに違うので、このページでは書きません。お使いのプレーヤーのヘルプを見てください。</p>
+  <h3 class="serif">Beatpaper で出ない時</h3>
+  <ol>
+    <li>曲がこのパソコンで流れているかを確かめます。スマホや部屋のスピーカーで流している曲には反応しません。</li>
+    <li>別の曲で試します。出る曲と出ない曲があるなら、出ない曲は LRCLIB に無い曲の可能性が高いです。Beatpaper は歌詞を置いていません。</li>
+    <li>Mac でどの曲も出ない時は、別のプレーヤーでも試してください。新しい macOS では、曲名の情報や一部の曲の音がアプリに渡らないことがあります。どのプレーヤーで起きるかは、いま確かめている途中です。</li>
+    <li>設定 → 一般 → Update から最新版にします（Microsoft Store の版は Store が更新します）。</li>
+    <li>それでも出ない時は、アプリの設定の「お問い合わせ」か <a href="mailto:beatpaper.app@gmail.com">beatpaper.app@gmail.com</a> へ。Mac か Windows か（版も）、設定に出ているアプリの版、使っているプレーヤー、できれば画面の写真を送ってください。</li>
+  </ol>
+
+  <h2 class="serif">よくある質問</h2>
+  <h3 class="serif">歌詞は無料版でも出ますか？</h3>
+  <p>はい。歌詞・再生カード・時計と天気は、Mac でも Windows でも無料です。Pro は 4.99 ドルの買い切り（サブスクではありません）で、5 コレクション（40 ルック）・「お任せ」・形と色の自由な調整が増えます。</p>
+  <h3 class="serif">音を録音したり、送ったりしますか？</h3>
+  <p>いいえ。音はパソコンの中で解析するだけで、録音も送信もしません。歌詞とジャケットを探すために、曲名とアーティスト名でインターネットに問い合わせます。</p>
+  <h3 class="serif">スマホでも使えますか？</h3>
+  <p>いいえ。使えるのは Mac と Windows のパソコンです。スマホ・タブレットの版はありません。</p>
+  <p>関連（英語）：<a href="../../../guides/live-wallpaper-that-reacts-to-music/" hreflang="en">Live wallpaper that reacts to music</a> · <a href="../../../guides/music-wallpaper-not-reacting-to-sound/" hreflang="en">Music wallpaper not reacting to sound?</a></p>
+
+  <p class="meta">最終更新: <time datetime="2026-12-29">2026-12-29</time> · このページの作り方: Beatpaper（1 人で作っています）が書きました。AI で下書きし、アプリについての文は、Beatpaper の更新内容とヘルプのメモと 1 行ずつ照らしました。macOS と Windows についての文は、それぞれの標準の設定の説明です。<br><a href="../../../ja/">Beatpaper のトップページへ</a></p>
+</div></article>
+
+</main>
+<footer><div class="wrap">
+  <span class="logo caps" style="margin-right:auto">BEATPAPER</span>
+  <a href="https://www.instagram.com/beatpaper.app/">Instagram</a>
+  <a href="https://x.com/beatpaper_app">X</a>
+  <a href="https://raykiku.gumroad.com/l/kqwst">Gumroad</a>
+  <a href="../../../ja/#rights">権利者の方へ</a>
+  <a href="../../../privacy/#ja">プライバシー</a>
+  <a href="../../../" hreflang="en" lang="en">English</a>
+  <p class="glist"><span class="caps dim">ガイド</span><a href="../../../ja/guides/lyrics-on-pc/" hreflang="ja">パソコンで歌詞を表示する方法</a><a href="../../../guides/lyrics-on-desktop/" hreflang="en">Lyrics on your desktop（英語）</a><a href="../../../guides/live-wallpaper-that-reacts-to-music/" hreflang="en">Live wallpaper that reacts to music（英語）</a><a href="../../../guides/music-wallpaper-not-reacting-to-sound/" hreflang="en">Wallpaper not reacting to sound?（英語）</a><a href="../../../guides/live-wallpaper-mac/" hreflang="en">Live wallpaper on Mac（英語）</a><a href="../../../guides/live-wallpaper-windows-11/" hreflang="en">Live wallpaper on Windows 11（英語）</a></p>
+  <p class="dim" style="flex-basis:100%;margin:0;font-size:13px;line-height:1.7">Spotify、Apple Music、YouTube、Mac、Windows は、それぞれの会社の商標です。Beatpaper はこれらの会社と提携していません。</p>
+</div></footer>
+<script>
+// Windows で見ている人には Windows のボタンを先に（トップページと同じ）
+(() => { const m = document.getElementById("dl-mac"), w = document.getElementById("dl-win");
+  if (m && w && /Windows/i.test(navigator.userAgent)) { m.classList.remove("solid"); w.classList.add("solid"); w.parentNode.insertBefore(w, m); } })();
+</script>
+<script defer src="../../../assets/count.js"></script>
+</body>
+</html>
