@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="ja" href="https://raykiku1016-hub.github.io/beatpaper/ja/">
 <link rel="alternate" hreflang="x-default" href="https://raykiku1016-hub.github.io/beatpaper/">
 <meta property="og:title" content="Beatpaper — Mac と Windows の、音楽で動く壁紙">
-<meta property="og:description" content="音楽に合わせて動く、デスクトップ。5 コレクション・40 ルック。無料で始められます。">
+<meta property="og:description" content="音楽に合わせて動く、デスクトップ。6 コレクション・50 ルック。無料で始められます。">
 <meta property="og:image" content="https://raykiku1016-hub.github.io/beatpaper/assets/og.jpg">
 <meta property="og:url" content="https://raykiku1016-hub.github.io/beatpaper/ja/">
 <meta property="og:type" content="website">
@@ -101,7 +101,7 @@
    "name": "Beatpaper は無料ですか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "はい。Mac と Windows で無料です。Essentials の 7 ルック、自分で作るルック 1 つ、歌詞、再生カード、時計と天気が使えます。2027 年 3 月 31 日までにアプリを開くと、After Hours の 10 ルックもずっと使えます。Pro は好きな方だけです。"
+    "text": "はい。Mac と Windows で無料です。Essentials の 7 ルック、自分で作るルック 1 つ、歌詞、再生カード、時計と天気が使えます。2027 年 3 月 31 日までにアプリを開くと、After Hours の 10 ルックもずっと使えます。Low Res の 10 ルックは、日本時間 1 月 6 日 23:59 までだれでも使えます。Back Door はその後もずっと無料です。Pro は好きな方だけです。"
    }
   },
   {
@@ -109,7 +109,7 @@
    "name": "Pro で何が増えますか？サブスクですか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pro は 4.99 ドルの買い切りで、サブスクではありません。5 コレクション・40 ルックすべて、曲を聴いて合うルックを選ぶ「お任せ」、形・色・歌詞の書体の自由な調整が使えます。お店・会場・イベントの画面で使う時は Business ライセンスを選んでください。29 ドルの買い切りで 1 か所ごと、機能は同じです。"
+    "text": "Pro は 4.99 ドルの買い切りで、サブスクではありません。5 コレクション・40 ルックと Low Res の Rainy Block、曲を聴いて合うルックを選ぶ「お任せ」、形・色・歌詞の書体の自由な調整が使えます。Low Res のほかのルックは Pro に入りません。お店・会場・イベントの画面で使う時は Business ライセンスを選んでください。29 ドルの買い切りで 1 か所ごと、機能は同じです。"
    }
   },
   {
@@ -270,7 +270,7 @@ footer { border-top:1px solid var(--line); padding:40px 0 56px; font-size:15px; 
 footer .wrap { display:flex; flex-wrap:wrap; gap:22px; align-items:center; } footer a { text-decoration:none; opacity:.9; } footer a:hover { opacity:1; }
 
 @media (max-width:900px) { nav a.l { display:none; } }
-@media (max-width:760px) {
+@media (max-width:760px) { nav .get { white-space:nowrap; padding-left:14px; padding-right:14px; font-size:13px; } nav .lang { white-space:nowrap; padding:0 9px; }
   header { padding:80px 0 40px; } header .sub { font-size:17px; }
   .rig { padding:0 16px; margin-top:24px; } .mon { padding:6px; border-radius:11px; } .neck { height:10px; width:80px; }
   .js .console { grid-template-columns:auto 1fr auto; gap:12px 14px; padding:12px 14px; } #dots { grid-column:1/-1; grid-row:1; } .key { grid-row:2; grid-column:1; } .console .mid { grid-row:2; grid-column:3; }
@@ -281,6 +281,7 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:22px; align-items:center; } foo
   .strip { grid-auto-columns:176px; } .look img { width:176px; height:110px; }
   nav .wrap { gap:12px; } nav .logo { letter-spacing:.22em; }
 }
+@media (max-width:350px) { nav .logo { letter-spacing:.08em; } nav .get { padding-left:10px; padding-right:10px; } }
 @media (min-width:761px) { .console .mid { display:contents; } }
 @media (min-width:761px) and (max-height:840px) { header { padding:70px 0 36px; --used:432px; } h1 { font-size:clamp(34px,3.7vw,46px); margin:8px 0 8px; } :lang(ja) h1 { font-size:clamp(29px,3.3vw,42px); } header .sub { font-size:16.5px; } .cta { margin-top:12px; gap:6px; } .cta .btn { min-height:46px; padding:10px 24px; } .cta .small { font-size:14px; line-height:1.5; } .rig { margin-top:14px; } .neck { height:8px; } .js .console { padding:6px 18px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; animation:none !important; } .look img, .led { transform:none !important; } .m2 span { opacity:1; } }
@@ -344,7 +345,7 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:22px; align-items:center; } foo
       <span class="vh" id="say" aria-live="polite"></span>
     </div>
     <p class="hint" id="hint">音は、再生を押すまで鳴りません。つまみを回すと壁紙が替わります。</p>
-    <p class="nojs">40 ルックのひとつ、Night Map です。</p>
+    <p class="nojs">50 ルックのひとつ、Night Map です。</p>
   </div>
 </header>
 
@@ -361,17 +362,20 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:22px; align-items:center; } foo
 <section id="player"><div class="wrap duo">
   <div><div class="caps dim">1.9.4 の新しい壁紙 — Player</div>
   <h2 class="serif">いま流れている曲のジャケットが、そのまま壁紙になる。</h2>
-  <p class="dim lead">大きなジャケットと再生ボタンと歌詞を、デスクトップに。ジャケットの色が背景に流れて、曲で動きます。歌詞を押すと、曲がそこへ飛びます（位置を動かせる音楽アプリの時）。ジャケットの形は無料。ジャケットの色のカラー盤に、8 つの柄や自分の写真を刷れる「レコード」の形は Pro です。</p></div>
+  <p class="dim lead">大きなジャケットと再生ボタンと歌詞を、デスクトップに。ジャケットの色が背景に流れて、曲で動きます。歌詞を押すと、曲がそこへ飛びます（位置を動かせる音楽アプリの時）。ジャケットの形は無料。ジャケットの色のカラー盤に、10 の柄や自分の写真を刷れる「レコード」の形は Pro です。</p></div>
   <video class="vid" muted loop playsinline preload="none" poster="../assets/player.jpg" aria-label="Player の壁紙：ジャケットと再生ボタンと歌詞" data-auto><source src="../assets/player.mp4" type="video/mp4"></video>
 </div></section>
 
 <section id="collections"><div class="wrap">
-  <div class="caps dim">40 ルック · 5 コレクション</div>
+  <div class="caps dim">50 ルック · 6 コレクション</div>
   <h2 class="serif">壁紙は、コレクションで届く。</h2>
   <p class="dim lead">ファッションのショーのように、コレクションごとにテーマがあります。「ショーを再生」を押すと、1 曲ごとに次のルックへ変わります。新しいコレクションはアップデートで届き、気に入った物を単品で選べます。</p>
-  <p class="caps onair" style="margin-top:22px">公開中 — Collection 01「After Hours」</p>
+  <p class="caps onair" style="margin-top:22px">公開中 — Collection 02「Low Res」</p>
+  <p class="dim lead" style="margin-top:8px">1.10.0 から（Microsoft Store 版は、審査が終わってから届きます）。壁紙をドットと少ない色で見せる「Retro」（Ember の形は元のまま）と、曲が替わる時にテレビのチャンネルのように切り替わる「Channel」も入りました。どちらも無料です。</p>
   <div id="cview" hidden></div>
   <div id="cols">
+  <div class="col"><div class="colhead"><span class="caps dim">Collection 02</span><h3 class="serif">Low Res</h3><span class="dim" style="font-size:15.5px">今夜の街を、少ない色のドットで。日本時間 1 月 6 日 23:59 まで、10 ルック全部をだれでも使えます。Back Door は、その後もずっと無料です。</span><span class="caps tag onair">Open to all</span></div>
+    <div class="strip" tabindex="0" role="group" aria-label="Low Res"><div class="look"><img loading="lazy" src="../looks/pixelmap.jpg" alt="Pixel Map wallpaper" width="224" height="140"><span><i>01</i>Pixel Map</span></div><div class="look"><img loading="lazy" src="../looks/rainyblock.jpg" alt="Rainy Block wallpaper" width="224" height="140"><span><i>02</i>Rainy Block</span></div><div class="look"><img loading="lazy" src="../looks/oddone.jpg" alt="Odd One wallpaper" width="224" height="140"><span><i>03</i>Odd One</span></div><div class="look"><img loading="lazy" src="../looks/dotcorridor.jpg" alt="Dot Corridor wallpaper" width="224" height="140"><span><i>04</i>Dot Corridor</span></div><div class="look"><img loading="lazy" src="../looks/backdoor.jpg" alt="Back Door wallpaper" width="224" height="140"><span><i>05</i>Back Door</span></div><div class="look"><img loading="lazy" src="../looks/nighttrain.jpg" alt="Night Train wallpaper" width="224" height="140"><span><i>06</i>Night Train</span></div><div class="look"><img loading="lazy" src="../looks/ledtower.jpg" alt="LED Tower wallpaper" width="224" height="140"><span><i>07</i>LED Tower</span></div><div class="look"><img loading="lazy" src="../looks/harbor.jpg" alt="Harbor Lights wallpaper" width="224" height="140"><span><i>08</i>Harbor Lights</span></div><div class="look"><img loading="lazy" src="../looks/smallroom.jpg" alt="Small Room wallpaper" width="224" height="140"><span><i>09</i>Small Room</span></div><div class="look"><img loading="lazy" src="../looks/underpass.jpg" alt="Underpass wallpaper" width="224" height="140"><span><i>10</i>Underpass</span></div></div></div>
   <div class="col"><div class="colhead"><span class="caps dim">Collection 01</span><h3 class="serif">After Hours</h3><span class="dim" style="font-size:15.5px">真夜中の場所と、ひとつだけ浮かぶ存在。</span><span class="caps tag onair">Front Row</span></div>
     <div class="strip" tabindex="0" role="group" aria-label="After Hours"><div class="look"><img loading="lazy" src="../looks/laundry.jpg" alt="Coin Laundry wallpaper" width="224" height="140"><span><i>01</i>Coin Laundry</span></div><div class="look"><img loading="lazy" src="../looks/breakshot.jpg" alt="Break Shot wallpaper" width="224" height="140"><span><i>02</i>Break Shot</span></div><div class="look"><img loading="lazy" src="../looks/mosaic.jpg" alt="Mosaic wallpaper" width="224" height="140"><span><i>03</i>Mosaic</span></div><div class="look"><img loading="lazy" src="../looks/monoshape.jpg" alt="Mono Shapes wallpaper" width="224" height="140"><span><i>04</i>Mono Shapes</span></div><div class="look"><img loading="lazy" src="../looks/megatower.jpg" alt="Megastructure wallpaper" width="224" height="140"><span><i>05</i>Megastructure</span></div><div class="look"><img loading="lazy" src="../looks/smokeseal.jpg" alt="Smoke Seal wallpaper" width="224" height="140"><span><i>06</i>Smoke Seal</span></div><div class="look"><img loading="lazy" src="../looks/forestlights.jpg" alt="Forest Lights wallpaper" width="224" height="140"><span><i>07</i>Forest Lights</span></div><div class="look"><img loading="lazy" src="../looks/snowfall.jpg" alt="Snowfall wallpaper" width="224" height="140"><span><i>08</i>Snowfall</span></div><div class="look"><img loading="lazy" src="../looks/visitor.jpg" alt="Night Visitor wallpaper" width="224" height="140"><span><i>09</i>Night Visitor</span></div><div class="look"><img loading="lazy" src="../looks/burst.jpg" alt="Burst wallpaper" width="224" height="140"><span><i>10</i>Burst</span></div></div></div>
   <div class="col"><div class="colhead"><span class="caps dim">Collection A3</span><h3 class="serif">City Lights</h3><span class="dim" style="font-size:15.5px">夜の街。地図、窓の明かり、高速道路、フロアの熱。</span><span class="caps tag dim">Pro</span></div>
@@ -405,14 +409,14 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:22px; align-items:center; } foo
     <div>
       <div class="caps dim">無料</div>
       <h3 class="serif">$0</h3>
-      <ul><li>Essentials：ずっと無料の 7 ルック</li><li>Player：ジャケット・再生ボタン・歌詞の壁紙</li><li>After Hours：2027 年 3 月 31 日までに開けば 10 ルック</li><li>歌詞・再生カード・時計と天気</li><li>自分で作るルック 1 つ</li></ul>
+      <ul><li>Essentials：ずっと無料の 7 ルック</li><li>Player：ジャケット・再生ボタン・歌詞の壁紙</li><li>After Hours：2027 年 3 月 31 日までに開けば 10 ルック</li><li>Low Res：日本時間 1 月 6 日 23:59 まで 10 ルック全部。Back Door はずっと無料</li><li>歌詞・再生カード・時計と天気</li><li>自分で作るルック 1 つ</li></ul>
       <a class="btn" href="#install">無料でダウンロード</a>
     </div>
     <div>
       <div class="caps dim">Pro — 買い切り</div>
       <h3 class="serif">$4.99</h3>
       <p class="small" style="margin:0 0 16px;max-width:30em">1 月 10 日（日本時間）まで年末年始のセール：Pro は $3.49（いつもは $4.99）。1 月 11 日から Pro は $9.99 です。「Pro を買う」のボタンから買うと、割引がかかります。</p>
-      <ul><li>5 コレクション、40 ルックすべて</li><li>お任せ：曲を聴いて、合うルックを選びます</li><li>形・色・歌詞の書体を自由に</li><li>Player のレコード：8 つの柄、自分の写真も盤に</li><li>これまでのコレクションはすべて込み。これからのコレクションは単品（Pro の方は 30% 引き）</li></ul>
+      <ul><li>5 コレクション・40 ルックと、Low Res の Rainy Block</li><li>お任せ：曲を聴いて、合うルックを選びます</li><li>形・色・歌詞の書体を自由に</li><li>Player のレコード：10 の柄、自分の写真も盤に</li><li>Low Res のほかのルックと、これからのコレクションは入りません。単品で販売する予定です（Pro の方は 30% 引き）</li></ul>
       <a class="btn solid" href="https://raykiku.gumroad.com/l/vhohm/NEWYEAR2027" data-goatcounter-click="buy-pro">Pro を買う</a><p class="small" style="margin-top:16px;max-width:30em">日本円で払う時は <a class="u" href="https://beatpaper.booth.pm/items/9402773" data-goatcounter-click="buy-pro-booth">BOOTH（1,500 円の買い切り）</a> へ。コンビニ・PayPay・銀行などで払えます。ライセンスキーは BOOTH のメッセージで届きます（ふつうは 1 日以内）。</p>
     </div>
   </div>
@@ -467,8 +471,8 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:22px; align-items:center; } foo
     <details><summary class="serif">歌詞が出ない曲があるのはなぜですか？</summary><p class="dim">歌詞は LRCLIB（みんなで作る歌詞のデータベース）から取ります。そこに無い曲は、歌詞が出ません。</p></details>
     <details><summary class="serif">壁紙が音楽に合わせて動きません。どこを見ればいいですか？</summary><p class="dim">Beatpaper は、同じパソコンで流している音楽に反応します。部屋の別の機械で流している音楽には反応しません。何も流れていない時は、時計の画面になります。天気は最初はオフで、設定 → 止まっている時 でオンにできます。Mac のブラウザ（YouTube など）で聴く時は、設定 → 音への反応 → 一番下の More →「ほかのアプリの音にも反応」をオンにしてください。Windows はそのままで動きます。パソコンをつけ直した後に動いていない時は、Beatpaper を開いて、設定 → 一般 の「ログイン時に起動」をオンにしてください。最初はオフです。Bluetooth のイヤホンで動きが遅れて見える時は、設定 → 一般 から最新版に更新してください。1.8.4 以降は遅れのぶんを合わせます。それでも動かない時は、アプリの設定の「お問い合わせ」か、beatpaper.app@gmail.com に送ってください。ほかの直し方と、止め方・消し方は<a href="help/">ヘルプ</a>にあります。</p></details>
     <details><summary class="serif">Beatpaper が開きません。入れたのに見つかりません。</summary><p class="dim">Mac では、最初の起動で警告が出ます。「完了」を押してから、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。Windows は、Microsoft Store 版なら警告は出ません。ダウンロード版で「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押します。WebView2 の案内が出たら、その案内から入れて、もう一度 Beatpaper を開いてください。アプリは、Mac では画面上のメニューバー、Windows では右下のタスクトレイ（隠れている時は ^ の中）に入ります。警告が出るのは、Mac 版と Windows のダウンロード版にまだ署名が無いためです。</p></details>
-    <details><summary class="serif">Beatpaper は無料ですか？</summary><p class="dim">はい。Mac と Windows で無料です。Essentials の 7 ルック、自分で作るルック 1 つ、歌詞、再生カード、時計と天気が使えます。2027 年 3 月 31 日までにアプリを開くと、After Hours の 10 ルックもずっと使えます。Pro は好きな方だけです。</p></details>
-    <details><summary class="serif">Pro で何が増えますか？サブスクですか？</summary><p class="dim">Pro は 4.99 ドルの買い切りで、サブスクではありません。5 コレクション・40 ルックすべて、曲を聴いて合うルックを選ぶ「お任せ」、形・色・歌詞の書体の自由な調整が使えます。お店・会場・イベントの画面で使う時は Business ライセンスを選んでください。29 ドルの買い切りで 1 か所ごと、機能は同じです。</p></details>
+    <details><summary class="serif">Beatpaper は無料ですか？</summary><p class="dim">はい。Mac と Windows で無料です。Essentials の 7 ルック、自分で作るルック 1 つ、歌詞、再生カード、時計と天気が使えます。2027 年 3 月 31 日までにアプリを開くと、After Hours の 10 ルックもずっと使えます。Low Res の 10 ルックは、日本時間 1 月 6 日 23:59 までだれでも使えます。Back Door はその後もずっと無料です。Pro は好きな方だけです。</p></details>
+    <details><summary class="serif">Pro で何が増えますか？サブスクですか？</summary><p class="dim">Pro は 4.99 ドルの買い切りで、サブスクではありません。5 コレクション・40 ルックと Low Res の Rainy Block、曲を聴いて合うルックを選ぶ「お任せ」、形・色・歌詞の書体の自由な調整が使えます。Low Res のほかのルックは Pro に入りません。お店・会場・イベントの画面で使う時は Business ライセンスを選んでください。29 ドルの買い切りで 1 か所ごと、機能は同じです。</p></details>
     <details><summary class="serif">Beatpaper は音を録音したり、送ったりしますか？</summary><p class="dim">いいえ。音はパソコンの中で解析するだけで、録音も送信もしません。歌詞とジャケットを探すために、曲名とアーティスト名でインターネットに問い合わせます。</p></details>
   </div>
 </div></section>
