@@ -178,6 +178,7 @@ header .sub { max-width:46em; margin:0 auto; font-size:18px; color:var(--soft); 
 .cta .small a { white-space:nowrap; }
 .sale { color:var(--air); font-weight:600; }
 .phone { max-width:30em; color:var(--soft); }
+.find { margin:0 0 20px; line-height:1.25; } .find span { display:block; font-size:16px; color:var(--soft); } .find b { display:block; font-weight:400; font-size:clamp(34px,11vw,48px); margin-top:4px; }
 
 .rig { max-width:min(744px, calc((100svh - var(--used, 500px)) * 1.7778 + 68px)); margin:24px auto 0; padding:0 24px; }
 .mon { background:#1a1a1b; border-radius:16px; padding:10px; box-shadow:0 0 0 1px #343436 inset, 0 30px 90px #000a, 0 0 calc(40px + var(--b)*70px) rgba(232,135,74,calc(.05 + var(--b)*.22)); }
@@ -322,9 +323,9 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:22px; align-items:center; } foo
       <p class="small dim">Windows 10 / 11 · <a class="u" data-dl="win" href="https://github.com/raykiku1016-hub/beatpaper-updates/releases/latest/download/Beatpaper-Windows-Setup.exe" data-goatcounter-click="download-win">Or download the installer</a> · <a class="u" href="#install">Also for Mac</a> · <a class="u" href="try/" data-goatcounter-click="try-open">Try it in your browser</a><br>Free to start · Pro is $4.99 once, no subscription</p>
     </div>
     <div class="cta" data-os="phone" hidden>
-      <p class="phone small">Beatpaper runs on a Mac or a Windows PC. Send yourself this page and open it there.</p>
+      <p class="find"><span>On your computer, search</span><b class="serif">Beatpaper</b></p>
       <button class="btn solid" id="share" data-goatcounter-click="sendself-share">Send the link to my computer</button>
-      <p class="small dim"><a class="u" href="try/" data-goatcounter-click="try-open">Try it in your browser</a><br>Free to start · Pro is $4.99 once, no subscription</p>
+      <p class="small dim"><a class="u" href="try/" data-goatcounter-click="try-open">Try it in your browser</a><br>Free to start, on Mac or Windows<br>Pro is $4.99 once, no subscription</p>
     </div>
   </div>
   <div class="rig">
@@ -513,7 +514,7 @@ const ua = navigator.userAgent, mob = /iPhone|iPad|Android/i.test(ua) || (naviga
 const os = mob ? 'phone' : /Windows/i.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : 'any';
 D.querySelectorAll('[data-os]').forEach(e => e.hidden = e.dataset.os !== os); H.dataset.os = os;
 const sh = $('share');
-sh.onclick = async () => { const d = { title: 'Beatpaper', text: 'Beatpaper — live music wallpaper for Mac & Windows', url: location.origin + location.pathname + '?utm_source=' + encodeURIComponent(new URLSearchParams(location.search).get('utm_source') || 'direct') + '&utm_medium=sendself' };
+sh.onclick = async () => { const d = { title: 'Beatpaper', text: JA ? 'パソコンで開くか、「Beatpaper」で検索' : 'Open this on your computer, or search: Beatpaper', url: location.origin + location.pathname + '?utm_source=' + encodeURIComponent(new URLSearchParams(location.search).get('utm_source') || 'direct') + '&utm_medium=sendself' };
   try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); sh.textContent = JA ? 'リンクをコピーしました' : 'Link copied'; } } catch (e) {} };
 // ダウンロードを押したら、次に押す所（入れ方）をすぐ見せる
 D.querySelectorAll('a[data-dl]').forEach(a => a.addEventListener('click', () => { H.dataset.os = a.dataset.dl; const n = $('started'); n.hidden = false;
